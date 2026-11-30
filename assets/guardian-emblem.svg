@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Emblema de Morimens: M coronada">
+  <defs>
+    <radialGradient id="field" cx="50%" cy="35%" r="75%"><stop stop-color="#294940"/><stop offset=".63" stop-color="#112923"/><stop offset="1" stop-color="#081612"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3eed6"/><stop offset=".28" stop-color="#c9c4a7"/><stop offset=".57" stop-color="#858777"/><stop offset=".78" stop-color="#d7d5bb"/><stop offset="1" stop-color="#a4a18a"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bab96"/><stop offset=".6" stop-color="#4b6d5f"/><stop offset="1" stop-color="#bfc3a4"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#field)" stroke="#58776a" stroke-width="9"/>
+  <rect x="24" y="24" width="464" height="464" rx="95" fill="none" stroke="#a1aa89" stroke-width="2" opacity=".65"/>
+  <circle cx="256" cy="258" r="190" fill="none" stroke="#8ca291" stroke-width="2" opacity=".23"/>
+  <g fill="none" stroke="#709e8f" stroke-width="3" opacity=".45"><path d="M72 246Q88 143 190 83M440 246Q424 143 322 83M77 339Q119 419 196 446M435 339Q393 419 316 446"/><path d="m101 180 12 15-17 10m315-25-12 15 17 10M83 292l12 13-12 12m346-25-12 13 12 12"/></g>
+  <path d="M126 150 111 94 181 133 201 78 231 121 256 41 281 121 311 78 331 133 401 94 386 150 346 173H166Z" fill="#071713" stroke="url(#edge)" stroke-width="4" stroke-linejoin="bevel"/>
+  <path d="M137 145 122 110 189 143 205 99 237 144 256 61 275 144 307 99 323 143 390 110 375 145 340 160H172Z" fill="url(#metal)"/>
+  <path d="M256 63 256 141M205 101l16 49m86-49-16 49" stroke="#f1e8ca" stroke-width="2" opacity=".75"/>
+  <path d="M165 170H347L335 183H177Z" fill="url(#metal)"/>
+  <path d="m256 151 9 10-9 10-9-10Z" fill="#477f6b" stroke="#d4d5b9" stroke-width="2"/>
+  <path d="M87 389 113 363V216L94 196 154 209 256 338 358 209 418 196 399 216V363L425 389 367 382 341 394 350 361V270L256 399 162 270V361L171 394 145 382Z" fill="#0b211b" stroke="#07120f" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M87 389 113 363V216L94 196 154 209 256 338 358 209 418 196 399 216V363L425 389 367 382 341 394 350 361V270L256 399 162 270V361L171 394 145 382Z" fill="url(#metal)" stroke="#d7d8b9" stroke-width="2" stroke-linejoin="bevel"/>
+  <path d="M126 219v139M386 219v139M151 219l105 139 105-139" fill="none" stroke="#fff5d9" stroke-width="2.5" opacity=".7"/>
+  <g fill="#85b7a0"><path d="m256 419 13 19-13 19-13-19Z"/><path d="m66 246 7 12-7 12-7-12Zm380 0 7 12-7 12-7-12Z"/></g>
+  <path d="M207 443 234 437M278 437l27 6" stroke="#a7b6a0" stroke-width="2" opacity=".8"/>
+</svg>
