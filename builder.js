@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const catalog=BUILDER_CATALOG;
-  const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Posesiones'};
+  const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Posesión'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
   const cacheKey='guardian-ii-builder-v1';
