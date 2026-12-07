@@ -1,14 +1,14 @@
 const BUILDER_CATALOG = {
   "characters": [
     {
-      "name": "Doll: Infierno",
-      "originalName": "Doll: Inferno",
+      "name": "Doll: Inferno",
+      "spanishName": "Doll: Infierno",
       "file": "doll-inferno-Dlo42ylK.webp",
       "group": "chaos"
     },
     {
-      "name": "Ramona: Bucle",
-      "originalName": "Ramona: Timeworn",
+      "name": "Ramona: Timeworn",
+      "spanishName": "Ramona: Bucle",
       "file": "ramona-timeworn-BLVlCwLK.webp",
       "group": "chaos"
     },
@@ -18,20 +18,20 @@ const BUILDER_CATALOG = {
       "group": "chaos"
     },
     {
-      "name": "Ogier: Juramentado",
-      "originalName": "Ogier: Oathbound",
+      "name": "Ogier: Oathbound",
+      "spanishName": "Ogier: Juramentado",
       "file": "ogier-oathbound-BrEcJiBs.webp",
       "group": "chaos"
     },
     {
-      "name": "Murphy: Falso nacido",
-      "originalName": "Murphy: Fauxborn",
+      "name": "Murphy: Fauxborn",
+      "spanishName": "Murphy: Falso nacido",
       "file": "murphy-fauxborn-UZ62Ty9F.webp",
       "group": "aequor"
     },
     {
-      "name": "Tulu: Rey divino",
-      "originalName": "Tulu: Godking",
+      "name": "Tulu: Godking",
+      "spanishName": "Tulu: Rey divino",
       "file": "tulu-godking-l8eJ1G3B.webp",
       "group": "aequor"
     },
@@ -156,8 +156,8 @@ const BUILDER_CATALOG = {
       "group": "aequor"
     },
     {
-      "name": "Vórtice",
-      "originalName": "Vortice",
+      "name": "Vortice",
+      "spanishName": "Vórtice",
       "file": "vortice-CdHbVsuZ.webp",
       "group": "aequor"
     },

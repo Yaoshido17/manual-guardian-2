@@ -146,7 +146,7 @@
   if(typeof ResizeObserver==='function')new ResizeObserver(queueCatalogWindow).observe(catalogRoot);else window.addEventListener('resize',queueCatalogWindow,{passive:true});
   function renderCatalog(){
     const query=normalize($('catalog-search').value.trim()),key=[kind,group,query].join('\n');if(key===catalogView.key)return;
-    const items=catalog[kind].filter(item=>(group==='all'||item.group===group)&&[item.name,item.originalName||''].some(name=>normalize(name).includes(query)));
+    const items=catalog[kind].filter(item=>(group==='all'||item.group===group)&&[item.name,item.originalName||'',item.spanishName||''].some(name=>normalize(name).includes(query)));
     clearRows();catalogView.key=key;catalogView.kind=kind;catalogView.items=items;catalogView.grid=null;catalogView.columns=0;catalogView.stride=0;catalogView.focusIndex=0;catalogView.dragIndex=-1;
     $('catalog-title').textContent=labels[kind];$('catalog-count').textContent=items.length+' de '+catalog[kind].length+' recursos';catalogRoot.dataset.kind=kind;catalogRoot.replaceChildren();catalogRoot.scrollTop=0;
     if(kind!=='characters')catalogRoot.append(button('Quitar selección',()=>choose(null),'builder-clear'));
