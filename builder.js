@@ -2,7 +2,7 @@
   'use strict';
   const catalog=BUILDER_CATALOG;
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
-  const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Posesión'};
+  const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
   const cacheKey='guardian-ii-builder-v1';
   const $=id=>document.getElementById(id);
@@ -46,7 +46,7 @@
   function renderPosse(){
     const key=current().posse+'\n'+activeTarget('posses');if(key===posseKey)return;posseKey=key;
     const root=$('posse-target');root.replaceChildren();root.classList.toggle('target-active',activeTarget('posses'));const item=itemOf('posses',current().posse);const b=button('',()=>setTarget('posses'),'posse-select');b.dataset.focusKey='posse-select';b.append(item?picture(item):text('span','◇','posse-placeholder'));
-    const label=document.createElement('span');label.append(text('small','Posesión del equipo'),text('strong',item?.name||'Seleccionar posesión'));b.append(label);root.append(b);
+    const label=document.createElement('span');label.append(text('small','Poses del equipo'),text('strong',item?.name||'Seleccionar pose'));b.append(label);root.append(b);
     if(item){const clear=button('Quitar',()=>assign('posses',''),'filter');clear.dataset.focusKey='posse-clear';root.append(clear)}
     root.ondragover=e=>{e.preventDefault();root.classList.add('drag-over')};root.ondragleave=()=>root.classList.remove('drag-over');root.ondrop=e=>{e.preventDefault();root.classList.remove('drag-over');try{const data=JSON.parse(e.dataTransfer.getData('application/x-guardian-item'));if(data.kind==='posses'&&validId(data.kind,data.file))assign('posses',data.file)}catch{}};
   }
