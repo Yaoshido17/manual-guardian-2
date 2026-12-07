@@ -27,3 +27,4 @@
     .rerun-art[aria-busy=true] .rerun-loading{display:grid}
     .rerun-art[aria-busy=true] #rerun-image{opacity:0}
     @media(max-width:750px){.hero:before{background-image:url('assets/portada-movil.webp')}}
+    #biblioteca .catalogue:has(> .module:only-child){grid-template-columns:minmax(0,420px)}
