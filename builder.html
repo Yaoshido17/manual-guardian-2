@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141717"><title>Constructor de equipos · Manual del Guardián II</title><link rel="icon" type="image/svg+xml" href="assets/guardian-emblem.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="builder.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/guardian-emblem.svg" alt=""><span>Manual del Guardián <small>ARCHIVO · II</small></span></a><nav class="navigation" aria-label="Principal"><a href="index.html">Inicio</a><a href="index.html#biblioteca">Biblioteca</a><a href="builder.html" aria-current="page">Constructor</a></nav><span class="top-tag">NUEVA ERA</span></div></header>
+<main class="wrap category-page builder-page">
+  <a class="back-link" href="index.html#biblioteca">‹ Volver a categorías</a>
+  <header class="category-hero" data-mark="◇"><div class="kicker">Taller del Guardián</div><h1>Constructor de equipos</h1><p>Planifica tus despertadores, ruedas, pactos y posesiones.</p></header>
+  <div class="builder-toolbar"><div id="teams" class="builder-teams" role="group" aria-label="Equipos"></div><div class="builder-actions"><button type="button" class="filter" id="import-build">Importar</button><button type="button" class="filter" id="export-build">Exportar</button><button type="button" class="filter" id="reset-build">Reiniciar equipo</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></div>
+  <div class="builder-layout">
+    <section class="builder-workspace" aria-label="Equipo activo">
+      <div class="builder-team-heading"><div><div class="kicker">Formación activa</div><input id="team-name" aria-label="Nombre del equipo" maxlength="45" value="Equipo 1"></div><button id="delete-team" type="button" class="filter">Eliminar equipo</button></div>
+      <div class="builder-posse" id="posse-target" role="group" aria-label="Posesión del equipo"></div>
+      <div id="slots" class="builder-slots"></div>
+      <div class="builder-note"><span>◇</span><span>Selecciona una posición, rueda o pacto y elige su recurso en el catálogo. También puedes arrastrar una carta a su posición.</span></div>
+      <div class="builder-storage"><span>Guardado automático en este navegador</span><span id="build-status" role="status" aria-live="polite"></span></div>
+    </section>
+    <aside class="builder-catalog" aria-label="Catálogo de elementos">
+      <div class="builder-catalog-header"><div class="kicker">Catálogo</div><h2 id="catalog-title">Despertadores</h2><div id="catalog-tabs" class="builder-tabs" role="group" aria-label="Tipo de recurso"></div><label class="builder-search">⌕ <input id="catalog-search" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></label><div id="catalog-filters" class="builder-filters"></div><div id="catalog-count" class="builder-count"></div></div>
+      <div id="catalog-items" class="builder-items"></div>
+    </aside>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><div><strong>Manual del Guardián II</strong><br>Por y para la comunidad de Morimens.</div><div>Constructor de equipos</div></div></footer>
+<script src="builder-data.js"></script><script src="builder.js"></script>
+</body></html>
