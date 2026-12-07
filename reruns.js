@@ -38,19 +38,56 @@ const reruns = [
 
 const carousel = document.querySelector('#fechas-reruns');
 const image = carousel.querySelector('#rerun-image');
+const artPanel = image.parentElement;
 const date = carousel.querySelector('#rerun-date');
 const name = carousel.querySelector('#rerun-name');
 const position = carousel.querySelector('#rerun-position');
+const optimized = {"24.png":"previews/24.webp","arachne.png":"previews/arachne.webp","clementine.png":"previews/clementine.webp","daffodil.png":"previews/daffodil.webp","doll-infierno.png":"previews/doll-infierno.webp","doresain.png":"previews/doresain.webp","hameln.png":"previews/hameln.webp","helot-catena.png":"previews/helot-catena.webp","horla.png":"previews/horla.webp","kathigu-ra.png":"previews/kathigu-ra.webp","lily.png":"previews/lily.webp","lotan-cetarchon.png":"previews/lotan-cetarchon.webp","miryam.png":"previews/miryam.webp","mouchette.png":"previews/mouchette.webp","murphy-fauxborn.png":"previews/murphy-fauxborn.webp","murphy.png":"previews/murphy.webp","ogier-oathbound.png":"previews/ogier-oathbound.webp","pontos.png":"previews/pontos.webp","ryker.png":"previews/ryker.webp","salvador.png":"previews/salvador.webp","tawil.png":"previews/tawil.webp","tulu.png":"previews/tulu.webp","vortice.png":"previews/vortice.webp","wanda.png":"previews/wanda.webp"};
 let current = 0;
+let activated = false;
+
+function loadActiveImage() {
+  if (!activated) return;
+  const original = reruns[current][2];
+  const base = 'assets/reruns/';
+  const source = base + (optimized[original] || original);
+  if (image.getAttribute('src') === source || image.getAttribute('src') === base + original) return;
+  artPanel.setAttribute('aria-busy', 'true');
+  image.dataset.original = base + original;
+  image.src = source;
+}
+
+image.addEventListener('load', () => artPanel.removeAttribute('aria-busy'));
+image.addEventListener('error', () => {
+  if (image.dataset.original && image.getAttribute('src') !== image.dataset.original) {
+    image.src = image.dataset.original;
+  } else {
+    artPanel.removeAttribute('aria-busy');
+  }
+});
 function show(index) {
   current = (index + reruns.length) % reruns.length;
-  const [character, rerunDate, art] = reruns[current];
-  image.src = 'assets/reruns/' + art;
+  const [character, rerunDate] = reruns[current];
   image.alt = 'Imagen de ' + character;
   date.textContent = rerunDate;
   name.textContent = character;
   position.textContent = (current + 1) + ' de ' + reruns.length;
+  loadActiveImage();
 }
 carousel.querySelector('#rerun-previous').addEventListener('click', () => show(current - 1));
 carousel.querySelector('#rerun-next').addEventListener('click', () => show(current + 1));
 show(current);
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      activated = true;
+      observer.disconnect();
+      loadActiveImage();
+    }
+  }, {rootMargin: '80px 0px'});
+  observer.observe(artPanel);
+} else {
+  activated = true;
+  loadActiveImage();
+}
