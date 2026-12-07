@@ -91,17 +91,21 @@
   }
   function updateCatalogWindow(requestedFocus=-1){
     const {grid,items}=catalogView;if(!grid||!items.length||!catalogRoot.clientHeight)return;
-    const active=activeCatalogIndex(),style=getComputedStyle(catalogRoot),columns=Number.parseInt(style.getPropertyValue('--catalog-columns'),10)||4;
-    const gap=Number.parseFloat(style.getPropertyValue('--catalog-gap'))||8,labelHeight=Number.parseFloat(style.getPropertyValue('--catalog-label-height'))||64;
+    const active=activeCatalogIndex(),style=getComputedStyle(catalogRoot);
+    const gap=Number.parseFloat(style.getPropertyValue('--catalog-gap'))||10,labelHeight=Number.parseFloat(style.getPropertyValue('--catalog-label-height'))||72;
+    const minCard=Number.parseFloat(style.getPropertyValue('--catalog-min-card-width'))||126,maxColumns=Number.parseInt(style.getPropertyValue('--catalog-max-columns'),10)||3;
     const width=grid.clientWidth;if(!width)return;
-    const imageHeight=Math.max(1,Math.floor(((width-gap*(columns-1))/columns-2)*(catalogView.kind==='wheels'?5/3:1))),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
+    const columns=Math.max(1,Math.min(maxColumns,Math.floor((width+gap)/(minCard+gap))));
+    const cardWidth=(width-gap*(columns-1))/columns;
+    const imageRatio=catalogView.kind==='wheels'?872/430:1;
+    const imageHeight=Math.max(80,Math.floor((cardWidth-2)*imageRatio)),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
     const oldColumns=catalogView.columns,oldStride=catalogView.stride,oldScroll=catalogRoot.scrollTop,oldTop=grid.offsetTop;
     const geometryChanged=columns!==oldColumns||stride!==oldStride;
     if(columns!==oldColumns)clearRows();
     catalogView.columns=columns;catalogView.stride=stride;catalogView.cardHeight=cardHeight;
     const rowCount=Math.ceil(items.length/columns);
     if(geometryChanged){
-      grid.style.setProperty('--catalog-image-height',imageHeight+'px');grid.style.setProperty('--catalog-card-height',cardHeight+'px');
+      grid.style.setProperty('--catalog-columns',String(columns));grid.style.setProperty('--catalog-image-height',imageHeight+'px');grid.style.setProperty('--catalog-card-height',cardHeight+'px');
       grid.style.height=Math.max(0,rowCount*stride-gap)+'px';grid.setAttribute('aria-rowcount',String(rowCount));grid.setAttribute('aria-colcount',String(columns));
       if(oldColumns&&oldStride&&oldScroll>oldTop){const oldRow=Math.floor((oldScroll-oldTop)/oldStride),offset=(oldScroll-oldTop)%oldStride;const newRow=Math.floor(oldRow*oldColumns/columns);catalogRoot.scrollTop=grid.offsetTop+newRow*stride+Math.round(offset*stride/oldStride)}
       for(const [number,row] of catalogView.rows)row.style.top=number*stride+'px';
