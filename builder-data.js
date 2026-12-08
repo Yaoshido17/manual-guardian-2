@@ -1243,42 +1243,42 @@ const BUILDER_CATALOG = {
   ],
   "covenants": [
     {
-      "name": "Deus Ex Machina",
+      "name": "Dios máquina",
       "file": "Icon_Trinket_001-BjjSGaDF.webp",
       "group": ""
     },
     {
-      "name": "Reevolución",
+      "name": "Revolución",
       "originalName": "Re-evolution",
       "file": "Icon_Trinket_002-ClYlpeRt.webp",
       "group": ""
     },
     {
-      "name": "Abrazo Escarlata",
+      "name": "Abrazo escarlata",
       "originalName": "Scarlet Embrace",
       "file": "Icon_Trinket_004-BkeWs7Ok.webp",
       "group": ""
     },
     {
-      "name": "Pulso Carmesí",
+      "name": "Pulso carmesí",
       "originalName": "Crimson Pulse",
       "file": "Icon_Trinket_005-Clzn2zUb.webp",
       "group": ""
     },
     {
-      "name": "Gemelos retorcidos: negros",
+      "name": "Gemelos retorcidos: Negro",
       "originalName": "Twisted Twins: Black",
       "file": "Icon_Trinket_006-CZg4chT7.webp",
       "group": ""
     },
     {
-      "name": "Los suspiros del cementerio",
+      "name": "Suspiros del cementerio",
       "originalName": "Burial Ground's Sighs",
       "file": "Icon_Trinket_008-G4lYhJ2b.webp",
       "group": ""
     },
     {
-      "name": "Gemelos retorcidos: blancos",
+      "name": "Gemelos retorcidos: Blanco",
       "originalName": "Twisted Twins: White",
       "file": "Icon_Trinket_009-BQW6zyvN.webp",
       "group": ""
@@ -1308,25 +1308,25 @@ const BUILDER_CATALOG = {
       "group": ""
     },
     {
-      "name": "Anillo de Cámara 36",
+      "name": "Anillo de la Cámara 36",
       "originalName": "Ring of Chamber 36",
       "file": "Icon_Trinket_014-BhoBLbiD.webp",
       "group": ""
     },
     {
-      "name": "Drenaje de vida",
+      "name": "Drenaje vital",
       "originalName": "Life Drain",
       "file": "Icon_Trinket_015-B84kRISm.webp",
       "group": ""
     },
     {
-      "name": "Tributo de Abril",
+      "name": "Tributo de abril",
       "originalName": "April Tribute",
       "file": "Icon_Trinket_016-gWxVZkt3.webp",
       "group": ""
     },
     {
-      "name": "Forma Orgánica",
+      "name": "Forma orgánica",
       "originalName": "Organic Form",
       "file": "Icon_Trinket_017-CH-6Li4P.webp",
       "group": ""
@@ -1344,7 +1344,7 @@ const BUILDER_CATALOG = {
       "group": ""
     },
     {
-      "name": "Fiesta desde lejos",
+      "name": "Festín desde lejos",
       "originalName": "Feast from Afar",
       "file": "Icon_Trinket_020-DOese99x.webp",
       "group": ""
