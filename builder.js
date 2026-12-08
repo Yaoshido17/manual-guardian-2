@@ -7,7 +7,7 @@
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
-  const realmEmblems={chaos:'Personajes Caos.png',aequor:'Personajes Aequors.png',caro:'Personajes Caro.png',ultra:'Reino Ultra.png'};
+  const realmEmblems={chaos:'Personajes Caos.png',aequor:'Personajes Aequors.png',caro:'Personajes Caro.png',ultra:'Personajes Ultra.png'};
   const combinedRealmEmblems={'aequor|caro':'Aequor-Caro.png','aequor|chaos':'Caos-Aequor.png','aequor|ultra':'Aequor-Ultra.png','caro|chaos':'Caos-Caro.png','caro|ultra':'Ultra-Caro.png','chaos|ultra':'Caos-Ultra.png'};
   const realmEmblemUrl=file=>'assets/realm-icons/'+encodeURIComponent(file);
   function teamRealmEmblem(){const groups=[...new Set(current().slots.map(slot=>slot.character?itemOf('characters',slot.character)?.group:'').filter(Boolean))].sort();if(groups.length===1)return {file:realmEmblems[groups[0]],label:realms[groups[0]]||groups[0]};if(groups.length===2){const file=combinedRealmEmblems[groups.join('|')];return file?{file,label:groups.map(group=>realms[group]||group).join(' + ')}:null}return null}
