@@ -195,9 +195,9 @@
 .builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) img{width:88px;height:66px;object-fit:contain;transform:rotate(90deg)}
 .builder-slot .builder-gear .wheel-options .gear-button.has-item span{display:none}
 .builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) .plus{font-size:20px}
-.builder-slot .builder-gear .wheel-options .gear-button.has-item{position:relative;display:block;min-height:80px;height:80px;padding:0;overflow:hidden;container-type:size}
-.builder-slot .builder-gear .wheel-options .gear-button.has-item img{position:absolute;top:50%;left:50%;width:calc(100cqb - 4px);height:calc(100cqi - 4px);max-width:none;max-height:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
-@media(max-width:510px){.builder-slot .builder-gear .wheel-options .gear-button.has-item{min-height:72px;height:72px}}
+.builder-slot .builder-gear .wheel-options .gear-button.has-item{position:relative;display:block;min-height:80px;height:80px;padding:0;overflow:hidden;container-type:inline-size}
+.builder-slot .builder-gear .wheel-options .gear-button.has-item img{position:absolute;top:50%;left:50%;width:76px;height:160px;height:calc(100cqi - 4px);max-width:none;max-height:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+@media(max-width:510px){.builder-slot .builder-gear .wheel-options .gear-button.has-item{min-height:72px;height:72px}.builder-slot .builder-gear .wheel-options .gear-button.has-item img{width:68px;height:calc(50vw - 45px);height:calc(100cqi - 4px)}}
 
 @media(max-width:510px){.builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) img{width:78px;height:58px}}
 
