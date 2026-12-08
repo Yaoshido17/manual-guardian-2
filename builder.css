@@ -225,6 +225,9 @@
 
 /* Los emblemas identifican cada reino y el conjunto activo. */
 .builder-team-title-row{display:flex;align-items:center;gap:9px;min-width:0}
+.builder-motion-toggle{display:flex;align-items:center;gap:7px;min-height:32px;padding:6px 9px;border:1px solid #40544a;border-radius:4px;background:#151e19;color:#bdcbbd;font-size:11px;cursor:pointer;user-select:none}
+.builder-motion-toggle input{width:15px;height:15px;margin:0;accent-color:#b9c9a9;cursor:pointer}
+.builder-motion-toggle:focus-within{outline:2px solid #d3cb9f;outline-offset:1px}
 .builder-team-realm-icon{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
 .builder-team-realm-icon[hidden]{display:none}
 .builder-team-realm-icon.is-dual{width:44px;height:44px;flex-basis:44px}
