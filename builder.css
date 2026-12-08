@@ -210,8 +210,8 @@
 .builder-recommendation-note[hidden]{display:none}
 .builder-catalog-row .builder-item{position:relative}
 .builder-catalog-row .builder-item.is-recommended{border-color:#c7b174;box-shadow:inset 0 0 0 1px rgba(199,177,116,.2)}
-.builder-recommendation-star{position:absolute;z-index:2;top:3px;right:5px;color:#f4d77e;font:700 21px/1 Georgia,serif;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(244,215,126,.6);pointer-events:none}
-@media(max-width:510px){.builder-recommendation-note{font-size:10px}.builder-recommendation-star{top:2px;right:4px;font-size:18px}}
+.builder-recommendation-star{position:absolute;z-index:2;top:3px;left:5px;right:auto;color:#f4d77e;font:700 21px/1 Georgia,serif;text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(244,215,126,.6);pointer-events:none}
+@media(max-width:510px){.builder-recommendation-note{font-size:10px}.builder-recommendation-star{top:2px;left:4px;right:auto;font-size:18px}}
 
 /* El marco del personaje refleja su reino. */
 .builder-slot[data-realm="chaos"]{--realm-accent:#e7c853;--realm-glow:rgba(231,200,83,.2)}
