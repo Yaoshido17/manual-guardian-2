@@ -2,6 +2,7 @@
   'use strict';
   const catalog=BUILDER_CATALOG;
   const recommendations=typeof BUILDER_RECOMMENDATIONS!=='undefined'?BUILDER_RECOMMENDATIONS:{};
+  const teamRecommendations=typeof BUILDER_TEAM_RECOMMENDATIONS!=='undefined'?BUILDER_TEAM_RECOMMENDATIONS:{};
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
@@ -74,6 +75,18 @@
     });
   }
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const personKey=value=>normalize(String(value||'')).replace(/[^a-z0-9]/g,'');
+  const personAliases={gdoll:'Doll: Inferno',gtulu:'Tulu: Godking',gramona:'Ramona: Timeworn',graomna:'Ramona: Timeworn',glotan:'Lotan: Cetarchon',gogier:'Ogier: Oathbound',gmurphy:'Murphy: Fauxborn',ghelot:'Helot: Catena',catena:'Helot: Catena',corpo:'Corposant',uv:'Uvhash',uvash:'Uvhash',uvhash:'Uv',nym:'Nymphaea',kathi:'Kathigu-Ra',clemen:'Clementine',jenki:'Jenkin',jenkins:'Jenkin',mouchett:'Mouchette',goliat:'Goliath',doresaint:'Doresain',agripa:'Agrippa',daff:'Daffodil'};
+  const teamRecommendationsByKey=new Map(Object.entries(teamRecommendations).map(([name,teams])=>[personKey(name),teams]));
+  function findTeamMember(name){const key=personKey(name),canonical=personAliases[key]||name,canonicalKey=personKey(canonical);return catalog.characters.find(item=>[item.name,item.spanishName,item.originalName].some(alias=>personKey(alias)===canonicalKey))||null}
+  function renderTeamRecommendations(){
+    const root=$('team-recommendations'),first=itemOf('characters',current().slots[0]?.character),keys=first?[first.name,first.spanishName].map(personKey):[],teams=keys.map(key=>teamRecommendationsByKey.get(personAliases[key]?personKey(personAliases[key]):key)).find(Boolean);
+    root.replaceChildren();root.hidden=!first||!teams?.length;if(root.hidden)return;
+    root.append(text('div','Equipos recomendados','kicker'),text('h2','Para '+first.name,'team-recommendations-title'));
+    const grid=document.createElement('div');grid.className='team-recommendations-grid';
+    teams.forEach((team,index)=>{const card=document.createElement('article');card.className='recommended-team';card.append(text('h3','Equipo '+(index+1)));const members=document.createElement('div');members.className='recommended-team-members';team.forEach(name=>{const member=findTeamMember(name),tile=document.createElement('div');tile.className='recommended-team-member';if(member){const img=picture(member);img.alt=member.name;tile.append(img,text('span',member.name))}else tile.append(text('span',name,'recommended-team-missing'));members.append(tile)});card.append(members);grid.append(card)});
+    root.append(grid);
+  }
   function catalogItem(index){
     const item=catalogView.items[index],type=catalogView.kind;
     const recommendationRank=catalogView.recommendationRank.get(item.file);
@@ -172,7 +185,7 @@
   }
   function renderTabs(){const key=kind+'\n'+group;if(key===tabsKey)return;tabsKey=key;const root=$('catalog-tabs');root.replaceChildren();Object.keys(labels).forEach(type=>{const b=button(labels[type],()=>setTarget(type,type==='posses'?-1:target.slot<0?nextCharacterSlot():target.slot));b.dataset.focusKey='catalog-tab-'+type;b.classList.toggle('active',type===kind);b.setAttribute('aria-pressed',String(type===kind));root.append(b)});const filters=$('catalog-filters');filters.replaceChildren();const groups=[['all','Todos'],...(kind==='characters'?Object.entries(realms):kind==='wheels'?[['SSR','SSR'],['SR','SR'],['R','R'],['Especial','Especial']]:[])];if(groups.length>1)groups.forEach(([key,label])=>{const b=button(label,()=>{group=key;const focus='catalog-filter-'+key;renderTabs();renderCatalog();restoreFocus(focus)});b.dataset.focusKey='catalog-filter-'+key;b.classList.toggle('active',group===key);b.setAttribute('aria-pressed',String(group===key));filters.append(b)})}
   function restoreFocus(key){if(!key)return;const active=document.activeElement;if(active?.dataset.focusKey===key)return;const nodes=[...document.querySelectorAll('[data-focus-key]')];let node=nodes.find(el=>el.dataset.focusKey===key&&!el.disabled);if(!node){const fallback=key==='posse-clear'?'posse-select':key.startsWith('character-clear-')?key.replace('character-clear-','character-'):key==='team-add'?'team-'+state.active:'';node=nodes.find(el=>el.dataset.focusKey===fallback)}node?.focus({preventScroll:true})}
-  function render(){const focused=document.activeElement?.dataset.focusKey;renderTeams();renderPosse();renderSlots();renderTabs();renderCatalog();restoreFocus(focused)}
+  function render(){const focused=document.activeElement?.dataset.focusKey;renderTeams();renderPosse();renderSlots();renderTeamRecommendations();renderTabs();renderCatalog();restoreFocus(focused)}
   $('catalog-search').addEventListener('input',renderCatalog);
   $('team-name').addEventListener('change',e=>{current().name=e.target.value.trim().slice(0,45)||'Equipo '+(state.active+1);save();renderTeams()});
   $('delete-team').addEventListener('click',()=>{if(state.teams.length<2||!confirm('¿Eliminar este equipo?'))return;state.teams.splice(state.active,1);state.active=Math.min(state.active,state.teams.length-1);resetTarget(nextCharacterSlot());save();render()});

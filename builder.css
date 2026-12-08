@@ -174,6 +174,21 @@
 @media(max-width:510px){.slot-stage>.gear-button.covenant{right:6px;bottom:6px;width:min(108px,40%)}.builder-slot .builder-gear .gear-button:not(.covenant) img{width:48px;height:62px}}
 
 
+/* Equipos recomendados del personaje en el primer espacio de la formación. */
+.builder-team-recommendations{margin-top:22px;padding-top:17px;border-top:1px solid #35473c}
+.builder-team-recommendations[hidden]{display:none}
+.team-recommendations-title{margin:5px 0 13px;font:400 23px var(--serif);color:var(--ink)}
+.team-recommendations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.recommended-team{min-width:0;padding:10px;border:1px solid #3b4e43;border-radius:6px;background:linear-gradient(145deg,rgba(35,51,42,.82),rgba(17,25,21,.92))}
+.recommended-team h3{margin:0 0 8px;color:#d7c897;font:600 12px var(--serif)}
+.recommended-team-members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.recommended-team-member{min-width:0;overflow:hidden;border:1px solid #45574b;border-radius:4px;background:#111916;text-align:center}
+.recommended-team-member img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.recommended-team-member span{display:block;overflow:hidden;padding:4px 3px;color:#d3ddd2;font-size:9px;line-height:1.15;text-overflow:ellipsis;white-space:nowrap}
+.recommended-team-member .recommended-team-missing{aspect-ratio:1;display:grid;place-items:center;white-space:normal;font-size:10px}
+@media(max-width:1050px){.team-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:510px){.team-recommendations-grid{grid-template-columns:1fr}.team-recommendations-title{font-size:20px}.recommended-team{padding:8px}.recommended-team-members{gap:5px}}
+
 /* Ruedas apaisadas; el encabezado muestra el nombre equipado. */
 .builder-slot .builder-gear .gear-panel-title{min-height:20px;display:flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
 .builder-slot .builder-gear .wheel-options .gear-button:not(.covenant){min-height:72px;display:flex;align-items:center;justify-content:center;flex-direction:row;padding:5px}
