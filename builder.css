@@ -179,8 +179,12 @@
 .builder-team-recommendations[hidden]{display:none}
 .team-recommendations-title{margin:5px 0 13px;font:400 23px var(--serif);color:var(--ink)}
 .team-recommendations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.recommended-team{min-width:0;padding:10px;border:1px solid #3b4e43;border-radius:6px;background:linear-gradient(145deg,rgba(35,51,42,.82),rgba(17,25,21,.92))}
+.recommended-team{min-width:0;padding:10px;border:1px solid #3b4e43;border-radius:6px;background:linear-gradient(145deg,rgba(35,51,42,.82),rgba(17,25,21,.92));cursor:pointer;transition:border-color .16s ease,background-color .16s ease,transform .16s ease}
+.recommended-team:hover,.recommended-team:focus-visible{outline:0;border-color:#d7c897;box-shadow:0 0 0 1px rgba(215,200,151,.24);transform:translateY(-1px)}
+.recommended-team.is-unavailable{border-style:dashed;opacity:.65}
 .recommended-team h3{margin:0 0 8px;color:#d7c897;font:600 12px var(--serif)}
+.team-recommendations-help{margin:0 0 12px;color:#aebbac;font-size:12px}
+.recommended-team-issue{display:block;margin:-3px 0 8px;color:#efb1a5;font-size:10px;line-height:1.25}
 .recommended-team-members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .recommended-team-member{min-width:0;overflow:hidden;border:1px solid #45574b;border-radius:4px;background:#111916;text-align:center}
 .recommended-team-member img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
