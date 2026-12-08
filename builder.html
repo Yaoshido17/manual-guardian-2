@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141717"><title>Constructor de equipos · Manual del Guardián II</title><link rel="icon" type="image/svg+xml" href="assets/guardian-emblem.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="builder.css?v=20261207-9"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141717"><title>Constructor de equipos · Manual del Guardián II</title><link rel="icon" type="image/svg+xml" href="assets/guardian-emblem.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="builder.css?v=20261207-11"></head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/guardian-emblem.svg" alt=""><span>Manual del Guardián <small>ARCHIVO · II</small></span></a><nav class="navigation" aria-label="Principal"><a href="index.html">Inicio</a><a href="index.html#biblioteca">Biblioteca</a><a href="builder.html" aria-current="page">Constructor</a></nav><span class="top-tag">NUEVA ERA</span></div></header>
 <main class="wrap category-page builder-page">
@@ -12,15 +12,20 @@
       <div class="builder-team-heading"><div><div class="kicker">Formación activa</div><input id="team-name" aria-label="Nombre del equipo" maxlength="45" value="Equipo 1"></div><button id="delete-team" type="button" class="filter">Eliminar equipo</button></div>
       <div class="builder-posse" id="posse-target" role="group" aria-label="Poses del equipo"></div>
       <div id="slots" class="builder-slots"></div>
-      <div class="builder-note"><span>◇</span><span>Al colocar un despertador, su Idle animado aparece en la formación y el retrato queda en miniatura. También puedes arrastrar cartas a cada ranura.</span></div>
+      <div class="builder-note"><span>◇</span><span>Pulsa una ranura para elegir un despertador, rueda, pose o pacto. El Idle animado aparece en la formación.</span></div>
       <div class="builder-storage"><span>Guardado automático en este navegador</span><span id="build-status" role="status" aria-live="polite"></span></div>
     </section>
-    <aside class="builder-catalog" aria-label="Catálogo de elementos">
-      <div class="builder-catalog-header"><div class="kicker">Catálogo</div><h2 id="catalog-title">Despertadores</h2><div id="catalog-tabs" class="builder-tabs" role="group" aria-label="Tipo de recurso"></div><label class="builder-search">⌕ <input id="catalog-search" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></label><div id="catalog-filters" class="builder-filters"></div><div id="catalog-count" class="builder-a11y-only" aria-live="polite"></div><p id="catalog-keyboard-help" class="builder-a11y-only">Usa las flechas del teclado para recorrer el catálogo y Enter para elegir.</p></div>
+  </div>
+  <dialog id="catalog-dialog" class="builder-dialog" aria-labelledby="catalog-title">
+    <aside class="builder-catalog" aria-label="Selector de elementos">
+      <div class="builder-catalog-header">
+        <div class="builder-catalog-header-top"><div><div class="kicker">Selecciona un elemento</div><h2 id="catalog-title">Despertadores</h2></div><button id="close-catalog" type="button" class="filter" aria-label="Cerrar selector">×</button></div>
+        <div id="catalog-tabs" class="builder-tabs" role="group" aria-label="Tipo de recurso"></div><p id="catalog-realm-rule" class="builder-realm-rule">El equipo admite hasta 2 reinos distintos.</p><p id="catalog-message" class="builder-dialog-status" role="status" aria-live="polite"></p><label class="builder-search">⌕ <input id="catalog-search" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></label><div id="catalog-filters" class="builder-filters"></div><div id="catalog-count" class="builder-a11y-only" aria-live="polite"></div><p id="catalog-keyboard-help" class="builder-a11y-only">Usa las flechas del teclado para recorrer el catálogo y Enter para elegir.</p>
+      </div>
       <div id="catalog-items" class="builder-items"></div>
     </aside>
-  </div>
+  </dialog>
 </main>
 <footer class="footer"><div class="wrap"><div><strong>Manual del Guardián II</strong><br>Por y para la comunidad de Morimens.</div><div>Constructor de equipos</div></div></footer>
-<script src="builder-data.js?v=20261207-3" defer></script><script src="builder-idles.js?v=20261207-2" defer></script><script src="builder.js?v=20261207-9" defer></script>
+<script src="builder-data.js?v=20261207-3" defer></script><script src="builder-idles.js?v=20261207-2" defer></script><script src="builder.js?v=20261207-13" defer></script>
 </body></html>

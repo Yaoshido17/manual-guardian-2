@@ -19,6 +19,8 @@
   try{const raw=localStorage.getItem(cacheKey);if(raw)state=clean(JSON.parse(raw))}catch{}
   let kind='characters',group='all',target={type:'characters',slot:0,index:0},timer;
   const catalogRoot=$('catalog-items');
+  const catalogDialog=$('catalog-dialog');
+  const catalogMessage=$('catalog-message');
   const catalogView={key:'',kind:'characters',items:[],grid:null,rows:new Map(),columns:0,stride:0,cardHeight:0,focusIndex:0,dragIndex:-1,frame:0,near:typeof IntersectionObserver!=='function'};
   let tabsKey='',teamsKey='',posseKey='';
   const slotCards=[];
@@ -31,15 +33,15 @@
   },{rootMargin:'180px 0px'}):null;
   const current=()=>state.teams[state.active];
   function resetTarget(slot=0){kind='characters';group='all';target={type:'characters',slot,index:0};$('catalog-search').value=''}
-  function status(message){$('build-status').textContent=message;clearTimeout(timer);timer=setTimeout(()=>{$('build-status').textContent=''},2500)}
+  function status(message){$('build-status').textContent=message;catalogMessage.textContent=catalogDialog.open?message:'';clearTimeout(timer);timer=setTimeout(()=>{$('build-status').textContent='';catalogMessage.textContent=''},2500)}
   function save(){try{localStorage.setItem(cacheKey,JSON.stringify(state));status('Guardado')}catch{status('Guardado local no disponible')}}
   function picture(item,catalogOnly=false){const img=document.createElement('img');const src='assets/builder/'+item.file;img.alt=item.name;img.loading=catalogOnly&&catalogImages?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>img.parentElement?.classList.add('asset-missing'));if(catalogOnly&&catalogImages){img.dataset.src=src;catalogImages.observe(img)}else img.src=src;return img}
   function idlePicture(item){const file=window.BUILDER_IDLE_FILES?.[item.file];if(!file)return null;const img=document.createElement('img');img.className='idle-art';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';const src='assets/idles/stand-by/'+encodeURIComponent(file);if(idleImages){img.dataset.src=src;idleImages.observe(img)}else img.src=src;return img}
   function activeTarget(type,slot=-1,wheel=0){return target.type===type&&target.slot===slot&&(type!=='wheels'||target.index===wheel)}
-  function setTarget(type,slot=-1,wheel=0){target={type,slot,index:wheel};if(kind!==type){kind=type;group='all';$('catalog-search').value=''}render()}
-  function assign(type,id,slot=target.slot,wheel=target.index,advance=false){if(type==='posses'){current().posse=id}else{if(slot<0||slot>3)slot=current().slots.findIndex(s=>!s.character);if(slot<0)slot=0;const member=current().slots[slot];if(type==='characters'){if(id&&current().slots.some((other,i)=>i!==slot&&other.character===id)){status('Ese despertador ya está en este equipo');return;}member.character=id;if(!id){current().slots[slot]=emptySlot()}else if(advance){target={type,slot:nextCharacterSlot(),index:0}}}else if(type==='wheels'){member.wheels[wheel===1?1:0]=id}else if(type==='covenants'){member.covenant=id}}save();render()}
+  function setTarget(type,slot=-1,wheel=0){const wasOpen=catalogDialog.open;target={type,slot,index:wheel};if(kind!==type){kind=type;group='all';$('catalog-search').value='';catalogMessage.textContent=''}render();catalogView.near=true;if(!wasOpen){catalogMessage.textContent='';catalogDialog.showModal()}requestAnimationFrame(()=>{queueCatalogWindow();if(!wasOpen)$('catalog-search').focus({preventScroll:true})})}
+  function assign(type,id,slot=target.slot,wheel=target.index,advance=false){if(type==='posses'){current().posse=id}else{if(slot<0||slot>3)slot=current().slots.findIndex(s=>!s.character);if(slot<0)slot=0;const member=current().slots[slot];if(type==='characters'){if(id&&current().slots.some((other,i)=>i!==slot&&other.character===id)){status('Ese despertador ya está en este equipo');return false;}const chosen=itemOf('characters',id);const usedRealms=new Set(current().slots.map((other,i)=>i!==slot&&other.character?itemOf('characters',other.character)?.group:'').filter(Boolean));if(id&&chosen&&!usedRealms.has(chosen.group)&&usedRealms.size>=2){status('El equipo ya tiene dos reinos distintos. Elige un personaje de esos reinos.');return false;}member.character=id;if(!id){current().slots[slot]=emptySlot()}else if(advance){target={type,slot:nextCharacterSlot(),index:0}}}else if(type==='wheels'){member.wheels[wheel===1?1:0]=id}else if(type==='covenants'){member.covenant=id}}save();render();return true}
   function nextCharacterSlot(){const i=current().slots.findIndex(s=>!s.character);return i===-1?0:i}
-  function choose(item){if(kind==='characters'&&target.slot<0)target.slot=nextCharacterSlot();if(kind!=='posses'&&target.slot<0)target.slot=0;assign(kind,item?.file||'',target.slot,target.index,true)}
+  function choose(item){if(kind==='characters'&&target.slot<0)target.slot=nextCharacterSlot();if(kind!=='posses'&&target.slot<0)target.slot=0;if(!assign(kind,item?.file||'',target.slot,target.index,true))return;catalogDialog.close()}
   function dropTarget(el,type,slot=-1,wheel=0){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over')});el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');try{const data=JSON.parse(e.dataTransfer.getData('application/x-guardian-item'));if(data.kind!==type||!validId(type,data.file))return;target={type,slot,index:wheel};assign(type,data.file,slot,wheel)}catch{}})}
   function renderTeams(){
     const key=JSON.stringify([state.active,state.teams.map(team=>team.name)]);$('team-name').value=current().name;
@@ -103,7 +105,7 @@
     const columns=Math.max(1,Math.min(maxColumns,Math.floor((width+gap)/(minCard+gap))));
     const cardWidth=(width-gap*(columns-1))/columns;
     const imageRatio=catalogView.kind==='wheels'?872/430:1;
-    const imageHeight=Math.max(58,Math.floor((cardWidth-2)*imageRatio)),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
+    const imageHeight=Math.max(58,Math.min(catalogView.kind==='characters'?94:160,Math.floor((cardWidth-2)*imageRatio))),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
     const oldColumns=catalogView.columns,oldStride=catalogView.stride,oldScroll=catalogRoot.scrollTop,oldTop=grid.offsetTop;
     const geometryChanged=columns!==oldColumns||stride!==oldStride;
     if(columns!==oldColumns)clearRows();
@@ -140,6 +142,8 @@
     updateCatalogWindow(index);catalogButton(index)?.focus({preventScroll:true});
   }
   catalogRoot.addEventListener('scroll',queueCatalogWindow,{passive:true});
+  $('close-catalog').addEventListener('click',()=>catalogDialog.close());
+  catalogDialog.addEventListener('click',e=>{if(e.target===catalogDialog)catalogDialog.close()});
   catalogRoot.addEventListener('focusout',queueCatalogWindow);
   if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{catalogView.near=entries.some(entry=>entry.isIntersecting);queueCatalogWindow()},{rootMargin:'160px 0px'}).observe(catalogRoot);
   catalogRoot.addEventListener('keydown',e=>{
@@ -153,7 +157,7 @@
     const query=normalize($('catalog-search').value.trim()),key=[kind,group,query].join('\n');if(key===catalogView.key)return;
     const items=catalog[kind].filter(item=>(group==='all'||item.group===group)&&[item.name,item.originalName||'',item.spanishName||''].some(name=>normalize(name).includes(query)));
     clearRows();catalogView.key=key;catalogView.kind=kind;catalogView.items=items;catalogView.grid=null;catalogView.columns=0;catalogView.stride=0;catalogView.focusIndex=0;catalogView.dragIndex=-1;
-    $('catalog-title').textContent=labels[kind];$('catalog-count').textContent=items.length+' de '+catalog[kind].length+' recursos';catalogRoot.dataset.kind=kind;catalogRoot.replaceChildren();catalogRoot.scrollTop=0;
+    $('catalog-title').textContent=labels[kind];$('catalog-realm-rule').hidden=kind!=='characters';$('catalog-count').textContent=items.length+' de '+catalog[kind].length+' recursos';catalogRoot.dataset.kind=kind;catalogRoot.replaceChildren();catalogRoot.scrollTop=0;
     if(kind!=='characters')catalogRoot.append(button('Quitar selección',()=>choose(null),'builder-clear'));
     if(!items.length){catalogRoot.append(text('div','No encontramos recursos con ese filtro.','builder-empty'));return}
     const grid=document.createElement('div');grid.className='builder-catalog-grid';grid.setAttribute('role','grid');grid.setAttribute('aria-label',labels[kind]);grid.setAttribute('aria-describedby','catalog-keyboard-help');grid.tabIndex=0;
@@ -169,6 +173,6 @@
   $('reset-build').addEventListener('click',()=>{if(!confirm('¿Vaciar este equipo?'))return;const n=current().name;state.teams[state.active]=emptyTeam(state.active+1);current().name=n;resetTarget();save();render()});
   $('export-build').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='equipos-del-guardian.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Equipos exportados')});
   $('import-build').addEventListener('click',()=>$('import-file').click());
-  $('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const imported=clean(JSON.parse(await file.text()));if(confirm('¿Reemplazar tus equipos actuales por los del archivo?')){state=imported;resetTarget(nextCharacterSlot());save();render();status('Equipos importados')}}catch{status('El archivo no es válido')}e.target.value=''});
+  $('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const imported=clean(JSON.parse(await file.text()));if(imported.teams.some(team=>new Set(team.slots.map(slot=>itemOf('characters',slot.character)?.group).filter(Boolean)).size>2)){status('El archivo contiene un equipo con más de dos reinos distintos');e.target.value='';return}if(confirm('¿Reemplazar tus equipos actuales por los del archivo?')){state=imported;resetTarget(nextCharacterSlot());save();render();status('Equipos importados')}}catch{status('El archivo no es válido')}e.target.value=''});
   render();
 })();

@@ -141,3 +141,18 @@
 .builder-catalog-row .builder-item-text{font-size:11px;line-height:1.15;padding:4px 3px}
 .builder-catalog-row .builder-item small{font-size:9px}
 @media(max-width:510px){.builder-items{--catalog-max-columns:4;--catalog-min-card-width:68px;--catalog-gap:5px;--catalog-label-height:46px;padding:8px}.builder-catalog-row .builder-item-text{font-size:9px;line-height:1.05;padding:3px 2px}.builder-catalog-row .builder-item small{font-size:8px}}
+
+/* El selector solo aparece cuando el Guardián pulsa una ranura o recurso. */
+.builder-dialog{width:min(440px,calc(100vw - 16px));height:min(820px,88vh);max-width:none;max-height:88dvh;padding:0;overflow:hidden;border:1px solid #536d5b;border-radius:10px;background:#151d19;color:var(--ink);box-shadow:0 24px 90px rgba(0,0,0,.66)}
+.builder-dialog::backdrop{background:rgba(4,9,6,.78);backdrop-filter:blur(5px)}
+.builder-dialog[open]{display:block}
+.builder-dialog .builder-catalog{width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:inherit}
+.builder-dialog .builder-catalog-header{flex-shrink:0}
+.builder-catalog-header-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.builder-catalog-header-top h2{margin-bottom:12px}
+.builder-catalog-header-top button{width:38px;height:38px;padding:0;font-size:24px;line-height:1}
+@media(max-width:510px){.builder-dialog{width:calc(100vw - 16px);height:86vh;max-height:86dvh;border-radius:8px}.builder-dialog .builder-catalog-header{padding:12px}.builder-catalog-header-top h2{font-size:24px}}
+
+.builder-realm-rule{margin:0 0 9px;color:#aebbac;font-size:11px}
+.builder-realm-rule[hidden],.builder-dialog-status:empty{display:none}
+.builder-dialog-status{margin:0 0 9px;padding:8px 10px;border:1px solid #a77e52;border-radius:4px;background:rgba(117,76,39,.22);color:#f0d2a3;font-size:12px;line-height:1.35}
