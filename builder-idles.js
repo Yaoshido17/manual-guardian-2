@@ -5,7 +5,7 @@ window.BUILDER_IDLE_FILES = Object.freeze(
   "lotan-cetarchon-DXDVPVtd.webp": "Lotan cetarchon.webp",
   "ogier-oathbound-BrEcJiBs.webp": "Ogier oathbond.webp",
   "murphy-fauxborn-UZ62Ty9F.webp": "Murphy fauxborn.webp",
-  "tulu-godking-l8eJ1G3B.webp": "Tulu Godking.webp",
+  "tulu-godking-l8eJ1G3B.webp": "Tulu Godking.webm",
   "helot-catena-58mkU-wf.webp": "Helot Catena.webp",
   "mason-B493CKVE.webp": "24.webp",
   "alva-cOY5jTS-.webp": "Alva.webp",
