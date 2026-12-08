@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const catalog=BUILDER_CATALOG;
+  const recommendations=typeof BUILDER_RECOMMENDATIONS!=='undefined'?BUILDER_RECOMMENDATIONS:{};
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
@@ -14,14 +15,14 @@
   const emptyTeam=n=>({name:'Equipo '+n,posse:'',slots:Array.from({length:4},emptySlot)});
   const validId=(type,value)=>typeof value==='string'&&index[type].has(value)?value:'';
   const bounded=(value,min,max,fallback)=>Number.isInteger(Number(value))?Math.min(max,Math.max(min,Number(value))):fallback;
-  function clean(raw){if(!raw||!Array.isArray(raw.teams))throw new Error('Formato no válido');const teams=raw.teams.slice(0,10).map((t,i)=>({name:String(t?.name||'Equipo '+(i+1)).slice(0,45),posse:validId('posses',t?.posse),slots:Array.from({length:4},(_,j)=>{const s=t?.slots?.[j]||{};return {character:validId('characters',s.character),wheels:[validId('wheels',s.wheels?.[0]),validId('wheels',s.wheels?.[1])],covenant:validId('covenants',s.covenant),level:bounded(s.level,1,60,60),exalt:bounded(s.exalt,0,12,0)}})}));if(!teams.length)throw new Error('No hay equipos');return {teams,active:bounded(raw.active,0,teams.length-1,0)}}
+  function clean(raw){if(!raw||!Array.isArray(raw.teams))throw new Error('Formato no válido');const teams=raw.teams.slice(0,10).map((t,i)=>({name:String(t?.name||'Equipo '+(i+1)).slice(0,45),posse:validId('posses',t?.posse),slots:Array.from({length:4},(_,j)=>{const s=t?.slots?.[j]||{},wheels=[validId('wheels',s.wheels?.[0]),validId('wheels',s.wheels?.[1])];if(wheels[0]&&wheels[0]===wheels[1])wheels[1]='';return {character:validId('characters',s.character),wheels,covenant:validId('covenants',s.covenant),level:bounded(s.level,1,60,60),exalt:bounded(s.exalt,0,12,0)}})}));if(!teams.length)throw new Error('No hay equipos');return {teams,active:bounded(raw.active,0,teams.length-1,0)}}
   let state={teams:[emptyTeam(1)],active:0};
   try{const raw=localStorage.getItem(cacheKey);if(raw)state=clean(JSON.parse(raw))}catch{}
   let kind='characters',group='all',target={type:'characters',slot:0,index:0},timer;
   const catalogRoot=$('catalog-items');
   const catalogDialog=$('catalog-dialog');
   const catalogMessage=$('catalog-message');
-  const catalogView={key:'',kind:'characters',items:[],grid:null,rows:new Map(),columns:0,stride:0,cardHeight:0,focusIndex:0,dragIndex:-1,frame:0,near:typeof IntersectionObserver!=='function'};
+  const catalogView={key:'',kind:'characters',items:[],grid:null,rows:new Map(),columns:0,stride:0,cardHeight:0,focusIndex:0,dragIndex:-1,frame:0,near:typeof IntersectionObserver!=='function',recommendationRank:new Map()};
   let tabsKey='',teamsKey='',posseKey='';
   const slotCards=[];
   // El catálogo no da a cada imagen una dirección hasta que entra en la zona visible.
@@ -39,7 +40,7 @@
   function idlePicture(item){const file=window.BUILDER_IDLE_FILES?.[item.file];if(!file)return null;const img=document.createElement('img');img.className='idle-art';img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';img.decoding='async';const src='assets/idles/stand-by/'+encodeURIComponent(file);if(idleImages){img.dataset.src=src;idleImages.observe(img)}else img.src=src;return img}
   function activeTarget(type,slot=-1,wheel=0){return target.type===type&&target.slot===slot&&(type!=='wheels'||target.index===wheel)}
   function setTarget(type,slot=-1,wheel=0){const wasOpen=catalogDialog.open;target={type,slot,index:wheel};if(kind!==type){kind=type;group='all';$('catalog-search').value='';catalogMessage.textContent=''}render();catalogView.near=true;if(!wasOpen){catalogMessage.textContent='';catalogDialog.showModal()}requestAnimationFrame(()=>{queueCatalogWindow();if(!wasOpen)$('catalog-search').focus({preventScroll:true})})}
-  function assign(type,id,slot=target.slot,wheel=target.index,advance=false){if(type==='posses'){current().posse=id}else{if(slot<0||slot>3)slot=current().slots.findIndex(s=>!s.character);if(slot<0)slot=0;const member=current().slots[slot];if(type==='characters'){if(id&&current().slots.some((other,i)=>i!==slot&&other.character===id)){status('Ese despertador ya está en este equipo');return false;}const chosen=itemOf('characters',id);const usedRealms=new Set(current().slots.map((other,i)=>i!==slot&&other.character?itemOf('characters',other.character)?.group:'').filter(Boolean));if(id&&chosen&&!usedRealms.has(chosen.group)&&usedRealms.size>=2){status('El equipo ya tiene dos reinos distintos. Elige un personaje de esos reinos.');return false;}member.character=id;if(!id){current().slots[slot]=emptySlot()}else if(advance){target={type,slot:nextCharacterSlot(),index:0}}}else if(type==='wheels'){member.wheels[wheel===1?1:0]=id}else if(type==='covenants'){member.covenant=id}}save();render();return true}
+  function assign(type,id,slot=target.slot,wheel=target.index,advance=false){if(type==='posses'){current().posse=id}else{if(slot<0||slot>3)slot=current().slots.findIndex(s=>!s.character);if(slot<0)slot=0;const member=current().slots[slot];if(type==='characters'){if(id&&current().slots.some((other,i)=>i!==slot&&other.character===id)){status('Ese despertador ya está en este equipo');return false;}const chosen=itemOf('characters',id);const usedRealms=new Set(current().slots.map((other,i)=>i!==slot&&other.character?itemOf('characters',other.character)?.group:'').filter(Boolean));if(id&&chosen&&!usedRealms.has(chosen.group)&&usedRealms.size>=2){status('El equipo ya tiene dos reinos distintos. Elige un personaje de esos reinos.');return false;}member.character=id;if(!id){current().slots[slot]=emptySlot()}else if(advance){target={type,slot:nextCharacterSlot(),index:0}}}else if(type==='wheels'){const wheelIndex=wheel===1?1:0,otherIndex=1-wheelIndex;if(id&&member.wheels[otherIndex]===id){status('Este personaje no puede equipar la misma rueda dos veces');return false;}member.wheels[wheelIndex]=id}else if(type==='covenants'){member.covenant=id}}save();render();return true}
   function nextCharacterSlot(){const i=current().slots.findIndex(s=>!s.character);return i===-1?0:i}
   function choose(item){if(kind==='characters'&&target.slot<0)target.slot=nextCharacterSlot();if(kind!=='posses'&&target.slot<0)target.slot=0;if(!assign(kind,item?.file||'',target.slot,target.index,true))return;catalogDialog.close()}
   function dropTarget(el,type,slot=-1,wheel=0){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over')});el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();el.classList.remove('drag-over');try{const data=JSON.parse(e.dataTransfer.getData('application/x-guardian-item'));if(data.kind!==type||!validId(type,data.file))return;target={type,slot,index:wheel};assign(type,data.file,slot,wheel)}catch{}})}
@@ -75,12 +76,15 @@
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function catalogItem(index){
     const item=catalogView.items[index],type=catalogView.kind;
-    const b=button('',()=>choose(item),'builder-item');b.draggable=true;b.dataset.catalogIndex=index;b.title=item.name;
-    b.tabIndex=-1;b.setAttribute('aria-label','Seleccionar '+item.name+(item.group?', '+(realms[item.group]||item.group):''));
+    const recommendationRank=catalogView.recommendationRank.get(item.file);
+    const recommended=recommendationRank!==undefined;
+    const recommendationLabel=recommended?' · Recomendado '+(recommendationRank+1):'';
+    const b=button('',()=>choose(item),'builder-item'+(recommended?' is-recommended':''));b.draggable=true;b.dataset.catalogIndex=index;b.title=item.name+recommendationLabel;
+    b.tabIndex=-1;b.setAttribute('aria-label','Seleccionar '+item.name+(item.group?', '+(realms[item.group]||item.group):'')+recommendationLabel);
     b.addEventListener('dragstart',e=>{catalogView.dragIndex=index;e.dataTransfer.setData('application/x-guardian-item',JSON.stringify({kind:type,file:item.file}));e.dataTransfer.effectAllowed='copy'});
     b.addEventListener('dragend',()=>{catalogView.dragIndex=-1;queueCatalogWindow()});
     b.addEventListener('focus',()=>{catalogView.focusIndex=index;updateCatalogTabStops()});
-    b.append(picture(item,true));const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
+    b.append(picture(item,true));if(recommended)b.append(text('span','★','builder-recommendation-star'));const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
     if(item.group)label.append(text('small',realms[item.group]||item.group));b.append(label);return b;
   }
   function releaseRow(row){if(catalogImages)row.querySelectorAll('img[data-src]').forEach(img=>catalogImages.unobserve(img));row.remove()}
@@ -154,9 +158,11 @@
   });
   if(typeof ResizeObserver==='function')new ResizeObserver(queueCatalogWindow).observe(catalogRoot);else window.addEventListener('resize',queueCatalogWindow,{passive:true});
   function renderCatalog(){
-    const query=normalize($('catalog-search').value.trim()),key=[kind,group,query].join('\n');if(key===catalogView.key)return;
+    const query=normalize($('catalog-search').value.trim()),recommendationKind=kind==='wheels'?'wheels':kind==='covenants'?'covenants':'',character= recommendationKind&&target.slot>=0?itemOf('characters',current().slots[target.slot]?.character):null,recommendedFiles=character?(recommendations[character.file]?.[recommendationKind]||[]):[],recommendationRank=new Map(recommendedFiles.map((file,i)=>[file,i])),key=[kind,group,query,target.slot,character?.file||''].join('\n');if(key===catalogView.key)return;
     const items=catalog[kind].filter(item=>(group==='all'||item.group===group)&&[item.name,item.originalName||'',item.spanishName||''].some(name=>normalize(name).includes(query)));
-    clearRows();catalogView.key=key;catalogView.kind=kind;catalogView.items=items;catalogView.grid=null;catalogView.columns=0;catalogView.stride=0;catalogView.focusIndex=0;catalogView.dragIndex=-1;
+    items.sort((a,b)=>(recommendationRank.get(a.file)??Number.MAX_SAFE_INTEGER)-(recommendationRank.get(b.file)??Number.MAX_SAFE_INTEGER));
+    const recommendationNote=$('catalog-recommendation-note');if(recommendationKind&&character){recommendationNote.hidden=false;recommendationNote.textContent=recommendedFiles.length?'Recomendaciones del Manual I para '+character.name+' · aparecen primero.':'La guía del Manual I no señala una recomendación específica de '+(recommendationKind==='wheels'?'ruedas':'pactos')+' para '+character.name+'.'}else{recommendationNote.hidden=true;recommendationNote.textContent=''}
+    clearRows();catalogView.key=key;catalogView.kind=kind;catalogView.items=items;catalogView.recommendationRank=recommendationRank;catalogView.grid=null;catalogView.columns=0;catalogView.stride=0;catalogView.focusIndex=0;catalogView.dragIndex=-1;
     $('catalog-title').textContent=labels[kind];$('catalog-realm-rule').hidden=kind!=='characters';$('catalog-count').textContent=items.length+' de '+catalog[kind].length+' recursos';catalogRoot.dataset.kind=kind;catalogRoot.replaceChildren();catalogRoot.scrollTop=0;
     if(kind!=='characters')catalogRoot.append(button('Quitar selección',()=>choose(null),'builder-clear'));
     if(!items.length){catalogRoot.append(text('div','No encontramos recursos con ese filtro.','builder-empty'));return}
