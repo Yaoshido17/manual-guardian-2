@@ -135,3 +135,9 @@
 .builder-catalog{width:100%}
 @media(max-width:1050px){.builder-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.builder-slots::before{inset:58px 0 auto;aspect-ratio:2.7/1}}
 @media(max-width:510px){.builder-slots{grid-template-columns:1fr;gap:12px}.builder-slots::before{display:none}.builder-slot{padding:8px}.builder-portrait.has-idle,.builder-portrait:not(.has-idle){aspect-ratio:4/3}.builder-slot .builder-gear{gap:7px}.wheel-options .gear-button:not(.covenant) img{width:36px;height:44px}}
+
+/* Catálogo compacto: cuatro personajes por fila, también en pantallas estrechas. */
+.builder-items{--catalog-columns:4;--catalog-max-columns:4;--catalog-min-card-width:72px;--catalog-gap:8px;--catalog-label-height:54px}
+.builder-catalog-row .builder-item-text{font-size:11px;line-height:1.15;padding:4px 3px}
+.builder-catalog-row .builder-item small{font-size:9px}
+@media(max-width:510px){.builder-items{--catalog-max-columns:4;--catalog-min-card-width:68px;--catalog-gap:5px;--catalog-label-height:46px;padding:8px}.builder-catalog-row .builder-item-text{font-size:9px;line-height:1.05;padding:3px 2px}.builder-catalog-row .builder-item small{font-size:8px}}

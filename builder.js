@@ -103,7 +103,7 @@
     const columns=Math.max(1,Math.min(maxColumns,Math.floor((width+gap)/(minCard+gap))));
     const cardWidth=(width-gap*(columns-1))/columns;
     const imageRatio=catalogView.kind==='wheels'?872/430:1;
-    const imageHeight=Math.max(80,Math.floor((cardWidth-2)*imageRatio)),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
+    const imageHeight=Math.max(58,Math.floor((cardWidth-2)*imageRatio)),cardHeight=imageHeight+labelHeight+2,stride=cardHeight+gap;
     const oldColumns=catalogView.columns,oldStride=catalogView.stride,oldScroll=catalogRoot.scrollTop,oldTop=grid.offsetTop;
     const geometryChanged=columns!==oldColumns||stride!==oldStride;
     if(columns!==oldColumns)clearRows();
