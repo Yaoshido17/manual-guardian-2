@@ -63,3 +63,16 @@
 .builder-idle-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:2px}
 .builder-portrait.has-idle .portrait-label{z-index:2;padding:16px 5px 7px;background:linear-gradient(0deg,#0b110eeb,transparent)}
 @media(max-width:510px){.builder-slots{gap:0}.builder-slots::before{display:none}.builder-slot{padding-inline:5px}.builder-idle-portrait{width:46px;height:60px;top:7px;left:7px}}
+
+/* Más ancho para la formación; el catálogo permanece a su derecha. */
+.builder-layout{grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr)}
+/* Ruedas compactas en una fila; el pacto mantiene su banda completa debajo. */
+.builder-slot .builder-gear{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.builder-slot .gear-button:not(.covenant){min-height:70px;padding:5px 3px;gap:2px}
+.builder-slot .gear-button:not(.covenant) img{flex:none;width:46px;height:46px;object-fit:contain}
+.builder-slot .gear-button:not(.covenant) span{max-width:100%;max-height:24px;overflow:hidden;white-space:normal;font-size:10px;line-height:1.1;text-align:center}
+.builder-slot .gear-button:not(.covenant) .plus{font-size:17px;line-height:1}
+.builder-slot .gear-button.covenant{min-height:52px;padding:5px 7px}
+.builder-slot .gear-button.covenant img{width:34px;height:34px;flex:0 0 34px}
+@media(max-width:1050px) and (min-width:821px){.builder-layout{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr)}}
+@media(max-width:620px){.builder-slot .gear-button:not(.covenant){min-height:66px}.builder-slot .gear-button:not(.covenant) img{width:42px;height:42px}.builder-slot .gear-button.covenant{min-height:50px}}
