@@ -156,3 +156,32 @@
 .builder-realm-rule{margin:0 0 9px;color:#aebbac;font-size:11px}
 .builder-realm-rule[hidden],.builder-dialog-status:empty{display:none}
 .builder-dialog-status{margin:0 0 9px;padding:8px 10px;border:1px solid #a77e52;border-radius:4px;background:rgba(117,76,39,.22);color:#f0d2a3;font-size:12px;line-height:1.35}
+
+/* El pacto queda frente al mini retrato; cada rueda tiene su propio panel horizontal. */
+.slot-stage{position:relative;min-width:0}
+.slot-stage>.gear-button.covenant{position:absolute;z-index:4;right:8px;bottom:8px;width:min(112px,38%);min-height:84px;flex-direction:column;gap:3px;padding:5px;border-color:rgba(214,197,145,.8);background:rgba(8,14,12,.86);box-shadow:0 3px 14px rgba(0,0,0,.42);backdrop-filter:blur(5px)}
+.slot-stage>.gear-button.covenant img{width:40px;height:40px;flex:0 0 40px}
+.slot-stage>.gear-button.covenant span{font-size:9px;line-height:1.05;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.slot-stage>.gear-button.covenant.has-item{width:min(94px,34%);height:90px;min-height:90px;justify-content:center;padding:3px}
+.slot-stage>.gear-button.covenant.has-item img{width:80px;height:80px;flex:0 0 80px;object-fit:contain}
+.slot-stage>.gear-button.covenant.has-item span{display:none}
+.builder-slot .builder-gear{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.builder-slot .builder-gear .gear-panel{padding:6px}
+.builder-slot .builder-gear .wheel-options{display:grid;grid-template-columns:1fr;gap:4px}
+.builder-slot .builder-gear .gear-button:not(.covenant){min-height:94px;padding:4px 3px;gap:3px}
+.builder-slot .builder-gear .gear-button:not(.covenant) img{width:54px;height:68px;object-fit:contain}
+.builder-slot .builder-gear .gear-button:not(.covenant) span{font-size:9px;line-height:1.1;text-align:center;white-space:normal}
+@media(max-width:510px){.slot-stage>.gear-button.covenant{right:6px;bottom:6px;width:min(108px,40%)}.builder-slot .builder-gear .gear-button:not(.covenant) img{width:48px;height:62px}}
+
+
+/* Ruedas apaisadas; el encabezado muestra el nombre equipado. */
+.builder-slot .builder-gear .gear-panel-title{min-height:20px;display:flex;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+.builder-slot .builder-gear .wheel-options .gear-button:not(.covenant){min-height:72px;display:flex;align-items:center;justify-content:center;flex-direction:row;padding:5px}
+.builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) img{width:88px;height:66px;object-fit:contain;transform:rotate(90deg)}
+.builder-slot .builder-gear .wheel-options .gear-button.has-item span{display:none}
+.builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) .plus{font-size:20px}
+.builder-slot .builder-gear .wheel-options .gear-button.has-item{position:relative;display:block;min-height:80px;height:80px;padding:0;overflow:hidden;container-type:size}
+.builder-slot .builder-gear .wheel-options .gear-button.has-item img{position:absolute;top:50%;left:50%;width:calc(100cqb - 4px);height:calc(100cqi - 4px);max-width:none;max-height:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
+@media(max-width:510px){.builder-slot .builder-gear .wheel-options .gear-button.has-item{min-height:72px;height:72px}}
+
+@media(max-width:510px){.builder-slot .builder-gear .wheel-options .gear-button:not(.covenant) img{width:78px;height:58px}}
