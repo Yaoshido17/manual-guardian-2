@@ -1356,7 +1356,7 @@ const BUILDER_CATALOG = {
       "group": ""
     },
     {
-      "name": "Lobo Estepario",
+      "name": "Lobo Solitario",
       "originalName": "Steppenwolf",
       "file": "Icon_Trinket_022-CvkQq-BV.webp",
       "group": ""
