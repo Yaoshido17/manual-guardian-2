@@ -18,7 +18,10 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_C04-uxErV0FM.webp"
     ],
     "covenants": [
-      "Icon_Trinket_006-CZg4chT7.webp"
+      "Icon_Trinket_006-CZg4chT7.webp",
+      "Icon_Trinket_010-CufC0h4q.webp",
+      "Icon_Trinket_008-G4lYhJ2b.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp"
     ]
   },
   "ramona-sXNDJPB4.webp": {
@@ -47,7 +50,8 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR43-BrO1J1TK.webp"
     ],
     "covenants": [
-      "Icon_Trinket_015-B84kRISm.webp"
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp"
     ]
   },
   "ramona-timeworn-BLVlCwLK.webp": {
@@ -77,7 +81,9 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR29-QJ1aWbcY.webp"
     ],
     "covenants": [
-      "Icon_Trinket_015-B84kRISm.webp"
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_016-gWxVZkt3.webp"
     ]
   },
   "pandia-ElD809gr.webp": {
@@ -145,7 +151,10 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR28-D0xuX-X2.webp"
     ],
     "covenants": [
-      "Icon_Trinket_015-B84kRISm.webp"
+      "Icon_Trinket_002-ClYlpeRt.webp",
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_022-CvkQq-BV.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp"
     ]
   },
   "mason-B493CKVE.webp": {
@@ -168,7 +177,11 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR21-Bsx3SQ3h.webp",
       "Weapon_Full_SR34-CblJpWwQ.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_016-gWxVZkt3.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_022-CvkQq-BV.webp"
+    ]
   },
   "ryker-DNVwq4wl.webp": {
     "wheels": [
@@ -225,7 +238,11 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR29-QJ1aWbcY.webp"
     ],
     "covenants": [
-      "Icon_Trinket_015-B84kRISm.webp"
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_019-BGxhYQ_E.webp",
+      "Icon_Trinket_016-gWxVZkt3.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_004-BkeWs7Ok.webp"
     ]
   },
   "kathigu-ra-C4G8bEWD.webp": {
@@ -248,7 +265,9 @@ const BUILDER_RECOMMENDATIONS = {
     ],
     "covenants": [
       "Icon_Trinket_020-DOese99x.webp",
-      "Icon_Trinket_011-CPTMgAvn.webp"
+      "Icon_Trinket_011-CPTMgAvn.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_004-BkeWs7Ok.webp"
     ]
   },
   "ogier-B_2KYdJu.webp": {
@@ -274,7 +293,11 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR17-Bncfl_PY.webp",
       "Weapon_Full_SR02-BXz71n4I.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_019-BGxhYQ_E.webp",
+      "Icon_Trinket_008-G4lYhJ2b.webp"
+    ]
   },
   "doll-Cbkwg17c.webp": {
     "wheels": [
@@ -321,7 +344,9 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_C08-BeQe3etU.webp",
       "Weapon_Full_ZL02-DVSjqgD1.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_022-CvkQq-BV.webp"
+    ]
   },
   "lily-DQJMiqlS.webp": {
     "wheels": [
@@ -334,7 +359,10 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_C04-uxErV0FM.webp",
       "Weapon_Full_SR16-BhyOIC3n.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_005-Clzn2zUb.webp",
+      "Icon_Trinket_022-CvkQq-BV.webp"
+    ]
   },
   "lotan-cetarchon-DXDVPVtd.webp": {
     "wheels": [
@@ -348,7 +376,8 @@ const BUILDER_RECOMMENDATIONS = {
     ],
     "covenants": [
       "Icon_Trinket_016-gWxVZkt3.webp",
-      "Icon_Trinket_022-CvkQq-BV.webp"
+      "Icon_Trinket_022-CvkQq-BV.webp",
+      "Icon_Trinket_008-G4lYhJ2b.webp"
     ]
   },
   "ogier-oathbound-BrEcJiBs.webp": {
@@ -587,7 +616,8 @@ const BUILDER_RECOMMENDATIONS = {
     "covenants": [
       "Icon_Trinket_005-Clzn2zUb.webp",
       "Icon_Trinket_014-BhoBLbiD.webp",
-      "Icon_Trinket_016-gWxVZkt3.webp"
+      "Icon_Trinket_016-gWxVZkt3.webp",
+      "Icon_Trinket_009-BQW6zyvN.webp"
     ]
   },
   "faint-B6zGFNH8.webp": {
@@ -805,7 +835,8 @@ const BUILDER_RECOMMENDATIONS = {
       "Icon_Trinket_014-BhoBLbiD.webp",
       "Icon_Trinket_010-CufC0h4q.webp",
       "Icon_Trinket_001-BjjSGaDF.webp",
-      "Icon_Trinket_008-G4lYhJ2b.webp"
+      "Icon_Trinket_008-G4lYhJ2b.webp",
+      "Icon_Trinket_005-Clzn2zUb.webp"
     ]
   },
   "erica-DKcqNDF0.webp": {
@@ -823,7 +854,11 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR28-D0xuX-X2.webp",
       "Weapon_Full_SR15-DNEqWBeG.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_020-DOese99x.webp",
+      "Icon_Trinket_010-CufC0h4q.webp"
+    ]
   },
   "arachne-BotTVxzK.webp": {
     "wheels": [
