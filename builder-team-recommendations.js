@@ -361,7 +361,21 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
     }
   },
   "Vivian": [["Vivian","Daffodil","Arachne","Horla"],["Vivian","Glotan","Gogier","Ryker"],["Vivian","Uv","Thais","Saya"]],
-  "Murphy: Fauxborn": [["Thais","Gmurphy","Pickman","Goliath"],["Gmurphy","Gtulu","Tulu","Miryam"],["Gmurphy","Tulu","Miryam","Goliath"]],
+  "Murphy: Fauxborn": {
+    recommendations: [
+      ["Thais","Gmurphy","Pickman","Goliath"],
+      ["Gmurphy","Gtulu","Tulu","Miryam"],
+      ["Gmurphy","Tulu","Miryam","Goliath"]
+    ],
+    compatibilityTeams: [
+      ["Murphy: Fauxborn","Goliath","Miryam","Tulu"],
+      ["Murphy: Fauxborn","Tulu","Miryam","Faros"],
+      ["Murphy: Fauxborn","Vortice","Tulu","Miryam"],
+      ["Murphy: Fauxborn","Murphy","Tulu","Caecus"],
+      ["Murphy: Fauxborn","Corposant","Aurita","Saya"],
+      ["Murphy: Fauxborn","Tulu: Godking","Tulu","Miryam"]
+    ]
+  },
   "Murphy: Falso nacido": [["Thais","Gmurphy","Pickman","Goliath"],["Gmurphy","Gtulu","Tulu","Miryam"],["Gmurphy","Tulu","Miryam","Goliath"]],
   "Faros": [["Faros","Xu","Caraboo","Celeste"],["Faros","Gtulu","Tulu","Gmurphy"],["Faros","Gtulu","Tulu","Aurita"]],
   "Corposant": [["Corpo","Thais","Pickman","Saya"],["Corpo","Aurita","Saya","Murphy"],["Corpo","Pontos","Gmurphy","Celeste"]],
