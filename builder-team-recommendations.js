@@ -80,7 +80,20 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
   },
   "Doll: Inferno": [["Gdoll","Thais","Nym","Xu"],["Gdoll","Xu","Lily","Nym"],["Gdoll","Xu","Caraboo","Agrippa"]],
   "Doll: Infierno": [["Gdoll","Thais","Nym","Xu"],["Gdoll","Xu","Lily","Nym"],["Gdoll","Xu","Caraboo","Agrippa"]],
-  "Mouchette": [["Mouchette","Helot","Thais","Faint"],["Mouchette","Helot","Faint","Aigis"],["Mouchette","Horla","Arachne","Glotan"]],
+  "Mouchette": {
+    recommendations: [
+      ["Mouchette","Helot","Thais","Faint"],
+      ["Mouchette","Helot","Faint","Aigis"],
+      ["Mouchette","Horla","Arachne","Glotan"]
+    ],
+    compatibilityTeams: [
+      ["Mouchette","Saya","Thais","Helot"],
+      ["Mouchette","Faint","Thais","Helot"],
+      ["Mouchette","Casiah","Clementine","Horla"],
+      ["Mouchette","Clementine","Arachne","Casiah"],
+      ["Mouchette","Jenkin","Arachne","Alva"]
+    ]
+  },
   "Nymphaea": {
     roles: {
       "DPS": [
