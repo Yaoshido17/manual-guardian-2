@@ -100,7 +100,7 @@
   function buildRecommendationPairEvidence(){
     const pairs=new Map(),partners=new Map(),lineups=[],seen=new Set();
     Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
-      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),['Compatibilidad',recommendation?.compatibilityTeams||[]]];
+      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),...(Array.isArray(recommendation?.recommendations)?[['General',recommendation.recommendations]]:[]),['Compatibilidad',recommendation?.compatibilityTeams||[]]];
       roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
         if(!Array.isArray(team))return;
         const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;
@@ -137,7 +137,7 @@
     root.replaceChildren();root.hidden=!first||!recommendation;if(root.hidden){recommendationCharacterFile='';recommendationRole='';return}
     if(recommendationCharacterFile!==first.file){recommendationCharacterFile=first.file;recommendationRole=roles[0]||''}
     if(roles.length&&!roleTeams[recommendationRole])recommendationRole=roles[0];
-    const teams=roleTeams?roleTeams[recommendationRole]:recommendation;
+    const teams=roleTeams?roleTeams[recommendationRole]:Array.isArray(recommendation)?recommendation:recommendation?.recommendations||[];
     if(!teams?.length){root.hidden=true;return}
     root.append(text('div','Equipos recomendados','kicker'),text('h2','Para '+first.name,'team-recommendations-title'));
     if(roles.length){const selector=document.createElement('div');selector.className='team-role-selector';selector.setAttribute('role','group');selector.setAttribute('aria-label','Rol de '+first.name);selector.append(text('span','Rol','team-role-label'));const choices=document.createElement('div');choices.className='team-role-options';roles.forEach(role=>{const selected=role===recommendationRole,choice=button(role,()=>{recommendationRole=role;renderTeamRecommendations();document.querySelector('.team-role-option[aria-pressed="true"]')?.focus({preventScroll:true})},'team-role-option');choice.setAttribute('aria-pressed',String(selected));choices.append(choice)});selector.append(choices);root.append(selector)}

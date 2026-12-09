@@ -1,6 +1,16 @@
 // Recomendaciones por rol basadas en las guías del Manual 1; las entradas con listas simples conservan sugerencias generales.
 const BUILDER_TEAM_RECOMMENDATIONS = {
-  "Pandia": [["Pandia","Pickman","Thais","Vivian"],["Pandia","Pickman","Thais","Nautila"],["Pandia","Gtulu","Tulu","Caecus"]],
+  "Pandia": {
+    recommendations: [
+      ["Pandia","Pickman","Thais","Vivian"],
+      ["Pandia","Pickman","Thais","Nautila"],
+      ["Pandia","Gtulu","Tulu","Caecus"],
+      ["Pandia","Thais","Saya","Pickman"],
+      ["Pandia","Thais","Caraboo","Pickman"],
+      ["Pandia","Thais","Ogier: Oathbound","Pickman"]
+    ],
+    compatibilityTeams: [["Pandia","Faint","Thais","Pickman"]]
+  },
   "Ramona: Bucle": {
     roles: {
       "Soporte": [
