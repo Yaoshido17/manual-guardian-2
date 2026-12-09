@@ -111,7 +111,26 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Nymphaea","Clementine","Arachne","Castor"]
     ]
   },
-  "24": [["24","Doll","Ogier","Ramona"],["24","Ogier","Graomna","Gdoll"],["24","Ogier","Tawil","Nautila"]],
+  "24": {
+    recommendations: [
+      ["24","Doll","Ogier","Ramona"],
+      ["24","Ogier","Graomna","Gdoll"],
+      ["24","Ogier","Tawil","Nautila"]
+    ],
+    compatibilityTeams: [
+      ["24","Ramona","Doll","Ogier"],
+      ["24","Ramona: Timeworn","Doll: Inferno","Ogier"],
+      ["24","Doll","Doll: Inferno","Ramona"],
+      ["24","Doll","Ogier","Tawil"]
+    ],
+    exalt12Teams: [
+      ["24","Ramona: Timeworn","Doll: Inferno","Ogier: Oathbound"],
+      ["24","Ramona","Doll","Ogier: Oathbound"],
+      ["24","Vivian","Tawil","Doll: Inferno"],
+      ["24","Vivian","Tawil","Hameln"],
+      ["24","Vivian","Tawil","Nautila"]
+    ]
+  },
   "Ryker": {
     roles: {
       "Soporte": [
