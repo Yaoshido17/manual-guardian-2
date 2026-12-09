@@ -100,7 +100,7 @@
   function buildRecommendationPairEvidence(){
     const pairs=new Map(),partners=new Map(),lineups=[],seen=new Set();
     Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
-      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),...(Array.isArray(recommendation?.recommendations)?[['General',recommendation.recommendations]]:[]),['Compatibilidad',recommendation?.compatibilityTeams||[]],...(Array.isArray(recommendation?.exalt12Teams)?[['Compatibilidad E+12',recommendation.exalt12Teams]]:[])];
+      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),...(Array.isArray(recommendation?.recommendations)?[['General',recommendation.recommendations]]:[]),['Compatibilidad',recommendation?.compatibilityTeams||[]],...Object.entries(recommendation?.compatibilityRoles||{}).map(([role,teams])=>['Compatibilidad '+role,teams]),...(Array.isArray(recommendation?.exalt12Teams)?[['Compatibilidad E+12',recommendation.exalt12Teams]]:[])];
       roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
         if(!Array.isArray(team))return;
         const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;

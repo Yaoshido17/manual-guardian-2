@@ -377,12 +377,87 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
     ]
   },
   "Murphy: Falso nacido": [["Thais","Gmurphy","Pickman","Goliath"],["Gmurphy","Gtulu","Tulu","Miryam"],["Gmurphy","Tulu","Miryam","Goliath"]],
-  "Faros": [["Faros","Xu","Caraboo","Celeste"],["Faros","Gtulu","Tulu","Gmurphy"],["Faros","Gtulu","Tulu","Aurita"]],
-  "Corposant": [["Corpo","Thais","Pickman","Saya"],["Corpo","Aurita","Saya","Murphy"],["Corpo","Pontos","Gmurphy","Celeste"]],
-  "Vortice": [["Vortice","Vivian","Pontos","Gmurphy"],["Vortice","Saya","Murphy","Thais"],["Vortice","Tawil","Tulu","Gtulu"]],
-  "Caecus": [["Caecus","Arachne","Wanda","Horla"],["Caecus","Gtulu","Tulu","Wanda"],["Caecus","Tawil","Hameln","Ryker"]],
-  "Goliath": [["Goliat","Gtulu","Tulu","Miryam"],["Goliat","Gmurphy","Tulu","Miryam"],["Goliat","Thais","Corpo","Saya"]],
-  "Miryam": [["Miryam","Gtulu","Tulu","Gmurphy"],["Miryam","Tulu","Goliat","Gmurphy"],["Miryam","Thais","Xu","Caraboo"]],
+  "Faros": {
+    recommendations: [
+      ["Faros","Xu","Caraboo","Celeste"],
+      ["Faros","Gtulu","Tulu","Gmurphy"],
+      ["Faros","Gtulu","Tulu","Aurita"]
+    ],
+    compatibilityTeams: [
+      ["Faros","Goliath","Murphy: Fauxborn","Miryam"],
+      ["Faros","Miryam","Murphy: Fauxborn","Tulu"],
+      ["Faros","Pontos","Tulu","Miryam"]
+    ],
+    compatibilityRoles: {
+      "Veneno": [
+        ["Faros","Doll: Inferno","Murphy: Fauxborn","Lily"],
+        ["Faros","Doll: Inferno","24","Miryam"]
+      ]
+    }
+  },
+  "Corposant": {
+    recommendations: [
+      ["Corpo","Thais","Pickman","Saya"],
+      ["Corpo","Aurita","Saya","Murphy"],
+      ["Corpo","Pontos","Gmurphy","Celeste"]
+    ],
+    compatibilityTeams: [
+      ["Corposant","Casiah","Aurita","Celeste"],
+      ["Corposant","Tulu","Aurita","Murphy: Fauxborn"],
+      ["Corposant","Tawil","Doll: Inferno","Murphy: Fauxborn"],
+      ["Corposant","Thais","Saya","Aurita"]
+    ]
+  },
+  "Vortice": {
+    recommendations: [
+      ["Vortice","Vivian","Pontos","Gmurphy"],
+      ["Vortice","Saya","Murphy","Thais"],
+      ["Vortice","Tawil","Tulu","Gtulu"]
+    ],
+    compatibilityTeams: [
+      ["Vortice","Murphy: Fauxborn","Miryam","Tulu"],
+      ["Vortice","Doll: Inferno","Tulu","Murphy"],
+      ["Vortice","Saya","Tulu","Miryam"],
+      ["Vortice","Pontos","Tulu","Doll: Inferno"]
+    ]
+  },
+  "Caecus": {
+    recommendations: [
+      ["Caecus","Arachne","Wanda","Horla"],
+      ["Caecus","Gtulu","Tulu","Wanda"],
+      ["Caecus","Tawil","Hameln","Ryker"]
+    ],
+    compatibilityTeams: [
+      ["Caecus","Pontos","Wanda","Horla"],
+      ["Caecus","Tulu","Arachne","Horla"],
+      ["Caecus","Murphy: Fauxborn","Tulu","Saya"],
+      ["Caecus","Arachne","Wanda","Horla"]
+    ]
+  },
+  "Goliath": {
+    recommendations: [
+      ["Goliat","Gtulu","Tulu","Miryam"],
+      ["Goliat","Gmurphy","Tulu","Miryam"],
+      ["Goliat","Thais","Corpo","Saya"]
+    ],
+    compatibilityTeams: [
+      ["Goliath","Tulu: Godking","Murphy: Fauxborn","Miryam"],
+      ["Goliath","Tulu","Murphy: Fauxborn","Faros"],
+      ["Goliath","Murphy: Fauxborn","Saya","Caecus"],
+      ["Goliath","Caraboo","Thais","Helot"],
+      ["Goliath","Vortice","Miryam","Murphy: Fauxborn"]
+    ]
+  },
+  "Miryam": {
+    recommendations: [["Miryam","Gtulu","Tulu","Gmurphy"],["Miryam","Tulu","Goliat","Gmurphy"],["Miryam","Thais","Xu","Caraboo"]],
+    compatibilityTeams: [
+      ["Miryam","Tulu: Godking","Tulu","Murphy: Fauxborn"],
+      ["Miryam","Faros","Goliath","Murphy: Fauxborn"],
+      ["Miryam","Faros","Tulu","Doll: Inferno"],
+      ["Miryam","Faros","24","Doll: Inferno"],
+      ["Miryam","Lily","Hameln","Doll: Inferno"]
+    ]
+  },
   "Murphy": [["Murphy","Saya","Vortice","Thais"],["Murphy","Gmurphy","Tulu","Goliath"],["Murphy","Caecus","Wanda","Arachne"]],
   "Celeste": [["Celeste","Vortice","Tulu","Caecus"],["Celeste","Corpo","Pontos","Casiah"],["Celeste","Helot","Ghelot","Aigis"]],
   "Sanga": [["Sanga","Thais","Salvador","Saya"],["Sanga","Gtulu","Tulu","Gmurphy"],["Sanga","Alva","Hameln","Vivian"]],
