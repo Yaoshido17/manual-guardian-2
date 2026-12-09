@@ -224,15 +224,100 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
   },
   "Sorel": [["Sorel","Pickman","Thais","Vivian"],["Sorel","Gtulu","Thais","Saya"],["Sorel","Saya","Thais","Pickman"]],
   "Faint": [["Faint","Mouchette","Helot","Ramona"],["Faint","Glotan","Ryker","Saya"],["Faint","Caecus","Gtulu","Tulu"]],
-  "Doresain": [["Doresain","Pickman","Saya","Thais"],["Doresain","Vivian","Caraboo","Agrippa"],["Doresain","Clementine","Pickman","Saya"]],
-  "Salvador": [["Salvador","Doresain","Ryker","Pickman"],["Salvador","Helot","Ramona","Faint"],["Salvador","Aurita","Corpo","Saya"]],
+  "Doresain": {
+    roles: {
+      "DPS": [
+        ["Doresain","Pickman","Saya","Thais"],
+        ["Doresain","Vivian","Caraboo","Agrippa"],
+        ["Doresain","Clementine","Pickman","Saya"]
+      ],
+      "Soporte": [
+        ["Doresain","Saya","24","Thais"],
+        ["Doresain","Uv","Pickman","Thais"],
+        ["Doresain","Daffodil","Clementine","Castor"],
+        ["Doresain","Aigis","Pollux","Castor"],
+        ["Doresain","Tawil","Thais","Pickman"]
+      ]
+    }
+  },
+  "Salvador": {
+    roles: {
+      "Tanque": [
+        ["Salvador","Doresain","Ryker","Pickman"],
+        ["Salvador","Helot","Ramona","Faint"],
+        ["Salvador","Aurita","Corposant","Saya"]
+      ],
+      "DPS": [
+        ["Salvador","Vivian","Hameln","Ryker"],
+        ["Salvador","Vivian","Thais","Doll: Inferno"],
+        ["Salvador","Saya","Thais","Pickman"],
+        ["Salvador","Saya","Thais","Ramona"],
+        ["Salvador","Arachne","Thais","Castor"],
+        ["Salvador","Clementine","Horla","Castor"]
+      ]
+    }
+  },
   "Helot: Catena": [["Catena","Helot","Thais","Aigis"],["Catena","Helot","Thais","Arachne"],["Catena","Aigis","Helot","Ryker"]],
   "Leigh": [["Leigh","Sorel","Pickman","Thais"],["Leigh","Glotan","Caraboo","Thais"],["Leigh","Caraboo","Doresain","Pickman"]],
   "Helot": [["Helot","Arachne","Horla","Thais"],["Helot","Vivian","Ramona","Faint"],["Helot","Glotan","Thais","Faint"]],
-  "Aigis": [["Aigis","Pollux","Castor","Arachne"],["Aigis","Mouchette","Glotan","Ryker"],["Aigis","Doresain","Leigh","Faint"]],
-  "Agrippa": [["Agrippa","Xu","Caraboo","Thais"],["Agrippa","Castor","Daffodil","Thais"],["Agrippa","Saya","Thais","Sorel"]],
+  "Aigis": {
+    roles: {
+      "Soporte": [
+        ["Aigis","Pollux","Castor","Arachne"],
+        ["Aigis","Mouchette","Glotan","Ryker"],
+        ["Aigis","Doresain","Leigh","Faint"]
+      ],
+      "DPS": [
+        ["Aigis","Caraboo","Pickman","Thais"],
+        ["Aigis","Doll: Inferno","Saya","Thais"],
+        ["Aigis","Doll: Inferno","Caraboo","Thais"],
+        ["Aigis","Saya","Pickman","Thais"],
+        ["Aigis","Caraboo","Vivian","Thais"]
+      ]
+    }
+  },
+  "Agrippa": {
+    roles: {
+      "Tanque": [
+        ["Agrippa","Xu","Caraboo","Thais"],
+        ["Agrippa","Castor","Daffodil","Thais"],
+        ["Agrippa","Saya","Thais","Sorel"]
+      ],
+      "DPS": [
+        ["Agrippa","Thais","Xu","Doll: Inferno"],
+        ["Agrippa","Thais","Xu","Ryker"],
+        ["Agrippa","Arachne","Thais","Horla"],
+        ["Agrippa","Arachne","Thais","Xu"],
+        ["Agrippa","Arachne","Pickman","Xu"],
+        ["Agrippa","Hameln","Xu","Lily"]
+      ],
+      "Veneno": [
+        ["Agrippa","Xu","Thais","Caraboo"],
+        ["Agrippa","Xu","Thais","Saya"],
+        ["Agrippa","Doll: Inferno","Caraboo","Xu"],
+        ["Agrippa","Ramona","Caraboo","Xu"],
+        ["Agrippa","Doll: Inferno","Caraboo","Hameln"],
+        ["Agrippa","Caraboo","Arachne","Xu"]
+      ]
+    }
+  },
   "Saya": [["Saya","Pollux","Castor","Aigis"],["Saya","Doresain","Pickman","Thais"],["Saya","Vortice","Murphy","Thais"]],
-  "Caraboo": [["Caraboo","Agrippa","Xu","Gdoll"],["Caraboo","Gmurphy","Gtulu","Gtulu"],["Caraboo","Sorel","Thais","Vivian"]],
+  "Caraboo": {
+    roles: {
+      "Soporte": [
+        ["Caraboo","Agrippa","Xu","Gdoll"],
+        ["Caraboo","Gmurphy","Gtulu","Tulu"],
+        ["Caraboo","Sorel","Thais","Vivian"]
+      ],
+      "DPS": [
+        ["Caraboo","Pontos","Pickman","Thais"],
+        ["Caraboo","Saya","Pickman","Thais"],
+        ["Caraboo","Faint","Vivian","Ryker"],
+        ["Caraboo","Doll: Inferno","Vivian","Thais"],
+        ["Caraboo","Salvador","Doll: Inferno","Thais"]
+      ]
+    }
+  },
   "Arachne": [["Arachne","Pollux","Castor","Aigis"],["Arachne","Mouchette","Horla","Glotan"],["Arachne","Aurita","Gtulu","Tulu"]],
   "Erica": [["Erica","Castor","Jenki","Arachne"],["Erica","Horla","Alva","Arachne"],["Erica","Vivian","Daff","Horla"]],
   "Castor": [["Castor","Pollux","Horla","Clemen"],["Castor","Jenkin","Horla","Vivian"],["Castor","Corpo","Tulu","Arachne"]],
@@ -240,10 +325,46 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
   "Daffodil": [["Daffodil","Horla","Arachne","Vivian"],["Daffodil","Ramona","Castor","Hameln"],["Daffodil","Xu","Castor","Arachne"]],
   "Tinct": [["Tinct","Hameln","Castor","Daff"],["Tinct","Doresain","Pickman","Thais"],["Tinct","Vivian","Glotan","Ryker"]],
   "Winkle": [["Winkle","Erica","Castor","Pollux"],["Winkle","Jenki","Horla","Castor"],["Winkle","Thais","Doresain","Thais"]],
-  "Jenkin": [["Jenkin","Caraboo","Pickman","Thais"],["Jenkin","Horla","Castor","Clementine"],["Jenkin","Horla","Arachne","Castor"]],
+  "Jenkin": {
+    roles: {
+      "DPS": [
+        ["Jenkin","Caraboo","Pickman","Thais"],
+        ["Jenkin","Horla","Castor","Clementine"],
+        ["Jenkin","Horla","Arachne","Castor"]
+      ],
+      "Soporte": [
+        ["Jenkin","Caraboo","Pickman","Thais"],
+        ["Jenkin","Doresain","Salvador","Clementine"],
+        ["Jenkin","Lotan: Cetarchon","Arachne","Ogier"],
+        ["Jenkin","Hameln","Daffodil","Ogier"]
+      ]
+    }
+  },
   "Casiah": [["Casiah","Glotan","Arachne","Horla"],["Casiah","Mouchette","Horla","Clementine"],["Casiah","Pontos","Corpo","Celeste"]],
-  "Clementine": [["Clemen","Kathigu-Ra","Horla","Vivian"],["Clemen","Doresain","Pickman","Thais"],["Clemen","Tawil","Arachne","Horla"]],
+  "Clementine": {
+    roles: {
+      "Soporte": [
+        ["Clemen","Kathigu-Ra","Horla","Vivian"],
+        ["Clemen","Doresain","Pickman","Thais"],
+        ["Clemen","Tawil","Arachne","Horla"]
+      ],
+      "DPS": [["Clementine","Arachne","Saya","Helot"]]
+    }
+  },
   "Liz": [["Liz","Clemen","Xu","Arachne"],["Liz","Xu","Horla","Arachne"],["Liz","Pickman","Horla","Thais"]],
   "Horla": [["Horla","Glotan","Hameln","Ryker"],["Horla","Sorel","Saya","Thais"],["Horla","Pollux","Castor","Aigis"]],
-  "Wanda": [["Wanda","Daff","Arachne","Horla"],["Caecus","Wanda","Tulu","Gtulu"],["Wanda","Gdoll","Horla","Hameln"]]
+  "Wanda": {
+    roles: {
+      "Tanque": [
+        ["Wanda","Daff","Arachne","Horla"],
+        ["Caecus","Wanda","Tulu","Gtulu"],
+        ["Wanda","Gdoll","Horla","Hameln"]
+      ],
+      "DPS": [
+        ["Wanda","Arachne","Doll: Inferno","Hameln"],
+        ["Wanda","Ramona","Arachne","Doll: Inferno"],
+        ["Wanda","Nautila","Arachne","Castor"]
+      ]
+    }
+  }
 };
