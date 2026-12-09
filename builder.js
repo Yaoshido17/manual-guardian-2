@@ -4,6 +4,7 @@
   const recommendations=typeof BUILDER_RECOMMENDATIONS!=='undefined'?BUILDER_RECOMMENDATIONS:{};
   const teamRecommendations=typeof BUILDER_TEAM_RECOMMENDATIONS!=='undefined'?BUILDER_TEAM_RECOMMENDATIONS:{};
   const covenantInformation=typeof BUILDER_COVENANT_INFO!=='undefined'?BUILDER_COVENANT_INFO:{};
+  const wheelInformation=typeof BUILDER_WHEEL_INFO!=='undefined'?BUILDER_WHEEL_INFO:{};
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
@@ -102,7 +103,17 @@
     teams.forEach((team,index)=>{const issue=recommendedTeamIssue(team),card=document.createElement('article');card.className='recommended-team'+(issue?' is-unavailable':'');card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label',issue?'Equipo '+(index+1)+'. No disponible: '+issue:'Aplicar equipo recomendado '+(index+1));if(issue)card.setAttribute('aria-disabled','true');else card.title='Haz clic para aplicar este equipo';const activate=()=>issue?status(issue):applyRecommendedTeam(team);card.addEventListener('click',activate);card.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();activate()});card.append(text('h3','Equipo '+(index+1)));if(issue)card.append(text('span',issue,'recommended-team-issue'));const members=document.createElement('div');members.className='recommended-team-members';team.forEach(name=>{const member=findTeamMember(name),tile=document.createElement('div');tile.className='recommended-team-member';if(member){const img=picture(member);img.alt=member.name;tile.append(img,text('span',member.name))}else tile.append(text('span',name,'recommended-team-missing'));members.append(tile)});card.append(members);grid.append(card)});
     root.append(grid);
   }
-  function openCovenantInfo(item){const info=covenantInformation[item.file],root=$('covenant-info-content');$('covenant-info-title').textContent=item.name;root.replaceChildren();if(!info){root.append(text('p','Aún no hay información disponible para este pacto.','covenant-info-unavailable'))}else{[['Conjunto de 3 piezas',info.threePiece],['Conjunto de 6 piezas',info.sixPiece],['Dónde se obtiene',info.location]].forEach(([heading,description])=>{const section=document.createElement('section');section.className='covenant-info-section';section.append(text('h3',heading),text('p',description));root.append(section)})}covenantInfoDialog.showModal()}
+  function openCatalogInfo(item,type){
+    const isWheel=type==='wheels',info=(isWheel?wheelInformation:covenantInformation)[item.file],root=$('covenant-info-content');
+    $('covenant-info-kicker').textContent='Información de '+(isWheel?'la rueda':'el pacto');$('covenant-info-title').textContent=item.name;root.replaceChildren();
+    if(!info)root.append(text('p','Aún no hay información disponible para '+(isWheel?'esta rueda.':'este pacto.'),'covenant-info-unavailable'));
+    else{
+      const wheelSections=(info.stat?[['Atributo principal',info.stat+(info.range?' · '+info.range:'')]]:[]).concat([['Efecto',info.effect]]);
+      const sections=isWheel?wheelSections:[['Conjunto de 3 piezas',info.threePiece],['Conjunto de 6 piezas',info.sixPiece],['Dónde se obtiene',info.location]];
+      sections.forEach(([heading,description])=>{const section=document.createElement('section');section.className='covenant-info-section';section.append(text('h3',heading),text('p',description));root.append(section)});
+    }
+    covenantInfoDialog.showModal()
+  }
   function catalogItem(index){
     const item=catalogView.items[index],type=catalogView.kind;
     const recommendationRank=catalogView.recommendationRank.get(item.file);
@@ -115,9 +126,9 @@
     b.addEventListener('focus',()=>{catalogView.focusIndex=index;updateCatalogTabStops()});
     b.append(picture(item,true));if(recommended)b.append(text('span','★','builder-recommendation-star'));const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
     if(item.group)label.append(text('small',realms[item.group]||item.group));b.append(label);
-    if(type!=='covenants')return b;
+    if(type!=='covenants'&&!(type==='wheels'&&wheelInformation[item.file]))return b;
     const shell=document.createElement('div');shell.className='builder-item-shell';shell.append(b);
-    const info=button('i',event=>{event.preventDefault();event.stopPropagation();openCovenantInfo(item)},'covenant-info-button');info.setAttribute('aria-label','Información de '+item.name);info.title='Ver información del pacto';shell.append(info);return shell;
+    const isWheel=type==='wheels',info=button('i',event=>{event.preventDefault();event.stopPropagation();openCatalogInfo(item,type)},'covenant-info-button');info.setAttribute('aria-label','Información de '+item.name);info.title='Ver información '+(isWheel?'de la rueda':'del pacto');shell.append(info);return shell;
   }
   function releaseRow(row){if(catalogImages)row.querySelectorAll('img[data-src]').forEach(img=>catalogImages.unobserve(img));row.remove()}
   function clearRows(){for(const row of catalogView.rows.values())releaseRow(row);catalogView.rows.clear()}
