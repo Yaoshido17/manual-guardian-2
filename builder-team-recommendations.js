@@ -76,10 +76,21 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       "Soporte": [
         ["Ryker","Ramona: Timeworn","Tawil","Doll: Inferno"],
         ["Ryker","Kathigu-Ra","Horla","Clementine"],
-        ["Ryker","Thais","Pickman","Doresain"]
+        ["Ryker","Thais","Pickman","Doresain"],
+        ["Ryker","Corposant","Hameln","Tulu"],
+        ["Ryker","Corposant","Pontos","Murphy"],
+        ["Ryker","Murphy: Fauxborn","Corposant","Aurita"]
       ],
       "DPS": [["Ryker","Saya","Thais","Pickman"]]
-    }
+    },
+    compatibilityTeams: [
+      ["Ryker","Caraboo","Saya","Thais"],
+      ["Ryker","Daffodil","Arachne","Clementine"],
+      ["Ryker","Vivian","Ogier: Oathbound","Lotan: Cetarchon"],
+      ["Ryker","Vivian","Ogier: Oathbound","Thais"],
+      ["Ryker","Vivian","Castor","Pollux"],
+      ["Ryker","Vivian","Jenkin","Arachne"]
+    ]
   },
   "Hameln": {
     roles: {

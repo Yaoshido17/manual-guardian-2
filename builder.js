@@ -100,7 +100,7 @@
   function buildRecommendationPairEvidence(){
     const pairs=new Map(),partners=new Map(),lineups=[],seen=new Set();
     Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
-      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:Object.entries(recommendation?.roles||{});
+      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),['Compatibilidad',recommendation?.compatibilityTeams||[]]];
       roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
         if(!Array.isArray(team))return;
         const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;
