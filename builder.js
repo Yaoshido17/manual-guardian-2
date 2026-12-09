@@ -98,20 +98,20 @@
   let recommendationCharacterFile='',recommendationRole='';
   function findTeamMember(name){const key=personKey(name),canonical=personAliases[key]||name,canonicalKey=personKey(canonical);return catalog.characters.find(item=>[item.name,item.spanishName,item.originalName].some(alias=>personKey(alias)===canonicalKey))||null}
   function buildRecommendationPairEvidence(){
-    const pairs=new Map(),partners=new Map(),seen=new Set();
+    const pairs=new Map(),partners=new Map(),lineups=[],seen=new Set();
     Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
       const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:Object.entries(recommendation?.roles||{});
       roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
         if(!Array.isArray(team))return;
         const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;
-        const composition=members.slice().sort().join('~'),source=[personKey(lead),role,composition].join('|');if(seen.has(source))return;seen.add(source);
+        const composition=members.slice().sort().join('~'),source=[personKey(lead),role,composition].join('|');if(seen.has(source))return;seen.add(source);if(members.length===4)lineups.push({members:[...members],lead,role});
         for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
           const [a,b]=[members[i],members[j]].sort(),key=a+'|'+b;pairs.set(key,(pairs.get(key)||0)+1);
           if(!partners.has(a))partners.set(a,new Set());if(!partners.has(b))partners.set(b,new Set());partners.get(a).add(b);partners.get(b).add(a);
         }
       }));
     });
-    return {pairs,partners};
+    return {pairs,partners,lineups};
   }
   const recommendationPairEvidence=buildRecommendationPairEvidence();
   function renderTeamCompatibility(){
@@ -123,10 +123,11 @@
       const leftPartners=recommendationPairEvidence.partners.get(a)||new Set(),rightPartners=recommendationPairEvidence.partners.get(b)||new Set(),common=[...leftPartners].filter(id=>id!==b&&rightPartners.has(id)&&id!==a);
       if(common.length)pairResults.push({left:members[i],right:members[j],score:Math.min(55,35+8*(common.length-1)),kind:'indirect',common:common.length});else pairResults.push({left:members[i],right:members[j],score:20,kind:'none'});
     }
-    const score=Math.round(pairResults.reduce((sum,pair)=>sum+pair.score,0)/pairResults.length),covered=pairResults.filter(pair=>pair.kind!=='none').length,coverage=Math.round(covered/pairResults.length*100),band=coverage<50?'limitado':score>=85?'muy-alto':score>=70?'alto':score>=50?'medio':'bajo';root.dataset.band=band;root.hidden=false;
+    const selectedFiles=new Set(members.map(member=>member.file)),matches=recommendationPairEvidence.lineups.map(lineup=>{const matched=[...selectedFiles].filter(file=>lineup.members.includes(file)).length,fit=Math.round(200*matched/(selectedFiles.size+lineup.members.length));return {...lineup,matched,fit}}).sort((a,b)=>b.fit-a.fit),bestMatch=matches[0],exactMatches=members.length===4?matches.filter(match=>match.fit===100):[],pairScore=Math.round(pairResults.reduce((sum,pair)=>sum+pair.score,0)/pairResults.length),score=exactMatches.length?100:Math.round(pairScore*.7+(bestMatch?.fit||0)*.3),covered=pairResults.filter(pair=>pair.kind!=='none').length,coverage=Math.round(covered/pairResults.length*100),band=coverage<50?'limitado':score>=85?'muy-alto':score>=70?'alto':score>=50?'medio':'bajo';root.dataset.band=band;root.hidden=false;
     const heading=document.createElement('div');heading.className='team-compatibility-heading';const title=document.createElement('div');title.append(text('div','Compatibilidad estimada','kicker'),text('h2','Vínculo del equipo','team-compatibility-title'));const scoreBadge=document.createElement('div');scoreBadge.className='team-compatibility-score';scoreBadge.append(text('strong',score+'%'),text('span',band==='limitado'?'Pocas referencias':band==='muy-alto'?'Muy alto':band==='alto'?'Alto':band==='medio'?'Medio':'Bajo'));heading.append(title,scoreBadge);root.append(heading);
     const track=document.createElement('div');track.className='team-compatibility-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Compatibilidad estimada del equipo');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(score));const fill=document.createElement('span');fill.style.width=score+'%';track.append(fill);root.append(track);
-    root.append(text('p',covered+' de '+pairResults.length+' parejas tienen referencias en las recomendaciones del Manual del Guardián I. El porcentaje resume esos datos; no representa una probabilidad de victoria.','team-compatibility-note'));
+    root.append(text('p',covered+' de '+pairResults.length+' parejas tienen referencias. El cálculo combina los vínculos entre personajes y las coincidencias con equipos completos recomendados del Manual del Guardián I; una formación idéntica a una recomendación alcanza el 100%. No representa una probabilidad de victoria.','team-compatibility-note'));
+    const matchNote=exactMatches.length?'Coincide exactamente con '+exactMatches.length+' '+(exactMatches.length===1?'equipo recomendado':'equipos recomendados'):bestMatch?.matched?'Mayor coincidencia: '+bestMatch.matched+' de '+bestMatch.members.length+' personajes con un equipo de '+(findTeamMember(bestMatch.lead)?.name||bestMatch.lead)+(bestMatch.role==='General'?'':' · '+bestMatch.role):'Sin coincidencia con equipos completos registrados';root.append(text('p',matchNote,'team-compatibility-lineup-note'));
     const details=document.createElement('details');details.className='team-compatibility-details';details.append(text('summary','Ver vínculos por pareja'));const list=document.createElement('ul');pairResults.forEach(pair=>{const row=document.createElement('li'),names=text('span',pair.left.name+' + '+pair.right.name),evidence=text('span',pair.kind==='direct'?'Directo · '+pair.count+' '+(pair.count===1?'equipo':'equipos'):pair.kind==='indirect'?'Indirecto · '+pair.common+' '+(pair.common===1?'compañero en común':'compañeros en común'):'Sin referencia en los equipos registrados');evidence.className='team-pair-evidence team-pair-'+pair.kind;row.append(names,evidence);list.append(row)});details.append(list);root.append(details);
   }
   function recommendedTeamIssue(team){if(!Array.isArray(team)||team.length!==4)return 'La recomendación no contiene cuatro personajes.';const members=team.map(findTeamMember);if(members.some(member=>!member))return 'Falta una imagen de personaje para esta recomendación.';if(new Set(members.map(member=>member.file)).size!==4)return 'Esta recomendación repite un personaje y no se puede aplicar.';if(new Set(members.map(member=>member.group).filter(Boolean)).size>2)return 'Esta recomendación supera el límite de dos reinos.';return ''}
