@@ -178,6 +178,12 @@
 .builder-team-recommendations{margin-top:22px;padding-top:17px;border-top:1px solid #35473c}
 .builder-team-recommendations[hidden]{display:none}
 .team-recommendations-title{margin:5px 0 13px;font:400 23px var(--serif);color:var(--ink)}
+.team-role-selector{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#aebbac;font-size:11px}
+.team-role-label{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.team-role-options{display:flex;flex-wrap:wrap;gap:6px}
+.team-role-option{min-height:30px;padding:5px 13px;border:1px solid #45574b;border-radius:999px;background:#111916;color:#d3ddd2;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:border-color .16s ease,color .16s ease,background .16s ease}
+.team-role-option:hover,.team-role-option:focus-visible{outline:0;border-color:#d7c897;color:#f2e8cb}
+.team-role-option[aria-pressed="true"]{border-color:#d7c897;background:rgba(215,200,151,.14);color:#f1dfae;box-shadow:0 0 0 1px rgba(215,200,151,.16)}
 .team-recommendations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .recommended-team{min-width:0;padding:10px;border:1px solid #3b4e43;border-radius:6px;background:linear-gradient(145deg,rgba(35,51,42,.82),rgba(17,25,21,.92));cursor:pointer;transition:border-color .16s ease,background-color .16s ease,transform .16s ease}
 .recommended-team:hover,.recommended-team:focus-visible{outline:0;border-color:#d7c897;box-shadow:0 0 0 1px rgba(215,200,151,.24);transform:translateY(-1px)}

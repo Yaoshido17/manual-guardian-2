@@ -12,7 +12,32 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
   "Ryker": [["Ryker","Glotan","Hameln","Lily"],["Ryker","Doresain","Saya","Thais"],["Ryker","Kathi","Horla","Clementine"]],
   "Hameln": [["Hameln","Vivian","Daffodil","Castor"],["Hameln","Gogier","Horla","Arachne"],["Hameln","Arachne","Jenkin","Castor"]],
   "Tawil": [["Tawil","24","Gdoll","Ogier"],["Tawil","Tulu","Gtulu","Miryam"],["Tawil","Pickman","Vivian","Thais"]],
-  "Kathigu-Ra": [["Kathi","Horla","Clementine","Ryker"],["Kathi","Horla","Clementine","Vivian"],["Kathi","Horla","Clementine","Winkle"]],
+  "Kathigu-Ra": {
+    roles: {
+      "DPS": [
+        ["Kathigu-Ra","Ryker","Karen","Ramona: Timeworn"],
+        ["Kathigu-Ra","Ryker","Doll: Inferno","Tawil"],
+        ["Kathigu-Ra","Ryker","Pontos","Murphy: Fauxborn"],
+        ["Kathigu-Ra","Ramona: Timeworn","Clementine","Horla"],
+        ["Kathigu-Ra","Arachne","Clementine","Horla"],
+        ["Kathigu-Ra","Aigis","Thais","Pickman"],
+        ["Kathigu-Ra","Ogier: Oathbound","Thais","Pickman"],
+        ["Kathigu-Ra","Ryker","Thais","Pickman"],
+        ["Clementine","Kathigu-Ra","Horla","Winkle"]
+      ],
+      "Tanque": [
+        ["Kathigu-Ra","Sorel","Thais","Pickman"],
+        ["Kathigu-Ra","Helot","Helot: Catena","Thais"],
+        ["Kathigu-Ra","Saya","Doresain","Thais"],
+        ["Kathigu-Ra","Helot","Thais","Alva"],
+        ["Kathigu-Ra","Leigh","Thais","Nymphaea"],
+        ["Kathigu-Ra","Murphy: Fauxborn","Pontos","Caecus"],
+        ["Kathigu-Ra","Corposant","Ryker","Pontos"],
+        ["Kathigu-Ra","Castor","Jenkin","Arachne"],
+        ["Kathigu-Ra","Clementine","Daffodil","Arachne"]
+      ]
+    }
+  },
   "Ogier": [["Ogier","Doresain","Saya","Thais"],["Ogier","Glotan","Ryker","Faint"],["Ogier","24","Tawil","Nautila"]],
   "Lotan": [["Lotan","Saya","Pickman","Thais"],["Lotan","Pickman","Thais","Helot"],["Lotan","Mouchette","Faint","Helot"]],
   "Doll": [["Doll","24","Ogier","Ramona"],["Doll","24","Gdoll","Tawil"],["Doll","24","Ogier","Gramona"]],
