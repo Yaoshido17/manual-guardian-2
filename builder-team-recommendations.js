@@ -23,7 +23,16 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Ramona: Timeworn","Ogier: Oathbound","Thais","Leigh"],
         ["Ramona: Timeworn","Leigh","Thais","Saya"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Ramona: Timeworn","Ogier: Oathbound","Hameln","Doll"],
+      ["Ramona: Timeworn","Castor","Pollux","Horla"],
+      ["Ramona: Timeworn","Ryker","Tawil","Ogier"],
+      ["Ramona: Timeworn","Kathigu-Ra","Clementine","Horla"],
+      ["Ramona: Timeworn","Lotan: Cetarchon","Ryker","Leigh"],
+      ["Ramona: Timeworn","Doll: Inferno","Ogier","24"],
+      ["Ramona: Timeworn","Doll","Ogier","24"]
+    ]
   },
   "Ramona": {
     roles: {
