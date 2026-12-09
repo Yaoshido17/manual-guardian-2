@@ -176,7 +176,24 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Tawil","Karen","Ramona: Timeworn","Ryker"],
         ["Tawil","Ogier: Oathbound","Ramona: Timeworn","Ryker"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Tawil","Doll: Inferno","Hameln","Ryker"],
+      ["Tawil","Karen","Ramona: Timeworn","Ryker"],
+      ["Tawil","Ogier: Oathbound","Ramona: Timeworn","Ryker"],
+      ["Tawil","Karen","Ramona: Timeworn","Ogier"],
+      ["Tawil","Vivian","Ryker","Ramona: Timeworn"],
+      ["Tawil","Ryker","Thais","Pickman"],
+      ["Tawil","Faint","Thais","Pickman"],
+      ["Tawil","Caraboo","Thais","Pickman"],
+      ["Tawil","Ogier: Oathbound","Thais","Pickman"],
+      ["Tawil","Vivian","Thais","Pickman"],
+      ["Tawil","Caecus","Goliath","Doll: Inferno"],
+      ["Tawil","Caecus","Goliath","Hameln"],
+      ["Tawil","Castor","Arachne","Hameln"],
+      ["Tawil","Clementine","Arachne","Horla"],
+      ["Tawil","Clementine","Arachne","Hameln"]
+    ]
   },
   "Kathigu-Ra": {
     roles: {
