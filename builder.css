@@ -254,3 +254,5 @@
 .covenant-info-section p,.covenant-info-unavailable{margin:0;color:#d1dbd0;font-size:14px;line-height:1.55}
 .covenant-info-unavailable{padding:13px;border:1px dashed #586a5d;border-radius:5px;color:#b7c5b6}
 @media(max-width:510px){.builder-info-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 32px)}.covenant-info-card{padding:16px}.covenant-info-header h2{font-size:24px}.covenant-info-section{padding:10px 11px}.covenant-info-section p{font-size:13px}}
+
+.covenant-info-section p{white-space:pre-line}

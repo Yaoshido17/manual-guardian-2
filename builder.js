@@ -5,6 +5,8 @@
   const teamRecommendations=typeof BUILDER_TEAM_RECOMMENDATIONS!=='undefined'?BUILDER_TEAM_RECOMMENDATIONS:{};
   const covenantInformation=typeof BUILDER_COVENANT_INFO!=='undefined'?BUILDER_COVENANT_INFO:{};
   const wheelInformation=typeof BUILDER_WHEEL_INFO!=='undefined'?BUILDER_WHEEL_INFO:{};
+  const posseInformation=typeof BUILDER_POSSE_INFO!=='undefined'?BUILDER_POSSE_INFO:{};
+  const posseSections=typeof BUILDER_POSSE_SECTIONS!=='undefined'?BUILDER_POSSE_SECTIONS:{legacy:'Legado desvanecido',other:'Otras',aequor:'Aequor',chaos:'Caos',caro:'Caro',ultra:'Ultra',unclassified:'Sin apartado'};
   const labels={characters:'Despertadores',wheels:'Ruedas',covenants:'Pactos',posses:'Poses'};
   const singular={characters:'Despertador',wheels:'Rueda',covenants:'Pacto',posses:'Pose'};
   const realms={chaos:'Caos',aequor:'Aequor',caro:'Caro',ultra:'Ultra'};
@@ -104,13 +106,15 @@
     root.append(grid);
   }
   function openCatalogInfo(item,type){
-    const isWheel=type==='wheels',info=(isWheel?wheelInformation:covenantInformation)[item.file],root=$('covenant-info-content');
-    $('covenant-info-kicker').textContent='Información de '+(isWheel?'la rueda':'el pacto');$('covenant-info-title').textContent=item.name;root.replaceChildren();
-    if(!info)root.append(text('p','Aún no hay información disponible para '+(isWheel?'esta rueda.':'este pacto.'),'covenant-info-unavailable'));
+    const isWheel=type==='wheels',isPosse=type==='posses',info=(isWheel?wheelInformation:isPosse?posseInformation:covenantInformation)[item.file],root=$('covenant-info-content');
+    $('covenant-info-kicker').textContent='Información de '+(isWheel?'la rueda':isPosse?'la pose':'el pacto');$('covenant-info-title').textContent=item.name;root.replaceChildren();
+    if(!info)root.append(text('p','Aún no hay información disponible para '+(isWheel?'esta rueda.':isPosse?'esta pose.':'este pacto.'),'covenant-info-unavailable'));
     else{
       const wheelSections=(info.stat?[['Atributo principal',info.stat+(info.range?' · '+info.range:'')]]:[]).concat([['Efecto',info.effect]]);
-      const sections=isWheel?wheelSections:[['Conjunto de 3 piezas',info.threePiece],['Conjunto de 6 piezas',info.sixPiece],['Dónde se obtiene',info.location]];
+      const posseContent=[['Apartado',posseSections[info.section]||'Sin apartado'],...(info.memory?[['Memoria',info.memory]]:[]),...(info.effect?[['Efecto',info.effect]]:[])];
+      const sections=isWheel?wheelSections:isPosse?posseContent:[['Conjunto de 3 piezas',info.threePiece],['Conjunto de 6 piezas',info.sixPiece],['Dónde se obtiene',info.location]];
       sections.forEach(([heading,description])=>{const section=document.createElement('section');section.className='covenant-info-section';section.append(text('h3',heading),text('p',description));root.append(section)});
+      if(isPosse&&!info.effect)root.append(text('p','El manual no incluye una descripción para esta pose.','covenant-info-unavailable'));
     }
     covenantInfoDialog.showModal()
   }
@@ -125,10 +129,10 @@
     b.addEventListener('dragend',()=>{catalogView.dragIndex=-1;queueCatalogWindow()});
     b.addEventListener('focus',()=>{catalogView.focusIndex=index;updateCatalogTabStops()});
     b.append(picture(item,true));if(recommended)b.append(text('span','★','builder-recommendation-star'));const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
-    if(item.group)label.append(text('small',realms[item.group]||item.group));b.append(label);
-    if(type!=='covenants'&&!(type==='wheels'&&wheelInformation[item.file]))return b;
+    const category=type==='posses'?(posseInformation[item.file]?.section||'unclassified'):item.group;if(category)label.append(text('small',type==='posses'?(posseSections[category]||'Sin apartado'):(realms[item.group]||item.group)));b.append(label);
+    if(type!=='covenants'&&type!=='posses'&&!(type==='wheels'&&wheelInformation[item.file]))return b;
     const shell=document.createElement('div');shell.className='builder-item-shell';shell.append(b);
-    const isWheel=type==='wheels',info=button('i',event=>{event.preventDefault();event.stopPropagation();openCatalogInfo(item,type)},'covenant-info-button');info.setAttribute('aria-label','Información de '+item.name);info.title='Ver información '+(isWheel?'de la rueda':'del pacto');shell.append(info);return shell;
+    const isWheel=type==='wheels',isPosse=type==='posses',info=button('i',event=>{event.preventDefault();event.stopPropagation();openCatalogInfo(item,type)},'covenant-info-button');info.setAttribute('aria-label','Información de '+item.name);info.title='Ver información '+(isWheel?'de la rueda':isPosse?'de la pose':'del pacto');shell.append(info);return shell;
   }
   function releaseRow(row){if(catalogImages)row.querySelectorAll('img[data-src]').forEach(img=>catalogImages.unobserve(img));row.remove()}
   function clearRows(){for(const row of catalogView.rows.values())releaseRow(row);catalogView.rows.clear()}
@@ -205,7 +209,7 @@
   function characterRealmsOutsideTarget(){const used=new Set();current().slots.forEach((slot,index)=>{if(index===target.slot||!slot.character)return;const realm=itemOf('characters',slot.character)?.group;if(realm)used.add(realm)});return used}
   function renderCatalog(){
     const query=normalize($('catalog-search').value.trim()),recommendationKind=kind==='wheels'||kind==='covenants'?kind:'',character=recommendationKind&&target.slot>=0?itemOf('characters',current().slots[target.slot]?.character):null,recommendedFiles=character?(recommendations[character.file]?.[recommendationKind]||[]):[],recommendationRank=new Map(recommendedFiles.map((file,i)=>[file,i])),restrictedRealms=kind==='characters'?characterRealmsOutsideTarget():new Set(),realmLock=restrictedRealms.size>=2?[...restrictedRealms].sort().join('|'):'',usedWheels=kind==='wheels'?usedWheelsOutsideTarget(target.slot,target.index):new Set(),wheelLock=[...usedWheels].sort().join('|'),key=[kind,group,query,target.slot,character?.file||'',realmLock,wheelLock].join('\n');if(key===catalogView.key)return;
-    const items=catalog[kind].filter(item=>(group==='all'||item.group===group)&&(!realmLock||restrictedRealms.has(item.group))&&(!usedWheels.has(item.file))&&[item.name,item.originalName||'',item.spanishName||''].some(name=>normalize(name).includes(query)));
+    const items=catalog[kind].filter(item=>(group==='all'||(kind==='posses'?(posseInformation[item.file]?.section||'unclassified')===group:item.group===group))&&(!realmLock||restrictedRealms.has(item.group))&&(!usedWheels.has(item.file))&&[item.name,item.originalName||'',item.spanishName||''].some(name=>normalize(name).includes(query)));
     items.sort((a,b)=>(recommendationRank.get(a.file)??Number.MAX_SAFE_INTEGER)-(recommendationRank.get(b.file)??Number.MAX_SAFE_INTEGER));
     const recommendationNote=$('catalog-recommendation-note'),notes=[];if(recommendationKind&&character)notes.push(recommendedFiles.length?'Recomendaciones de la guía para '+character.name+' · aparecen primero.':'La guía no señala una recomendación específica de '+(recommendationKind==='wheels'?'ruedas':'pactos')+' para '+character.name+'.');if(kind==='wheels')notes.push('Cada rueda se puede usar una sola vez por equipo; las ruedas equipadas en otro espacio no aparecen aquí.');recommendationNote.hidden=!notes.length;recommendationNote.textContent=notes.join(' ');
     clearRows();catalogView.key=key;catalogView.kind=kind;catalogView.items=items;catalogView.recommendationRank=recommendationRank;catalogView.grid=null;catalogView.columns=0;catalogView.stride=0;catalogView.focusIndex=0;catalogView.dragIndex=-1;
@@ -216,7 +220,7 @@
     grid.addEventListener('focus',e=>{if(e.target===grid)focusCatalogIndex(catalogView.focusIndex)});
     catalogRoot.append(grid);catalogView.grid=grid;updateCatalogWindow();
   }
-  function renderTabs(){const allowedRealms=kind==='characters'?characterRealmsOutsideTarget():new Set();if(kind==='characters'&&allowedRealms.size>=2&&group!=='all'&&!allowedRealms.has(group))group='all';const realmLock=kind==='characters'&&allowedRealms.size>=2?[...allowedRealms].sort().join('|'):'';const key=[kind,group,realmLock].join('\n');if(key===tabsKey)return;tabsKey=key;const root=$('catalog-tabs');root.replaceChildren();Object.keys(labels).forEach(type=>{const b=button(labels[type],()=>setTarget(type,type==='posses'?-1:target.slot<0?nextCharacterSlot():target.slot));b.dataset.focusKey='catalog-tab-'+type;b.classList.toggle('active',type===kind);b.setAttribute('aria-pressed',String(type===kind));root.append(b)});const filters=$('catalog-filters');filters.replaceChildren();const realmFilters=Object.entries(realms).filter(([realm])=>!realmLock||allowedRealms.has(realm));const groups=[['all','Todos'],...(kind==='characters'?realmFilters:kind==='wheels'?[['SSR','SSR'],['SR','SR'],['R','R'],['Especial','Especial']]:[])];if(groups.length>1)groups.forEach(([key,label])=>{const b=button(label,()=>{group=key;const focus='catalog-filter-'+key;renderTabs();renderCatalog();restoreFocus(focus)});b.dataset.focusKey='catalog-filter-'+key;b.classList.toggle('active',group===key);b.setAttribute('aria-pressed',String(group===key));filters.append(b)})}
+  function renderTabs(){const allowedRealms=kind==='characters'?characterRealmsOutsideTarget():new Set();if(kind==='characters'&&allowedRealms.size>=2&&group!=='all'&&!allowedRealms.has(group))group='all';const realmLock=kind==='characters'&&allowedRealms.size>=2?[...allowedRealms].sort().join('|'):'';const key=[kind,group,realmLock].join('\n');if(key===tabsKey)return;tabsKey=key;const root=$('catalog-tabs');root.replaceChildren();Object.keys(labels).forEach(type=>{const b=button(labels[type],()=>setTarget(type,type==='posses'?-1:target.slot<0?nextCharacterSlot():target.slot));b.dataset.focusKey='catalog-tab-'+type;b.classList.toggle('active',type===kind);b.setAttribute('aria-pressed',String(type===kind));root.append(b)});const filters=$('catalog-filters');filters.replaceChildren();const realmFilters=Object.entries(realms).filter(([realm])=>!realmLock||allowedRealms.has(realm));const groups=[['all','Todos'],...(kind==='characters'?realmFilters:kind==='wheels'?[['SSR','SSR'],['SR','SR'],['R','R'],['Especial','Especial']]:kind==='posses'?Object.entries(posseSections):[])];if(groups.length>1)groups.forEach(([key,label])=>{const b=button(label,()=>{group=key;const focus='catalog-filter-'+key;renderTabs();renderCatalog();restoreFocus(focus)});b.dataset.focusKey='catalog-filter-'+key;b.classList.toggle('active',group===key);b.setAttribute('aria-pressed',String(group===key));filters.append(b)})}
   function restoreFocus(key){if(!key)return;const active=document.activeElement;if(active?.dataset.focusKey===key)return;const nodes=[...document.querySelectorAll('[data-focus-key]')];let node=nodes.find(el=>el.dataset.focusKey===key&&!el.disabled);if(!node){const fallback=key==='posse-clear'?'posse-select':key.startsWith('character-clear-')?key.replace('character-clear-','character-'):key==='team-add'?'team-'+state.active:'';node=nodes.find(el=>el.dataset.focusKey===fallback)}node?.focus({preventScroll:true})}
   function render(){const focused=document.activeElement?.dataset.focusKey;renderTeams();renderPosse();renderSlots();renderTeamRecommendations();renderTabs();renderCatalog();restoreFocus(focused)}
   function refreshIdleMotion(){if(idleImages)document.querySelectorAll('#slots .idle-art[data-src]').forEach(media=>idleImages.unobserve(media));$('slots').replaceChildren();slotCards.length=0;renderSlots()}
