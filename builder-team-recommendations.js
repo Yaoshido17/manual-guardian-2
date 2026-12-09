@@ -458,9 +458,48 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Miryam","Lily","Hameln","Doll: Inferno"]
     ]
   },
-  "Murphy": [["Murphy","Saya","Vortice","Thais"],["Murphy","Gmurphy","Tulu","Goliath"],["Murphy","Caecus","Wanda","Arachne"]],
-  "Celeste": [["Celeste","Vortice","Tulu","Caecus"],["Celeste","Corpo","Pontos","Casiah"],["Celeste","Helot","Ghelot","Aigis"]],
-  "Sanga": [["Sanga","Thais","Salvador","Saya"],["Sanga","Gtulu","Tulu","Gmurphy"],["Sanga","Alva","Hameln","Vivian"]],
+  "Murphy": {
+    recommendations: [["Murphy","Saya","Vortice","Thais"],["Murphy","Gmurphy","Tulu","Goliath"],["Murphy","Caecus","Wanda","Arachne"]],
+    compatibilityTeams: [
+      ["Murphy","Murphy: Fauxborn","Tulu","Miryam"],
+      ["Murphy","Murphy: Fauxborn","Tulu: Godking","Miryam"],
+      ["Murphy","Caecus","Tulu","Castor"],
+      ["Murphy","Vortice","Saya","Thais"],
+      ["Murphy","Agrippa","Faros","Thais"]
+    ]
+  },
+  "Celeste": {
+    recommendations: [["Celeste","Vortice","Tulu","Caecus"],["Celeste","Corpo","Pontos","Casiah"],["Celeste","Helot","Ghelot","Aigis"]],
+    compatibilityTeams: [
+      ["Celeste","Miryam","Tulu","Tulu: Godking"],
+      ["Celeste","Pontos","Caecus","Tulu"],
+      ["Celeste","Vortice","Murphy: Fauxborn","Miryam"],
+      ["Celeste","Helot","Faint","Helot: Catena"],
+      ["Celeste","Murphy: Fauxborn","Faros","Castor"]
+    ]
+  },
+  "Aurita": {
+    compatibilityTeams: [
+      ["Aurita","Murphy: Fauxborn","Tulu","Tulu: Godking"],
+      ["Aurita","Faros","Tulu","Doll: Inferno"],
+      ["Aurita","Corposant","Saya","Murphy"],
+      ["Aurita","Tulu","Tulu: Godking","Casiah"],
+      ["Aurita","Celeste","Goliath","Tulu"],
+      ["Aurita","Saya","Corposant","Celeste"],
+      ["Aurita","Jenkin","Tulu: Godking","Celeste"],
+      ["Aurita","Corposant","Pontos","Casiah"]
+    ]
+  },
+  "Sanga": {
+    recommendations: [["Sanga","Thais","Salvador","Saya"],["Sanga","Gtulu","Tulu","Gmurphy"],["Sanga","Alva","Hameln","Vivian"]],
+    compatibilityTeams: [
+      ["Sanga","Castor","Erica","Murphy: Fauxborn"],
+      ["Sanga","Pontos","Caecus","Tulu"],
+      ["Sanga","Caecus","Tulu: Godking","Tulu"],
+      ["Sanga","Murphy","Doll: Inferno","Tulu"],
+      ["Sanga","Horla","Arachne","Murphy"]
+    ]
+  },
   "Tulu": [["Tulu","Saya","Thais","Corpo"],["Tulu","Miryam","Gmurphy","Goliath"],["Tulu","Gtulu","Gmurphy","Miryam"]],
   "Pontos": [["Pontos","Sorel","Thais","Saya"],["Pontos","Gmurphy","Corpo","Celeste"],["Pontos","Aurita","Saya","Gmurphy"]],
   "Thais": [["Thais","Mouchett","Helot","Faint"],["Thais","Liz","Xu","Arachne"],["Thais","Daffodil","Arachne","Castor"]],
