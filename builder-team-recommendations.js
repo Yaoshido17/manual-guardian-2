@@ -500,10 +500,39 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Sanga","Horla","Arachne","Murphy"]
     ]
   },
-  "Tulu": [["Tulu","Saya","Thais","Corpo"],["Tulu","Miryam","Gmurphy","Goliath"],["Tulu","Gtulu","Gmurphy","Miryam"]],
-  "Pontos": [["Pontos","Sorel","Thais","Saya"],["Pontos","Gmurphy","Corpo","Celeste"],["Pontos","Aurita","Saya","Gmurphy"]],
+  "Tulu": {
+    recommendations: [["Tulu","Saya","Thais","Corpo"],["Tulu","Miryam","Gmurphy","Goliath"],["Tulu","Gtulu","Gmurphy","Miryam"]],
+    compatibilityTeams: [
+      ["Tulu","Tulu: Godking","Murphy: Fauxborn","Miryam"],
+      ["Tulu","Goliath","Murphy: Fauxborn","Miryam"],
+      ["Tulu","Goliath","Murphy: Fauxborn","Faros"],
+      ["Tulu","Vortice","Murphy: Fauxborn","Tulu: Godking"]
+    ]
+  },
+  "Pontos": {
+    recommendations: [["Pontos","Sorel","Thais","Saya"],["Pontos","Gmurphy","Corpo","Celeste"],["Pontos","Aurita","Saya","Gmurphy"]],
+    compatibilityTeams: [
+      ["Pontos","Caecus","Tulu","Doll: Inferno"],
+      ["Pontos","Sorel","Thais","Saya"],
+      ["Pontos","Tulu: Godking","Murphy: Fauxborn","Miryam"],
+      ["Pontos","Corposant","Murphy: Fauxborn","Celeste"],
+      ["Pontos","Aurita","Murphy: Fauxborn","Saya"]
+    ]
+  },
   "Thais": [["Thais","Mouchett","Helot","Faint"],["Thais","Liz","Xu","Arachne"],["Thais","Daffodil","Arachne","Castor"]],
-  "Xu": [["Xu","Caraboo","Gdoll","Lily"],["Xu","Thais","Nym","Saya"],["Xu","Aurita","Faros","Faint"]],
+  "Xu": {
+    recommendations: [["Xu","Caraboo","Gdoll","Lily"],["Xu","Thais","Nym","Saya"],["Xu","Aurita","Faros","Faint"]],
+    compatibilityTeams: [
+      ["Xu","Doll: Inferno","Lily","Nymphaea"],
+      ["Xu","Hameln","Thais","Nymphaea"],
+      ["Xu","Doll: Inferno","Agrippa","Thais"],
+      ["Xu","Liz","Arachne","Thais"],
+      ["Xu","Liz","Clementine","Horla"],
+      ["Xu","Faros","Aurita","Murphy"],
+      ["Xu","Faros","Thais","Pickman"],
+      ["Xu","Doll: Inferno","Karen","Lily"]
+    ]
+  },
   "Uv": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
   "Uvhash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
   "Uvash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
@@ -519,10 +548,43 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Pickman","Thais","Ryker","Hameln"],
         ["Pickman","Arachne","Horla","Clementine"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Pickman","Lotan: Cetarchon","Saya","Ryker"],
+      ["Pickman","Pandia","Thais","Vivian"],
+      ["Pickman","Pandia","Thais","Doll: Inferno"],
+      ["Pickman","Arachne","Castor","Jenkin"],
+      ["Pickman","Pollux","Castor","Thais"],
+      ["Pickman","Sorel","Thais","Saya"],
+      ["Pickman","Ogier: Oathbound","Salvador","Doresain"],
+      ["Pickman","Vivian","Salvador","Doresain"],
+      ["Pickman","Saya","Salvador","Doresain"]
+    ]
   },
-  "Sorel": [["Sorel","Pickman","Thais","Vivian"],["Sorel","Gtulu","Thais","Saya"],["Sorel","Saya","Thais","Pickman"]],
-  "Faint": [["Faint","Mouchette","Helot","Ramona"],["Faint","Glotan","Ryker","Saya"],["Faint","Caecus","Gtulu","Tulu"]],
+  "Sorel": {
+    recommendations: [["Sorel","Pickman","Thais","Vivian"],["Sorel","Gtulu","Thais","Saya"],["Sorel","Saya","Thais","Pickman"]],
+    compatibilityTeams: [
+      ["Sorel","Thais","Pickman","Leigh"],
+      ["Sorel","Thais","Pickman","Saya"],
+      ["Sorel","Thais","Caraboo","Pickman"],
+      ["Sorel","Thais","Pontos","Pickman"],
+      ["Sorel","Leigh","Vivian","Thais"],
+      ["Sorel","Pickman","Aigis","Thais"],
+      ["Sorel","Pickman","Vivian","Thais"],
+      ["Sorel","Caraboo","Vivian","Thais"],
+      ["Sorel","Saya","Vivian","Thais"]
+    ]
+  },
+  "Faint": {
+    recommendations: [["Faint","Mouchette","Helot","Ramona"],["Faint","Glotan","Ryker","Saya"],["Faint","Caecus","Gtulu","Tulu"]],
+    compatibilityTeams: [
+      ["Faint","Helot","Mouchette","Ramona"],
+      ["Faint","Helot","Mouchette","Thais"],
+      ["Faint","Uvhash","Thais","Winkle"],
+      ["Faint","Uvhash","Horla","Winkle"],
+      ["Faint","Pickman","Sorel","Thais"]
+    ]
+  },
   "Doresain": {
     roles: {
       "DPS": [
