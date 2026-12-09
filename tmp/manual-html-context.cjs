@@ -1,0 +1,1 @@
+const fs=require('fs'),s=fs.readFileSync('outputs/manual-guardian-site/index.html','utf8');for(const q of ['Alva Tanque','Alva Dps','Ramona Soporte','Ramona dps','Kathy Defensiva','Equipo']){const i=s.indexOf(q);console.log('\nQ '+q+' at '+i);if(i>=0)console.log(s.slice(Math.max(0,i-220),i+320).replace(/\s+/g,' '))}

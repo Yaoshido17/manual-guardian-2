@@ -1,17 +1,112 @@
-// Composiciones transcritas de Equipos.pdf. Los alias conservan los nombres abreviados del documento.
+// Recomendaciones por rol basadas en las guías del Manual 1; las entradas con listas simples conservan sugerencias generales.
 const BUILDER_TEAM_RECOMMENDATIONS = {
   "Pandia": [["Pandia","Pickman","Thais","Vivian"],["Pandia","Pickman","Thais","Nautila"],["Pandia","Gtulu","Tulu","Caecus"]],
-  "Ramona: Bucle": [["Gramona","24","Doll","Ogier"],["Gramona","Kathi","Horla","Vivian"],["Gramona","Mouchette","Helot","Faint"]],
-  "Ramona: Timeworn": [["Gramona","24","Doll","Ogier"],["Gramona","Kathi","Horla","Vivian"],["Gramona","Mouchette","Helot","Faint"]],
-  "Alva": [["Alva","Nautila","Helot","Thais"],["Alva","Helot","Salvador","Saya"],["Alva","Horla","Castor","Arachne"]],
+  "Ramona: Bucle": {
+    roles: {
+      "Soporte": [
+        ["Ramona: Timeworn","Murphy: Fauxborn","Pontos","Corposant"],
+        ["Ramona: Timeworn","Ogier: Oathbound","Hameln","Doll: Inferno"],
+        ["Ramona: Timeworn","Castor","Pollux","Horla"]
+      ],
+      "DPS": [
+        ["Ramona: Timeworn","Ogier: Oathbound","Ryker","Hameln"],
+        ["Ramona: Timeworn","Ogier: Oathbound","Thais","Leigh"],
+        ["Ramona: Timeworn","Leigh","Thais","Saya"]
+      ]
+    }
+  },
+  "Ramona": {
+    roles: {
+      "Soporte": [
+        ["Ramona","Lotan: Cetarchon","Ogier: Oathbound","Ryker"],
+        ["Ramona","Caraboo","24","Leigh"],
+        ["Ramona","Doll: Inferno","Nymphaea","Lily"]
+      ],
+      "DPS": [
+        ["Ramona","Saya","Thais","Leigh"],
+        ["Ramona","Pickman","Thais","Ogier: Oathbound"],
+        ["Ramona","Nautila","Thais","Hameln"]
+      ]
+    }
+  },
+  "Ramona: Timeworn": {
+    roles: {
+      "Soporte": [
+        ["Ramona: Timeworn","Murphy: Fauxborn","Pontos","Corposant"],
+        ["Ramona: Timeworn","Ogier: Oathbound","Hameln","Doll: Inferno"],
+        ["Ramona: Timeworn","Castor","Pollux","Horla"]
+      ],
+      "DPS": [
+        ["Ramona: Timeworn","Ogier: Oathbound","Ryker","Hameln"],
+        ["Ramona: Timeworn","Ogier: Oathbound","Thais","Leigh"],
+        ["Ramona: Timeworn","Leigh","Thais","Saya"]
+      ]
+    }
+  },
+  "Alva": {
+    roles: {
+      "Soporte": [
+        ["Alva","Tulu: Godking","Murphy: Fauxborn","Pontos"],
+        ["Alva","Nautila","Helot","Thais"],
+        ["Alva","Helot","Salvador","Saya"]
+      ],
+      "DPS": [
+        ["Alva","Thais","Saya","Salvador"],
+        ["Alva","Thais","Helot","Nautila"],
+        ["Alva","Thais","Helot","Ogier: Oathbound"]
+      ]
+    }
+  },
   "Doll: Inferno": [["Gdoll","Thais","Nym","Xu"],["Gdoll","Xu","Lily","Nym"],["Gdoll","Xu","Caraboo","Agrippa"]],
   "Doll: Infierno": [["Gdoll","Thais","Nym","Xu"],["Gdoll","Xu","Lily","Nym"],["Gdoll","Xu","Caraboo","Agrippa"]],
   "Mouchette": [["Mouchette","Helot","Thais","Faint"],["Mouchette","Helot","Faint","Aigis"],["Mouchette","Horla","Arachne","Glotan"]],
-  "Nymphaea": [["Nym","Thais","Xu","Gogier"],["Nym","Caraboo","Xu","Agrippa"],["Nym","Lily","Xu","Gramona"]],
+  "Nymphaea": {
+    roles: {
+      "DPS": [
+        ["Nymphaea","Doll: Inferno","Hameln","Ogier: Oathbound"],
+        ["Nymphaea","Doll: Inferno","Lily","Hameln"],
+        ["Nymphaea","Casiah","Ramona: Timeworn","Castor"]
+      ],
+      "Soporte": [["Nymphaea","Lily","Xu","Doll: Inferno"]]
+    }
+  },
   "24": [["24","Doll","Ogier","Ramona"],["24","Ogier","Graomna","Gdoll"],["24","Ogier","Tawil","Nautila"]],
-  "Ryker": [["Ryker","Glotan","Hameln","Lily"],["Ryker","Doresain","Saya","Thais"],["Ryker","Kathi","Horla","Clementine"]],
-  "Hameln": [["Hameln","Vivian","Daffodil","Castor"],["Hameln","Gogier","Horla","Arachne"],["Hameln","Arachne","Jenkin","Castor"]],
-  "Tawil": [["Tawil","24","Gdoll","Ogier"],["Tawil","Tulu","Gtulu","Miryam"],["Tawil","Pickman","Vivian","Thais"]],
+  "Ryker": {
+    roles: {
+      "Soporte": [
+        ["Ryker","Ramona: Timeworn","Tawil","Doll: Inferno"],
+        ["Ryker","Kathigu-Ra","Horla","Clementine"],
+        ["Ryker","Thais","Pickman","Doresain"]
+      ],
+      "DPS": [["Ryker","Saya","Thais","Pickman"]]
+    }
+  },
+  "Hameln": {
+    roles: {
+      "Soporte": [
+        ["Hameln","Ryker","Lotan: Cetarchon","Ogier: Oathbound"],
+        ["Hameln","Doll: Inferno","Nymphaea","Xu"],
+        ["Hameln","Doll: Inferno","Wanda","Arachne"]
+      ],
+      "DPS": [
+        ["Hameln","Doll","Ramona: Timeworn","Ogier"],
+        ["Hameln","Castor","Arachne","Horla"]
+      ]
+    }
+  },
+  "Tawil": {
+    roles: {
+      "Soporte": [
+        ["Tawil","24","Doll: Inferno","Ogier"],
+        ["Tawil","Tulu","Tulu: Godking","Miryam"]
+      ],
+      "DPS": [
+        ["Tawil","Doll: Inferno","Hameln","Ryker"],
+        ["Tawil","Karen","Ramona: Timeworn","Ryker"],
+        ["Tawil","Ogier: Oathbound","Ramona: Timeworn","Ryker"]
+      ]
+    }
+  },
   "Kathigu-Ra": {
     roles: {
       "DPS": [
@@ -39,14 +134,61 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
     }
   },
   "Ogier": [["Ogier","Doresain","Saya","Thais"],["Ogier","Glotan","Ryker","Faint"],["Ogier","24","Tawil","Nautila"]],
-  "Lotan": [["Lotan","Saya","Pickman","Thais"],["Lotan","Pickman","Thais","Helot"],["Lotan","Mouchette","Faint","Helot"]],
+  "Lotan": {
+    roles: {
+      "DPS": [
+        ["Lotan","Hameln","Alva","Ryker"],
+        ["Lotan","Thais","Alva","Helot"],
+        ["Lotan","Castor","Arachne","Clementine"]
+      ],
+      "Luchadora": [
+        ["Lotan","Mouchette","Alva","Karen"],
+        ["Lotan","Horla","Mouchette","Casiah"]
+      ]
+    }
+  },
   "Doll": [["Doll","24","Ogier","Ramona"],["Doll","24","Gdoll","Tawil"],["Doll","24","Ogier","Gramona"]],
   "Nautila": [["Nautila","Wanda","Arachne","Horla"],["Nautila","Caecus","Tulu","Gtulu"],["Nautila","Daffodil","Vivian","Horla"]],
-  "Karen": [["Karen","Gdoll","Xu","Caraboo"],["Karen","Tawil","Ryker","Gdoll"],["Karen","Pollux","Castor","Clementine"]],
+  "Karen": {
+    roles: {
+      "Soporte": [
+        ["Karen","Clementine","Horla","Kathigu-Ra"],
+        ["Karen","Thais","Pickman","Kathigu-Ra"],
+        ["Karen","Wanda","Hameln","Arachne"]
+      ],
+      "DPS": [["Karen","Xu","Lily","Doll: Inferno"]]
+    }
+  },
   "Lily": [["Lily","Xu","Gdoll","Caraboo"],["Lily","Agrippa","Saya","Xu"],["Lily","Nym","Thais","Xu"]],
   "Lotan: Cetarchon": [["Glotan","Vivian","Gogier","Ryker"],["Glotan","Thais","Leigh","Caraboo"],["Glotan","Arachne","Mouchette","Horla"]],
-  "Ogier: Oathbound": [["Gogier","Vivian","Thais","Hameln"],["Gogier","Arachne","Horla","Ryker"],["Gogier","Doresain","Caraboo","Pickman"]],
-  "Ogier: Juramentado": [["Gogier","Vivian","Thais","Hameln"],["Gogier","Arachne","Horla","Ryker"],["Gogier","Doresain","Caraboo","Pickman"]],
+  "Ogier: Oathbound": {
+    roles: {
+      "Soporte": [
+        ["Ogier: Oathbound","Vivian","Thais","Hameln"],
+        ["Ogier: Oathbound","Arachne","Horla","Ryker"],
+        ["Ogier: Oathbound","Doresain","Caraboo","Pickman"]
+      ],
+      "DPS": [
+        ["Ogier: Oathbound","Arachne","Castor","Hameln"],
+        ["Ogier: Oathbound","Arachne","Tawil","Hameln"],
+        ["Ogier: Oathbound","Casiah","Hameln","Castor"]
+      ]
+    }
+  },
+  "Ogier: Juramentado": {
+    roles: {
+      "Soporte": [
+        ["Ogier: Oathbound","Vivian","Thais","Hameln"],
+        ["Ogier: Oathbound","Arachne","Horla","Ryker"],
+        ["Ogier: Oathbound","Doresain","Caraboo","Pickman"]
+      ],
+      "DPS": [
+        ["Ogier: Oathbound","Arachne","Castor","Hameln"],
+        ["Ogier: Oathbound","Arachne","Tawil","Hameln"],
+        ["Ogier: Oathbound","Casiah","Hameln","Castor"]
+      ]
+    }
+  },
   "Vivian": [["Vivian","Daffodil","Arachne","Horla"],["Vivian","Glotan","Gogier","Ryker"],["Vivian","Uv","Thais","Saya"]],
   "Murphy: Fauxborn": [["Thais","Gmurphy","Pickman","Goliath"],["Gmurphy","Gtulu","Tulu","Miryam"],["Gmurphy","Tulu","Miryam","Goliath"]],
   "Murphy: Falso nacido": [["Thais","Gmurphy","Pickman","Goliath"],["Gmurphy","Gtulu","Tulu","Miryam"],["Gmurphy","Tulu","Miryam","Goliath"]],
@@ -66,7 +208,20 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
   "Uv": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
   "Uvhash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
   "Uvash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
-  "Pickman": [["Pickman","Doresain","Saya","Thais"],["Pickman","Glotan","Leigh","Caraboo"],["Pickman","Sorel","Thais","Vivian"]],
+  "Pickman": {
+    roles: {
+      "Soporte": [
+        ["Pickman","Murphy: Fauxborn","Thais","Murphy"],
+        ["Pickman","Murphy: Fauxborn","Thais","Goliath"],
+        ["Pickman","Ryker","Thais","Tawil"]
+      ],
+      "DPS": [
+        ["Pickman","Arachne","Castor","Clementine"],
+        ["Pickman","Thais","Ryker","Hameln"],
+        ["Pickman","Arachne","Horla","Clementine"]
+      ]
+    }
+  },
   "Sorel": [["Sorel","Pickman","Thais","Vivian"],["Sorel","Gtulu","Thais","Saya"],["Sorel","Saya","Thais","Pickman"]],
   "Faint": [["Faint","Mouchette","Helot","Ramona"],["Faint","Glotan","Ryker","Saya"],["Faint","Caecus","Gtulu","Tulu"]],
   "Doresain": [["Doresain","Pickman","Saya","Thais"],["Doresain","Vivian","Caraboo","Agrippa"],["Doresain","Clementine","Pickman","Saya"]],
