@@ -256,3 +256,31 @@
 @media(max-width:510px){.builder-info-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 32px)}.covenant-info-card{padding:16px}.covenant-info-header h2{font-size:24px}.covenant-info-section{padding:10px 11px}.covenant-info-section p{font-size:13px}}
 
 .covenant-info-section p{white-space:pre-line}
+
+/* Identificación visual de las poses por reino. */
+.builder-item[data-pose-section="aequor"]{border-color:rgba(104,180,236,.62)}
+.builder-item[data-pose-section="aequor"]:hover{border-color:#68b4ec;box-shadow:0 0 0 1px rgba(104,180,236,.28)}
+.builder-item[data-pose-section="chaos"]{border-color:rgba(230,200,83,.62)}
+.builder-item[data-pose-section="chaos"]:hover{border-color:#e6c853;box-shadow:0 0 0 1px rgba(230,200,83,.28)}
+.builder-item[data-pose-section="caro"]{border-color:rgba(234,106,114,.62)}
+.builder-item[data-pose-section="caro"]:hover{border-color:#ea6a72;box-shadow:0 0 0 1px rgba(234,106,114,.28)}
+.builder-item[data-pose-section="ultra"]{border-color:rgba(196,150,239,.62)}
+.builder-item[data-pose-section="ultra"]:hover{border-color:#c496ef;box-shadow:0 0 0 1px rgba(196,150,239,.28)}
+.pose-section-badge{padding:2px 5px;border:1px solid;border-radius:999px;font-weight:700}
+.pose-section-badge[data-section="aequor"]{color:#68b4ec;background:rgba(104,180,236,.1);border-color:rgba(104,180,236,.48)}
+.pose-section-badge[data-section="chaos"]{color:#e6c853;background:rgba(230,200,83,.1);border-color:rgba(230,200,83,.48)}
+.pose-section-badge[data-section="caro"]{color:#ea6a72;background:rgba(234,106,114,.1);border-color:rgba(234,106,114,.48)}
+.pose-section-badge[data-section="ultra"]{color:#c496ef;background:rgba(196,150,239,.1);border-color:rgba(196,150,239,.48)}
+.builder-filters .filter[data-pose-filter="aequor"]{border-color:rgba(104,180,236,.58);color:#68b4ec}
+.builder-filters .filter.active[data-pose-filter="aequor"]{background:#68b4ec;border-color:#68b4ec;color:#111714}
+.builder-filters .filter[data-pose-filter="chaos"]{border-color:rgba(230,200,83,.58);color:#e6c853}
+.builder-filters .filter.active[data-pose-filter="chaos"]{background:#e6c853;border-color:#e6c853;color:#111714}
+.builder-filters .filter[data-pose-filter="caro"]{border-color:rgba(234,106,114,.58);color:#ea6a72}
+.builder-filters .filter.active[data-pose-filter="caro"]{background:#ea6a72;border-color:#ea6a72;color:#111714}
+.builder-filters .filter[data-pose-filter="ultra"]{border-color:rgba(196,150,239,.58);color:#c496ef}
+.builder-filters .filter.active[data-pose-filter="ultra"]{background:#c496ef;border-color:#c496ef;color:#111714}
+/* Da espacio a los nombres de poses en las tarjetas del selector. */
+.builder-items[data-kind="posses"]{--catalog-label-height:68px}
+.builder-items[data-kind="posses"] .builder-item-name{-webkit-line-clamp:4}
+.builder-items[data-kind="posses"] .pose-section-badge{padding:1px 5px;line-height:1;white-space:nowrap}
+@media(max-width:510px){.builder-items[data-kind="posses"]{--catalog-label-height:64px}.builder-items[data-kind="posses"] .builder-item-text{font-size:9px;line-height:1.08}.builder-items[data-kind="posses"] .builder-item-name{-webkit-line-clamp:4}}
