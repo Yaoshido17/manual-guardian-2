@@ -35,7 +35,9 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       "DPS": [
         ["Ramona","Saya","Thais","Leigh"],
         ["Ramona","Pickman","Thais","Ogier: Oathbound"],
-        ["Ramona","Nautila","Thais","Hameln"]
+        ["Ramona","Nautila","Thais","Hameln"],
+        ["Ramona","Doll: Inferno","24","Ogier"],
+        ["Ramona","Doll","24","Ogier"]
       ]
     }
   },
