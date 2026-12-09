@@ -102,7 +102,14 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Nymphaea","Casiah","Ramona: Timeworn","Castor"]
       ],
       "Soporte": [["Nymphaea","Lily","Xu","Doll: Inferno"]]
-    }
+    },
+    compatibilityTeams: [
+      ["Nymphaea","Doll: Inferno","Hameln","Ogier: Oathbound"],
+      ["Nymphaea","Doll: Inferno","Lily","Hameln"],
+      ["Nymphaea","Casiah","Ramona: Timeworn","Castor"],
+      ["Nymphaea","Hameln","Pontos","Faros"],
+      ["Nymphaea","Clementine","Arachne","Castor"]
+    ]
   },
   "24": [["24","Doll","Ogier","Ramona"],["24","Ogier","Graomna","Gdoll"],["24","Ogier","Tawil","Nautila"]],
   "Ryker": {
