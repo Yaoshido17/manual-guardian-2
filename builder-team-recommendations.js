@@ -262,8 +262,31 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Lotan","Thais","Helot","Vivian"]
     ]
   },
-  "Doll": [["Doll","24","Ogier","Ramona"],["Doll","24","Gdoll","Tawil"],["Doll","24","Ogier","Gramona"]],
-  "Nautila": [["Nautila","Wanda","Arachne","Horla"],["Nautila","Caecus","Tulu","Gtulu"],["Nautila","Daffodil","Vivian","Horla"]],
+  "Doll": {
+    recommendations: [
+      ["Doll","24","Ogier","Ramona"],
+      ["Doll","24","Gdoll","Tawil"],
+      ["Doll","24","Ogier","Gramona"]
+    ],
+    compatibilityTeams: [
+      ["Doll","24","Ogier","Ramona"],
+      ["Doll","24","Ogier","Ramona: Timeworn"],
+      ["Doll","24","Doll: Inferno","Ramona"]
+    ]
+  },
+  "Nautila": {
+    recommendations: [
+      ["Nautila","Wanda","Arachne","Horla"],
+      ["Nautila","Caecus","Tulu","Gtulu"],
+      ["Nautila","Daffodil","Vivian","Horla"]
+    ],
+    compatibilityTeams: [
+      ["Alva","Nautila","Hameln","Ogier: Oathbound"],
+      ["Alva","Nautila","Thais","Helot"],
+      ["Sanga","Nautila","Murphy","Alva"],
+      ["Corposant","Nautila","Murphy","Pontos"]
+    ]
+  },
   "Karen": {
     roles: {
       "Soporte": [
@@ -272,10 +295,43 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Karen","Wanda","Hameln","Arachne"]
       ],
       "DPS": [["Karen","Xu","Lily","Doll: Inferno"]]
-    }
+    },
+    compatibilityTeams: [
+      ["Karen","Wanda","Hameln","Arachne"],
+      ["Karen","Ramona: Timeworn","Tawil","Ryker"],
+      ["Karen","Ryker","Tawil","Ogier"],
+      ["Karen","Daffodil","Arachne","Clementine"],
+      ["Karen","Pollux","Castor","Clementine"]
+    ]
   },
-  "Lily": [["Lily","Xu","Gdoll","Caraboo"],["Lily","Agrippa","Saya","Xu"],["Lily","Nym","Thais","Xu"]],
-  "Lotan: Cetarchon": [["Glotan","Vivian","Gogier","Ryker"],["Glotan","Thais","Leigh","Caraboo"],["Glotan","Arachne","Mouchette","Horla"]],
+  "Lily": {
+    recommendations: [
+      ["Lily","Xu","Gdoll","Caraboo"],
+      ["Lily","Agrippa","Saya","Xu"],
+      ["Lily","Nym","Thais","Xu"]
+    ],
+    compatibilityTeams: [
+      ["Lily","Doll: Inferno","24","Murphy"],
+      ["Lily","Agrippa","Thais","Xu"],
+      ["Lily","Faros","Murphy","Aurita"],
+      ["Lily","Castor","Pollux","Clementine"],
+      ["Lily","Liz","Ryker","Arachne"]
+    ]
+  },
+  "Lotan: Cetarchon": {
+    recommendations: [
+      ["Glotan","Vivian","Gogier","Ryker"],
+      ["Glotan","Thais","Leigh","Caraboo"],
+      ["Glotan","Arachne","Mouchette","Horla"]
+    ],
+    compatibilityTeams: [
+      ["Lotan: Cetarchon","Hameln","Casiah","Ogier: Oathbound"],
+      ["Lotan: Cetarchon","Caraboo","Leigh","Thais"],
+      ["Lotan: Cetarchon","Thais","Helot","Ogier: Oathbound"],
+      ["Lotan: Cetarchon","Caraboo","Helot","Thais"],
+      ["Lotan: Cetarchon","Saya","Thais","Hameln"]
+    ]
+  },
   "Ogier: Oathbound": {
     roles: {
       "Soporte": [
