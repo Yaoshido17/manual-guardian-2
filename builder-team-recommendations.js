@@ -253,7 +253,14 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Lotan","Mouchette","Alva","Karen"],
         ["Lotan","Horla","Mouchette","Casiah"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Lotan","Hameln","Alva","Ryker"],
+      ["Lotan","Thais","Alva","Helot"],
+      ["Lotan","Castor","Arachne","Clementine"],
+      ["Lotan","Thais","Saya","Helot"],
+      ["Lotan","Thais","Helot","Vivian"]
+    ]
   },
   "Doll": [["Doll","24","Ogier","Ramona"],["Doll","24","Gdoll","Tawil"],["Doll","24","Ogier","Gramona"]],
   "Nautila": [["Nautila","Wanda","Arachne","Horla"],["Nautila","Caecus","Tulu","Gtulu"],["Nautila","Daffodil","Vivian","Horla"]],
