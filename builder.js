@@ -129,7 +129,7 @@
     b.addEventListener('dragstart',e=>{catalogView.dragIndex=index;e.dataTransfer.setData('application/x-guardian-item',JSON.stringify({kind:type,file:item.file}));e.dataTransfer.effectAllowed='copy'});
     b.addEventListener('dragend',()=>{catalogView.dragIndex=-1;queueCatalogWindow()});
     b.addEventListener('focus',()=>{catalogView.focusIndex=index;updateCatalogTabStops()});
-    b.append(picture(item,true));if(recommended)b.append(text('span','★','builder-recommendation-star'));const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
+    b.append(picture(item,true));if(recommended){const crown=text('span','','builder-recommendation-crown');crown.setAttribute('aria-hidden','true');b.append(crown)}const label=text('span','','builder-item-text');label.append(text('span',item.name,'builder-item-name'));
     const category=type==='posses'?(posseInformation[item.file]?.section||'unclassified'):item.group;if(type==='posses')b.dataset.poseSection=category;if(category){const categoryLabel=text('small',type==='posses'?(posseSectionShortLabels[category]||'Sin apartado'):(realms[item.group]||item.group),type==='posses'?'pose-section-badge':'');if(type==='posses'){categoryLabel.dataset.section=category;categoryLabel.title=posseSections[category]||'Sin apartado'}label.append(categoryLabel)}b.append(label);
     if(type!=='covenants'&&type!=='posses'&&!(type==='wheels'&&wheelInformation[item.file]))return b;
     const shell=document.createElement('div');shell.className='builder-item-shell';shell.append(b);
