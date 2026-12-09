@@ -97,6 +97,38 @@
   const teamRecommendationsByKey=new Map(Object.entries(teamRecommendations).map(([name,teams])=>[personKey(name),teams]));
   let recommendationCharacterFile='',recommendationRole='';
   function findTeamMember(name){const key=personKey(name),canonical=personAliases[key]||name,canonicalKey=personKey(canonical);return catalog.characters.find(item=>[item.name,item.spanishName,item.originalName].some(alias=>personKey(alias)===canonicalKey))||null}
+  function buildRecommendationPairEvidence(){
+    const pairs=new Map(),partners=new Map(),seen=new Set();
+    Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
+      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:Object.entries(recommendation?.roles||{});
+      roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
+        if(!Array.isArray(team))return;
+        const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;
+        const composition=members.slice().sort().join('~'),source=[personKey(lead),role,composition].join('|');if(seen.has(source))return;seen.add(source);
+        for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
+          const [a,b]=[members[i],members[j]].sort(),key=a+'|'+b;pairs.set(key,(pairs.get(key)||0)+1);
+          if(!partners.has(a))partners.set(a,new Set());if(!partners.has(b))partners.set(b,new Set());partners.get(a).add(b);partners.get(b).add(a);
+        }
+      }));
+    });
+    return {pairs,partners};
+  }
+  const recommendationPairEvidence=buildRecommendationPairEvidence();
+  function renderTeamCompatibility(){
+    const root=$('team-compatibility'),members=current().slots.map(slot=>itemOf('characters',slot.character)).filter(Boolean);root.replaceChildren();root.hidden=members.length<2;if(root.hidden)return;
+    const pairResults=[];
+    for(let i=0;i<members.length;i++)for(let j=i+1;j<members.length;j++){
+      const [a,b]=[members[i].file,members[j].file].sort(),count=recommendationPairEvidence.pairs.get(a+'|'+b)||0;
+      if(count){pairResults.push({left:members[i],right:members[j],score:Math.min(100,62+10*(count-1)),kind:'direct',count});continue}
+      const leftPartners=recommendationPairEvidence.partners.get(a)||new Set(),rightPartners=recommendationPairEvidence.partners.get(b)||new Set(),common=[...leftPartners].filter(id=>id!==b&&rightPartners.has(id)&&id!==a);
+      if(common.length)pairResults.push({left:members[i],right:members[j],score:Math.min(55,35+8*(common.length-1)),kind:'indirect',common:common.length});else pairResults.push({left:members[i],right:members[j],score:20,kind:'none'});
+    }
+    const score=Math.round(pairResults.reduce((sum,pair)=>sum+pair.score,0)/pairResults.length),covered=pairResults.filter(pair=>pair.kind!=='none').length,coverage=Math.round(covered/pairResults.length*100),band=coverage<50?'limitado':score>=85?'muy-alto':score>=70?'alto':score>=50?'medio':'bajo';root.dataset.band=band;root.hidden=false;
+    const heading=document.createElement('div');heading.className='team-compatibility-heading';const title=document.createElement('div');title.append(text('div','Compatibilidad estimada','kicker'),text('h2','Vínculo del equipo','team-compatibility-title'));const scoreBadge=document.createElement('div');scoreBadge.className='team-compatibility-score';scoreBadge.append(text('strong',score+'%'),text('span',band==='limitado'?'Pocas referencias':band==='muy-alto'?'Muy alto':band==='alto'?'Alto':band==='medio'?'Medio':'Bajo'));heading.append(title,scoreBadge);root.append(heading);
+    const track=document.createElement('div');track.className='team-compatibility-track';track.setAttribute('role','progressbar');track.setAttribute('aria-label','Compatibilidad estimada del equipo');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(score));const fill=document.createElement('span');fill.style.width=score+'%';track.append(fill);root.append(track);
+    root.append(text('p',covered+' de '+pairResults.length+' parejas tienen referencias en las recomendaciones del Manual del Guardián I. El porcentaje resume esos datos; no representa una probabilidad de victoria.','team-compatibility-note'));
+    const details=document.createElement('details');details.className='team-compatibility-details';details.append(text('summary','Ver vínculos por pareja'));const list=document.createElement('ul');pairResults.forEach(pair=>{const row=document.createElement('li'),names=text('span',pair.left.name+' + '+pair.right.name),evidence=text('span',pair.kind==='direct'?'Directo · '+pair.count+' '+(pair.count===1?'equipo':'equipos'):pair.kind==='indirect'?'Indirecto · '+pair.common+' '+(pair.common===1?'compañero en común':'compañeros en común'):'Sin referencia en los equipos registrados');evidence.className='team-pair-evidence team-pair-'+pair.kind;row.append(names,evidence);list.append(row)});details.append(list);root.append(details);
+  }
   function recommendedTeamIssue(team){if(!Array.isArray(team)||team.length!==4)return 'La recomendación no contiene cuatro personajes.';const members=team.map(findTeamMember);if(members.some(member=>!member))return 'Falta una imagen de personaje para esta recomendación.';if(new Set(members.map(member=>member.file)).size!==4)return 'Esta recomendación repite un personaje y no se puede aplicar.';if(new Set(members.map(member=>member.group).filter(Boolean)).size>2)return 'Esta recomendación supera el límite de dos reinos.';return ''}
   function applyRecommendedTeam(team){const issue=recommendedTeamIssue(team);if(issue){status(issue);return}const members=team.map(findTeamMember),previousByCharacter=new Map(current().slots.filter(slot=>slot.character).map(slot=>[slot.character,slot]));current().slots=members.map(member=>{const previous=previousByCharacter.get(member.file);return previous?{...previous,wheels:[...previous.wheels]}:{...emptySlot(),character:member.file}});resetTarget(0);save();render();status('Equipo recomendado aplicado')}
   function renderTeamRecommendations(){
@@ -230,7 +262,7 @@
   }
   function renderTabs(){const allowedRealms=kind==='characters'?characterRealmsOutsideTarget():new Set();if(kind==='characters'&&allowedRealms.size>=2&&group!=='all'&&!allowedRealms.has(group))group='all';const realmLock=kind==='characters'&&allowedRealms.size>=2?[...allowedRealms].sort().join('|'):'';const key=[kind,group,realmLock].join('\n');if(key===tabsKey)return;tabsKey=key;const root=$('catalog-tabs');root.replaceChildren();Object.keys(labels).forEach(type=>{const b=button(labels[type],()=>setTarget(type,type==='posses'?-1:target.slot<0?nextCharacterSlot():target.slot));b.dataset.focusKey='catalog-tab-'+type;b.classList.toggle('active',type===kind);b.setAttribute('aria-pressed',String(type===kind));root.append(b)});const filters=$('catalog-filters');filters.replaceChildren();const realmFilters=Object.entries(realms).filter(([realm])=>!realmLock||allowedRealms.has(realm));const groups=[['all','Todos'],...(kind==='characters'?realmFilters:kind==='wheels'?[['SSR','SSR'],['SR','SR'],['R','R'],['Especial','Especial']]:kind==='posses'?Object.entries(posseSections):[])];if(groups.length>1)groups.forEach(([key,label])=>{const b=button(label,()=>{group=key;const focus='catalog-filter-'+key;renderTabs();renderCatalog();restoreFocus(focus)});b.dataset.focusKey='catalog-filter-'+key;if(kind==='posses'&&['aequor','chaos','caro','ultra'].includes(key))b.dataset.poseFilter=key;b.classList.toggle('active',group===key);b.setAttribute('aria-pressed',String(group===key));filters.append(b)})}
   function restoreFocus(key){if(!key)return;const active=document.activeElement;if(active?.dataset.focusKey===key)return;const nodes=[...document.querySelectorAll('[data-focus-key]')];let node=nodes.find(el=>el.dataset.focusKey===key&&!el.disabled);if(!node){const fallback=key==='posse-clear'?'posse-select':key.startsWith('character-clear-')?key.replace('character-clear-','character-'):key==='team-add'?'team-'+state.active:'';node=nodes.find(el=>el.dataset.focusKey===fallback)}node?.focus({preventScroll:true})}
-  function render(){const focused=document.activeElement?.dataset.focusKey;renderTeams();renderPosse();renderSlots();renderTeamRecommendations();renderTabs();renderCatalog();restoreFocus(focused)}
+  function render(){const focused=document.activeElement?.dataset.focusKey;renderTeams();renderPosse();renderSlots();renderTeamCompatibility();renderTeamRecommendations();renderTabs();renderCatalog();restoreFocus(focused)}
   function refreshIdleMotion(){if(idleImages)document.querySelectorAll('#slots .idle-art[data-src]').forEach(media=>idleImages.unobserve(media));$('slots').replaceChildren();slotCards.length=0;renderSlots()}
   const idleMotionToggle=$('idle-motion-toggle');idleMotionToggle.checked=animateIdles;idleMotionToggle.addEventListener('change',()=>{animateIdles=idleMotionToggle.checked;try{localStorage.setItem(idleMotionKey,animateIdles?'animated':'static')}catch{}refreshIdleMotion();status(animateIdles?'Idles animados activados':'Idles estáticos activados')});
   function loadExportImage(path){return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>resolve(null);image.src=path})}

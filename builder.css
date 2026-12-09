@@ -300,9 +300,32 @@
 .builder-posse .posse-select .posse-placeholder{display:grid;place-items:center;width:100%;height:100%;color:var(--gold);font:32px var(--serif)}
 .team-pose-name{position:absolute;inset:auto 0 0;padding:16px 5px 6px;background:linear-gradient(0deg,rgba(9,14,12,.94),transparent);color:#e4e5d9;font-size:10px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .team-pose-clear{position:absolute;z-index:2;top:22px;right:4px;display:grid!important;place-items:center;width:23px;height:23px;padding:0;border:1px solid #647266!important;border-radius:50%;background:#111916e8!important;color:#e0ddd1}
-.team-build-preview{min-width:0;align-self:center;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.team-build-preview{min-width:0;align-self:center;align-items:start;justify-content:end;grid-template-columns:repeat(4,minmax(0,min(132px,calc((100% - 21px)/4))));gap:7px}
 .team-build-preview .recommended-team-member img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .team-build-preview .recommended-team-member span{font-size:10px}
 .team-build-member-empty{display:grid;place-items:stretch;border-style:dashed}
 .team-build-preview .recommended-team-missing{display:grid;place-items:center;aspect-ratio:1;color:#93a195;font-size:10px;white-space:normal}
-@media(max-width:620px){.builder-posse{grid-template-columns:78px minmax(0,1fr);gap:7px;padding:7px}.team-pose-heading{font-size:8px;letter-spacing:.04em}.team-pose-clear{top:19px;right:2px;width:19px;height:19px;font-size:12px}.team-build-preview{gap:3px}.team-build-preview .recommended-team-member span{padding:3px 1px;font-size:8px}.team-build-preview .recommended-team-missing{font-size:8px}}
+@media(max-width:620px){.builder-posse{grid-template-columns:minmax(0,1fr);gap:9px;padding:7px}.team-pose-card{width:78px}.team-pose-heading{font-size:8px;letter-spacing:.04em}.team-pose-clear{top:19px;right:2px;width:19px;height:19px;font-size:12px}.team-build-preview{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.team-build-preview .recommended-team-member span{padding:3px 1px;font-size:8px}.team-build-preview .recommended-team-missing{font-size:8px}}
+
+.team-compatibility{margin:16px 0 20px;padding:15px 17px;border:1px solid #3c5145;border-radius:6px;background:linear-gradient(145deg,rgba(30,44,36,.9),rgba(17,25,21,.96));color:var(--ink)}
+.team-compatibility[hidden]{display:none}
+.team-compatibility-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.team-compatibility-title{margin:3px 0 0;font:400 21px var(--serif)}
+.team-compatibility-score{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.team-compatibility-score strong{font:400 29px var(--serif);color:#9fd5b5}
+.team-compatibility-score span{color:#aebcac;font-size:12px}
+.team-compatibility[data-band="limitado"] .team-compatibility-score strong,.team-compatibility[data-band="bajo"] .team-compatibility-score strong{color:#d8bd74}
+.team-compatibility[data-band="medio"] .team-compatibility-score strong{color:#c9cf8b}
+.team-compatibility-track{height:7px;margin:11px 0 9px;overflow:hidden;border-radius:999px;background:#0c130f;border:1px solid #304238}
+.team-compatibility-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b99654,#b9d08b 55%,#74c6a5);transition:width .2s ease}
+.team-compatibility-note{margin:0;color:#afbdaf;font-size:12px;line-height:1.5}
+.team-compatibility-details{margin-top:10px;border-top:1px solid #34483c;padding-top:8px}
+.team-compatibility-details summary{color:#d3c591;font-size:12px;cursor:pointer}
+.team-compatibility-details ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:9px 0 0;padding:0;list-style:none}
+.team-compatibility-details li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0;padding:6px 8px;border:1px solid #314339;border-radius:4px;background:rgba(12,19,15,.55);font-size:11px}
+.team-compatibility-details li>span:first-child{color:#e4e5d9}
+.team-pair-evidence{color:#9fb7a5;text-align:right}
+.team-pair-direct{color:#a9d8b6}
+.team-pair-indirect{color:#c9c98e}
+.team-pair-none{color:#a5aaa1}
+@media(max-width:620px){.team-compatibility{padding:12px}.team-compatibility-title{font-size:18px}.team-compatibility-score strong{font-size:25px}.team-compatibility-details ul{grid-template-columns:1fr}.team-compatibility-details li{font-size:10px}}
