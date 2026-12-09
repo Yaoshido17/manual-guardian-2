@@ -219,7 +219,14 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Kathigu-Ra","Castor","Jenkin","Arachne"],
         ["Kathigu-Ra","Clementine","Daffodil","Arachne"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Kathigu-Ra","Ryker","Karen","Ramona: Timeworn"],
+      ["Kathigu-Ra","Ryker","Doll: Inferno","Tawil"],
+      ["Kathigu-Ra","Ryker","Pontos","Murphy: Fauxborn"],
+      ["Kathigu-Ra","Ramona: Timeworn","Clementine","Horla"],
+      ["Kathigu-Ra","Arachne","Clementine","Horla"]
+    ]
   },
   "Ogier": [["Ogier","Doresain","Saya","Thais"],["Ogier","Glotan","Ryker","Faint"],["Ogier","24","Tawil","Nautila"]],
   "Lotan": {
