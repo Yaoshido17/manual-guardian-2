@@ -228,7 +228,20 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Kathigu-Ra","Arachne","Clementine","Horla"]
     ]
   },
-  "Ogier": [["Ogier","Doresain","Saya","Thais"],["Ogier","Glotan","Ryker","Faint"],["Ogier","24","Tawil","Nautila"]],
+  "Ogier": {
+    recommendations: [
+      ["Ogier","Doresain","Saya","Thais"],
+      ["Ogier","Glotan","Ryker","Faint"],
+      ["Ogier","24","Tawil","Nautila"]
+    ],
+    compatibilityTeams: [
+      ["Ogier","Thais","Doresain","Pickman"],
+      ["Ogier","Mouchette","Helot","Faint"],
+      ["Ogier","Lotan: Cetarchon","Hameln","Ryker"],
+      ["Ogier","Tawil","Ryker","Karen"],
+      ["Ogier","Corposant","Tulu","Hameln"]
+    ]
+  },
   "Lotan": {
     roles: {
       "DPS": [
