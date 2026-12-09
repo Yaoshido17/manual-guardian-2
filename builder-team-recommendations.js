@@ -534,7 +534,16 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
     ]
   },
   "Uv": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
-  "Uvhash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
+  "Uvhash": {
+    recommendations: [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
+    compatibilityTeams: [
+      ["Uvhash","Winkle","Horla","Thais"],
+      ["Uvhash","Winkle","Leigh","Horla"],
+      ["Uvhash","Winkle","Faint","Thais"],
+      ["Uvhash","Vivian","Sorel","Thais"],
+      ["Uvhash","Vivian","Pickman","Thais"]
+    ]
+  },
   "Uvash": [["Uv","Saya","Vivian","Thais"],["Uv","Faint","Thais","Ramona"],["Uv","Horla","Thais","Winkle"]],
   "Pickman": {
     roles: {
@@ -616,11 +625,40 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Salvador","Arachne","Thais","Castor"],
         ["Salvador","Clementine","Horla","Castor"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Salvador","Lotan: Cetarchon","Ryker","Hameln"],
+      ["Salvador","Tawil","Pickman","Thais"],
+      ["Salvador","Ryker","Pickman","Doresain"],
+      ["Salvador","Helot","Ramona","Vivian"],
+      ["Salvador","Corposant","Pickman","Thais"]
+    ]
   },
-  "Helot: Catena": [["Catena","Helot","Thais","Aigis"],["Catena","Helot","Thais","Arachne"],["Catena","Aigis","Helot","Ryker"]],
+  "Helot: Catena": {
+    recommendations: [["Catena","Helot","Thais","Aigis"],["Catena","Helot","Thais","Arachne"],["Catena","Aigis","Helot","Ryker"]],
+    compatibilityTeams: [
+      ["Helot: Catena","Hameln","Faint","Aigis"],
+      ["Helot: Catena","Faint","Aigis","Thais"],
+      ["Helot: Catena","Helot","Faint","Thais"],
+      ["Helot: Catena","Helot","Pickman","Thais"],
+      ["Helot: Catena","Helot","Arachne","Thais"],
+      ["Helot: Catena","Helot","Celeste","Aigis"]
+    ]
+  },
   "Leigh": [["Leigh","Sorel","Pickman","Thais"],["Leigh","Glotan","Caraboo","Thais"],["Leigh","Caraboo","Doresain","Pickman"]],
-  "Helot": [["Helot","Arachne","Horla","Thais"],["Helot","Vivian","Ramona","Faint"],["Helot","Glotan","Thais","Faint"]],
+  "Helot": {
+    recommendations: [["Helot","Arachne","Horla","Thais"],["Helot","Vivian","Ramona","Faint"],["Helot","Glotan","Thais","Faint"]],
+    compatibilityTeams: [
+      ["Helot","Caraboo","Ogier: Oathbound","Ramona"],
+      ["Helot","Hameln","Thais","Vivian"],
+      ["Helot","Nautila","Vivian","Ryker"],
+      ["Helot","Faint","Pickman","Thais"],
+      ["Helot","Caraboo","Pickman","Thais"],
+      ["Helot","Thais","Vivian","Ogier: Oathbound"],
+      ["Helot","Ramona","Vivian","Ogier"],
+      ["Helot","Saya","Thais","Doll: Inferno"]
+    ]
+  },
   "Aigis": {
     roles: {
       "Soporte": [
@@ -635,7 +673,15 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Aigis","Saya","Pickman","Thais"],
         ["Aigis","Caraboo","Vivian","Thais"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Aigis","Lotan: Cetarchon","Ryker","Hameln"],
+      ["Aigis","Pickman","Sorel","Faint"],
+      ["Aigis","Hameln","Helot","Vivian"],
+      ["Aigis","Hameln","Helot","Ogier: Oathbound"],
+      ["Aigis","Mouchette","Helot","Faint"],
+      ["Aigis","Doresain","Pickman","Salvador"]
+    ]
   },
   "Agrippa": {
     roles: {
@@ -660,9 +706,33 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Agrippa","Doll: Inferno","Caraboo","Hameln"],
         ["Agrippa","Caraboo","Arachne","Xu"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Agrippa","Lily","Nymphaea","Thais"],
+      ["Agrippa","Liz","Xu","Thais"],
+      ["Agrippa","Sanga","Saya","Thais"],
+      ["Agrippa","Faint","Lotan: Cetarchon","Vivian"],
+      ["Agrippa","Thais","Xu","Salvador"],
+      ["Agrippa","Thais","Xu","Pickman"],
+      ["Agrippa","Thais","Xu","Doll: Inferno"],
+      ["Agrippa","Thais","Xu","Ryker"],
+      ["Agrippa","Arachne","Thais","Horla"]
+    ]
   },
-  "Saya": [["Saya","Pollux","Castor","Aigis"],["Saya","Doresain","Pickman","Thais"],["Saya","Vortice","Murphy","Thais"]],
+  "Saya": {
+    recommendations: [["Saya","Pollux","Castor","Aigis"],["Saya","Doresain","Pickman","Thais"],["Saya","Vortice","Murphy","Thais"]],
+    compatibilityTeams: [
+      ["Saya","Ryker","Caraboo","Ramona"],
+      ["Saya","Sorel","Thais","Pickman"],
+      ["Saya","Castor","Aigis","Pollux"],
+      ["Saya","Ogier: Oathbound","Thais","Hameln"],
+      ["Saya","Thais","Corposant","Pontos"],
+      ["Saya","Lotan: Cetarchon","Ryker","Hameln"],
+      ["Saya","Lotan: Cetarchon","Faint","Ryker"],
+      ["Saya","Doresain","Salvador","Ryker"],
+      ["Saya","Aigis","Thais","Doll: Inferno"]
+    ]
+  },
   "Caraboo": {
     roles: {
       "Soporte": [
@@ -677,7 +747,18 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Caraboo","Doll: Inferno","Vivian","Thais"],
         ["Caraboo","Salvador","Doll: Inferno","Thais"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Caraboo","Pontos","Pickman","Thais"],
+      ["Caraboo","Saya","Pickman","Thais"],
+      ["Caraboo","Faint","Vivian","Ryker"],
+      ["Caraboo","Doll: Inferno","Vivian","Thais"],
+      ["Caraboo","Salvador","Doll: Inferno","Thais"],
+      ["Caraboo","Horla","Clementine","Castor"],
+      ["Caraboo","Arachne","Clementine","Thais"],
+      ["Caraboo","Leigh","Faint","Vivian"],
+      ["Caraboo","Ryker","Tawil","Vivian"]
+    ]
   },
   "Arachne": [["Arachne","Pollux","Castor","Aigis"],["Arachne","Mouchette","Horla","Glotan"],["Arachne","Aurita","Gtulu","Tulu"]],
   "Erica": [["Erica","Castor","Jenki","Arachne"],["Erica","Horla","Alva","Arachne"],["Erica","Vivian","Daff","Horla"]],
