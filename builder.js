@@ -96,6 +96,7 @@
   const personAliases={gdoll:'Doll: Inferno',gtulu:'Tulu: Godking',gramona:'Ramona: Timeworn',graomna:'Ramona: Timeworn',glotan:'Lotan: Cetarchon',gogier:'Ogier: Oathbound',gmurphy:'Murphy: Fauxborn',ghelot:'Helot: Catena',catena:'Helot: Catena',corpo:'Corposant',uv:'Uvhash',uvash:'Uvhash',uvhash:'Uv',nym:'Nymphaea',kathi:'Kathigu-Ra',clemen:'Clementine',jenki:'Jenkin',jenkins:'Jenkin',mouchett:'Mouchette',goliat:'Goliath',doresaint:'Doresain',agripa:'Agrippa',daff:'Daffodil'};
   const investmentRules={
     ryker:{role:'DPS',requirement:'+12',scope:'self'},
+    tawil:{role:'DPS',requirement:'+4 y +12',scope:'self'},
     clementine:{role:'DPS',requirement:'+12',scope:'self'},
     agrippa:{role:'Soporte y DPS',requirement:'+12',scope:'self'},
     karen:{role:'DPS',requirement:'+12',scope:'team'},
@@ -103,7 +104,8 @@
     kathigura:{role:'DPS',requirement:'E3',scope:'team'},
     hameln:{role:'DPS',requirement:'+12',scope:'self'},
     alva:{role:'DPS',requirement:'+12',scope:'self'},
-    lotancetarchon:{role:'Soporte Bruise',requirement:'+4 y +14',scope:'self'},
+    lotan:{role:'Soporte Bruise',requirement:'+4 y +14',scope:'self'},
+    lotancetarchon:{role:'DPS',requirement:'E2+ y 4+',scope:'self'},
     murphyfauxborn:{role:'DPS',requirement:'+4 y +12',scope:'self'},
     corposant:{role:'DPS',requirement:'E3 y +4',scope:'self'},
     uv:{role:'DPS',requirement:'+12',scope:'self'},
