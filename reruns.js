@@ -43,8 +43,29 @@ const date = carousel.querySelector('#rerun-date');
 const name = carousel.querySelector('#rerun-name');
 const position = carousel.querySelector('#rerun-position');
 const optimized = {"24.png":"previews/24.webp","arachne.png":"previews/arachne.webp","clementine.png":"previews/clementine.webp","daffodil.png":"previews/daffodil.webp","doll-infierno.png":"previews/doll-infierno.webp","doresain.png":"previews/doresain.webp","hameln.png":"previews/hameln.webp","helot-catena.png":"previews/helot-catena.webp","horla.png":"previews/horla.webp","kathigu-ra.png":"previews/kathigu-ra.webp","lily.png":"previews/lily.webp","lotan-cetarchon.png":"previews/lotan-cetarchon.webp","miryam.png":"previews/miryam.webp","mouchette.png":"previews/mouchette.webp","murphy-fauxborn.png":"previews/murphy-fauxborn.webp","murphy.png":"previews/murphy.webp","ogier-oathbound.png":"previews/ogier-oathbound.webp","pontos.png":"previews/pontos.webp","ryker.png":"previews/ryker.webp","salvador.png":"previews/salvador.webp","tawil.png":"previews/tawil.webp","tulu.png":"previews/tulu.webp","vortice.png":"previews/vortice.webp","wanda.png":"previews/wanda.webp"};
-let current = 0;
+const colombiaDateTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'America/Bogota',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+});
+const dateNumber = value => {
+  const [day, month, year] = value.split('/').map(Number);
+  return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+};
+function scheduledIndex(now = new Date()) {
+  const parts = Object.fromEntries(colombiaDateTime.formatToParts(now).map(part => [part.type, part.value]));
+  const today = Math.floor(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)) / 86400000);
+  const displayDate = today + (Number(parts.hour) >= 20 ? 1 : 0);
+  let index = 0;
+  for (let i = 0; i < reruns.length; i++) {
+    if (dateNumber(reruns[i][1]) > displayDate) break;
+    index = i;
+  }
+  return index;
+}
+let current = scheduledIndex();
 let activated = false;
+let cutoffTimer;
 
 function loadActiveImage() {
   if (!activated) return;
@@ -74,9 +95,27 @@ function show(index) {
   position.textContent = (current + 1) + ' de ' + reruns.length;
   loadActiveImage();
 }
+function scheduleCutoff() {
+  window.clearTimeout(cutoffTimer);
+  const now = new Date();
+  const parts = Object.fromEntries(colombiaDateTime.formatToParts(now).map(part => [part.type, part.value]));
+  const seconds = Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second);
+  const cutoff = 20 * 3600;
+  const remaining = seconds < cutoff ? cutoff - seconds : 86400 - seconds + cutoff;
+  cutoffTimer = window.setTimeout(() => {
+    show(scheduledIndex());
+    scheduleCutoff();
+  }, Math.max(1000, remaining * 1000 - now.getMilliseconds() + 50));
+}
 carousel.querySelector('#rerun-previous').addEventListener('click', () => show(current - 1));
 carousel.querySelector('#rerun-next').addEventListener('click', () => show(current + 1));
 show(current);
+scheduleCutoff();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  show(scheduledIndex());
+  scheduleCutoff();
+});
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
