@@ -135,6 +135,22 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["24","Murphy","Goliath","Pontos"],
       ["24","Tawil","Doll: Inferno","Pontos"]
     ],
+    caroTeams: [
+      ["24","Pickman","Caraboo","Ogier: Oathbound"],
+      ["24","Caraboo","Thais","Ogier: Oathbound"],
+      ["24","Leigh","Thais","Pickman"],
+      ["24","Doll: Inferno","Tawil","Pickman"],
+      ["24","Saya","Thais","Ryker"],
+      ["24","Saya","Thais","Ogier: Oathbound"],
+      ["24","Faint","Leigh","Ramona"],
+      ["24","Salvador","Caraboo","Thais"],
+      ["24","Caraboo","Pickman","Thais"],
+      ["24","Saya","Thais","Pickman"]
+    ],
+    ultraTeams: [
+      ["24","Doll: Inferno","Horla","Daffodil"],
+      ["24","Horla","Arachne","Daffodil"]
+    ],
     exalt12Teams: [
       ["24","Tawil","Doll: Inferno","Nautila"],
       ["24","Tawil","Doll: Inferno","Ramona: Timeworn"]
@@ -873,7 +889,15 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Jenkin","Vivian","Ogier","Horla"]
     ]
   },
-  "Casiah": [["Casiah","Glotan","Arachne","Horla"],["Casiah","Mouchette","Horla","Clementine"],["Casiah","Pontos","Corpo","Celeste"]],
+  "Casiah": {
+    recommendations: [["Casiah","Glotan","Arachne","Horla"],["Casiah","Mouchette","Horla","Clementine"],["Casiah","Pontos","Corpo","Celeste"]],
+    compatibilityTeams: [
+      ["Casiah","Lotan: Cetarchon","Ryker","Vivian"],
+      ["Casiah","Lotan: Cetarchon","Arachne","Horla"],
+      ["Casiah","Ogier: Oathbound","Arachne","Horla"],
+      ["Casiah","Tawil","Arachne","Horla"]
+    ]
+  },
   "Clementine": {
     roles: {
       "Soporte": [
@@ -884,7 +908,21 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       "DPS": [["Clementine","Arachne","Saya","Helot"]]
     }
   },
-  "Liz": [["Liz","Clemen","Xu","Arachne"],["Liz","Xu","Horla","Arachne"],["Liz","Pickman","Horla","Thais"]],
+  "Liz": {
+    recommendations: [["Liz","Clemen","Xu","Arachne"],["Liz","Xu","Horla","Arachne"],["Liz","Pickman","Horla","Thais"]],
+    compatibilityTeams: [
+      ["Liz","Clementine","Horla","Arachne"],
+      ["Liz","Xu","Horla","Arachne"],
+      ["Liz","Pickman","Thais","Xu"],
+      ["Liz","Arachne","Thais","Xu"],
+      ["Liz","Vivian","Ogier","Doll: Inferno"],
+      ["Liz","Vivian","Ogier: Oathbound","Clementine"],
+      ["Liz","Vivian","Arachne","Ryker"],
+      ["Liz","Salvador","Aigis","Thais"],
+      ["Liz","Caraboo","Xu","Thais"],
+      ["Liz","Doll: Inferno","Clementine","Castor"]
+    ]
+  },
   "Horla": [["Horla","Glotan","Hameln","Ryker"],["Horla","Sorel","Saya","Thais"],["Horla","Pollux","Castor","Aigis"]],
   "Wanda": {
     roles: {
@@ -898,6 +936,18 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Wanda","Ramona","Arachne","Doll: Inferno"],
         ["Wanda","Nautila","Arachne","Castor"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Wanda","Daffodil","Arachne","Horla"],
+      ["Wanda","Ramona","Arachne","Doll: Inferno"],
+      ["Wanda","Nautila","Arachne","Castor"],
+      ["Wanda","Saya","Arachne","Faint"],
+      ["Wanda","Caecus","Tulu","Murphy"],
+      ["Wanda","Caecus","Pontos","Murphy"],
+      ["Wanda","Caecus","Castor","Arachne"],
+      ["Wanda","Arachne","Doll: Inferno","Hameln"],
+      ["Wanda","Murphy: Fauxborn","Caecus","Horla"],
+      ["Wanda","Caecus","Clementine","Castor"]
+    ]
   }
 };
