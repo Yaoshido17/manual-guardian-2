@@ -113,10 +113,10 @@
     daffodil:{role:'',requirement:'E3',scope:'self'},
     liz:{role:'',requirement:'+12',scope:'self'},
     jenkin:{role:'DPS',requirement:'+12',scope:'self'},
-    pollux:{role:'',requirement:'E3 y E4+',scope:'unknown'}
+    pollux:{role:'',requirement:'E3 y E4+'}
   };
   function investmentRule(member){if(!member)return null;const key=personKey(typeof member==='string'?member:member.name);let canonical=key;for(let depth=0;depth<3&&personAliases[canonical];depth++)canonical=personKey(personAliases[canonical]);return investmentRules[canonical]||investmentRules[key]||null}
-  function investmentDescription(rule,scope){const appliesTo=scope||(rule.scope==='team'?'todo el equipo':rule.scope==='self'?'solo este personaje':'alcance no especificado');return [rule.role,rule.requirement,appliesTo].filter(Boolean).join(' · ')}
+  function investmentDescription(rule,scope){const appliesTo=scope||(rule.scope==='team'?'todo el equipo':'solo este personaje');return [rule.role,rule.requirement,appliesTo].filter(Boolean).join(' · ')}
   function teamInvestmentRule(member,role){const rule=investmentRule(member),selectedRole=String(role||'').toLowerCase();return rule?.scope==='team'&&selectedRole&&rule.role.toLowerCase().includes(selectedRole)?rule:null}
   function appendInvestmentAlert(parent,member,teamRule=null){const ownRule=investmentRule(member),rules=[...(teamRule?[{rule:teamRule,scope:'todo el equipo'}]:[]),...(ownRule&&ownRule!==teamRule?[{rule:ownRule}]:[])];if(!rules.length)return '';const message=rules.map(entry=>investmentDescription(entry.rule,entry.scope)).join('\n');const badge=text('span','!!','investment-alert');badge.title='Alta inversión: '+message;badge.setAttribute('aria-hidden','true');parent.append(badge);parent.title=(parent.title?parent.title+' · ':'')+'Alta inversión: '+message;return message}
   const teamRecommendationsByKey=new Map(Object.entries(teamRecommendations).map(([name,teams])=>[personKey(name),teams]));
