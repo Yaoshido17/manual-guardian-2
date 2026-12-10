@@ -103,5 +103,20 @@ const BUILDER_COVENANT_INFO = {
     threePiece: "Probabilidad de crítico +7,2%.",
     sixPiece: "Único: después de consumir un embrión por primera vez en cada turno, el portador obtiene un 8% de daño crítico temporal por cada tentáculo, hasta un máximo del 80%.",
     location: "Interludio · Pacto prohibido: Barco del mar oscuro."
+  },
+  "Icon_Trinket_024-DiHYdgM1.webp": {
+    threePiece: "Probabilidad crítica +4,8%.",
+    sixPiece: "Único: la Corrosión fija del portador aumenta un 25%. Único por turno: después de que el portador aplique Corrosión, aplica a todos los enemigos una reducción de Poder temporal equivalente al 12% de la DEF del portador.",
+    location: "Tienda de Mythag · Intercambio de joyas D."
+  },
+  "Icon_Trinket_027-BUkMCw9T.webp": {
+    threePiece: "Regeneración de Aliemus +2,4.",
+    sixPiece: "Único por turno: después de que el portador active una Resonancia, otorga 5 de Aliemus a los demás Despertadores.",
+    location: "Tienda de Mythag · Intercambio de sedimentos."
+  },
+  "Icon_Trinket_028-oMBjvvte.webp": {
+    threePiece: "Resistencia a la muerte +16,8%.",
+    sixPiece: "Único: el daño base de Persecución del portador aumenta un 25%. Cada vez que el portador realiza una Persecución, su Amplificación de daño temporal aumenta un 10%. Se acumula hasta 5 veces.",
+    location: "Tienda de Mythag · Intercambio a oscuras."
   }
 };
