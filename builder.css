@@ -327,7 +327,6 @@
 .team-compatibility-details li>span:first-child{color:#e4e5d9}
 .team-pair-evidence{color:#9fb7a5;text-align:right}
 .team-pair-direct{color:#a9d8b6}
-.team-pair-indirect{color:#c9c98e}
 .team-pair-none{color:#a5aaa1}
 @media(max-width:620px){.team-compatibility{padding:12px}.team-compatibility-title{font-size:18px}.team-compatibility-score strong{font-size:25px}.team-compatibility-details ul{grid-template-columns:1fr}.team-compatibility-details li{font-size:10px}}
 
