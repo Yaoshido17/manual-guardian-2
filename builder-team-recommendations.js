@@ -534,6 +534,13 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Tulu","Vortice","Murphy: Fauxborn","Tulu: Godking"]
     ]
   },
+  "Tulu: Godking": {
+    recommendations: [
+      ["Tulu: Godking","Murphy: Fauxborn","Tulu","Miryam"],
+      ["Tulu: Godking","Vortice","Tawil","Tulu"],
+      ["Tulu: Godking","Faros","Tulu","Aurita"]
+    ]
+  },
   "Pontos": {
     recommendations: [["Pontos","Sorel","Thais","Saya"],["Pontos","Gmurphy","Corpo","Celeste"],["Pontos","Aurita","Saya","Gmurphy"]],
     compatibilityTeams: [
