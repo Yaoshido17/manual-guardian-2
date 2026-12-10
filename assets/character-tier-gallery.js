@@ -57,20 +57,38 @@
       idleSource.decoding = "async";
       idleSource.onload = () => {
         if (!portrait.contains(idleImage)) return;
-        const canvas = document.createElement("canvas");
-        canvas.className = idleImage.className;
-        canvas.width = idleSource.naturalWidth;
-        canvas.height = idleSource.naturalHeight;
-        canvas.setAttribute("role", "img");
-        canvas.setAttribute("aria-label", idleImage.alt);
-        const context = canvas.getContext("2d", { alpha: true });
-        if (!context) {
+        const sourceCanvas = document.createElement("canvas");
+        sourceCanvas.width = idleSource.naturalWidth;
+        sourceCanvas.height = idleSource.naturalHeight;
+        const sourceContext = sourceCanvas.getContext("2d", { alpha: true });
+        if (!sourceContext) {
           idleImage.src = character.image;
           idleSource.src = "";
           return;
         }
         try {
-          context.drawImage(idleSource, 0, 0);
+          sourceContext.drawImage(idleSource, 0, 0);
+          const crop = character.idleCrop;
+          if (!crop) throw new Error(`No hay encuadre guardado para ${character.name}.`);
+          const scaleX = sourceCanvas.width / crop.sourceWidth;
+          const scaleY = sourceCanvas.height / crop.sourceHeight;
+          const cropX = crop.x * scaleX;
+          const cropY = crop.y * scaleY;
+          const cropWidth = crop.width * scaleX;
+          const cropHeight = crop.height * scaleY;
+          const canvas = document.createElement("canvas");
+          canvas.className = idleImage.className;
+          canvas.width = 600;
+          canvas.height = 1000;
+          canvas.setAttribute("role", "img");
+          canvas.setAttribute("aria-label", idleImage.alt);
+          const context = canvas.getContext("2d", { alpha: true });
+          if (!context) throw new Error("No se pudo crear el lienzo del idle.");
+          const scale = Math.min(560 / cropWidth, 550 / cropHeight);
+          const drawWidth = cropWidth * scale;
+          const drawHeight = cropHeight * scale;
+          context.drawImage(sourceCanvas, cropX, cropY, cropWidth, cropHeight,
+            (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
           portrait.replaceChildren(canvas);
         } catch {
           idleImage.src = character.image;
