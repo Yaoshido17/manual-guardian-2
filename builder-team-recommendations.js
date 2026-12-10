@@ -121,14 +121,23 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["24","Ramona","Doll","Ogier"],
       ["24","Ramona: Timeworn","Doll: Inferno","Ogier"],
       ["24","Doll","Doll: Inferno","Ramona"],
-      ["24","Doll","Ogier","Tawil"]
-    ],
-    exalt12Teams: [
+      ["24","Doll","Ogier","Tawil"],
       ["24","Ramona: Timeworn","Doll: Inferno","Ogier: Oathbound"],
       ["24","Ramona","Doll","Ogier: Oathbound"],
       ["24","Vivian","Tawil","Doll: Inferno"],
       ["24","Vivian","Tawil","Hameln"],
       ["24","Vivian","Tawil","Nautila"]
+    ],
+    aequorTeams: [
+      ["24","Caecus","Doll: Inferno","Goliath"],
+      ["24","Caecus","Goliath","Ramona"],
+      ["24","Pontos","Doll: Inferno","Murphy: Fauxborn"],
+      ["24","Murphy","Goliath","Pontos"],
+      ["24","Tawil","Doll: Inferno","Pontos"]
+    ],
+    exalt12Teams: [
+      ["24","Tawil","Doll: Inferno","Nautila"],
+      ["24","Tawil","Doll: Inferno","Ramona: Timeworn"]
     ]
   },
   "Ryker": {
@@ -820,7 +829,18 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
       ["Tinct","Hameln","Liz","Arachne"]
     ]
   },
-  "Winkle": [["Winkle","Erica","Castor","Pollux"],["Winkle","Jenki","Horla","Castor"],["Winkle","Thais","Doresain","Thais"]],
+  "Winkle": {
+    recommendations: [["Winkle","Erica","Castor","Pollux"],["Winkle","Jenki","Horla","Castor"],["Winkle","Thais","Doresain","Thais"]],
+    compatibilityTeams: [
+      ["Winkle","Corposant","Pontos","Casiah"],
+      ["Winkle","Jenkin","Arachne","Castor"],
+      ["Winkle","Erica","Castor","Pollux"],
+      ["Winkle","Uvhash","Thais","Horla"],
+      ["Leigh","Uvhash","Thais","Winkle"],
+      ["Doresain","Pickman","Thais","Winkle"],
+      ["Winkle","Doll: Inferno","Horla","Lotan"]
+    ]
+  },
   "Jenkin": {
     roles: {
       "DPS": [
@@ -834,7 +854,24 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Jenkin","Lotan: Cetarchon","Arachne","Ogier"],
         ["Jenkin","Hameln","Daffodil","Ogier"]
       ]
-    }
+    },
+    compatibilityTeams: [
+      ["Jenkin","Lotan: Cetarchon","Ogier: Oathbound","Horla"],
+      ["Jenkin","Caraboo","Pickman","Thais"],
+      ["Jenkin","Doresain","Salvador","Clementine"],
+      ["Jenkin","Lotan: Cetarchon","Arachne","Ogier"],
+      ["Jenkin","Hameln","Daffodil","Ogier"],
+      ["Jenkin","Daffodil","Arachne","Castor"],
+      ["Jenkin","Pollux","Arachne","Castor"],
+      ["Jenkin","Vivian","Arachne","Ogier: Oathbound"],
+      ["Jenkin","Corposant","Pontos","Casiah"],
+      ["Jenkin","Tawil","Arachne","Horla"],
+      ["Jenkin","Aurita","Caecus","Castor"],
+      ["Jenkin","Vivian","Ogier","Hameln"],
+      ["Jenkin","Arachne","Horla","Clementine"],
+      ["Jenkin","Arachne","Vivian","Horla"],
+      ["Jenkin","Vivian","Ogier","Horla"]
+    ]
   },
   "Casiah": [["Casiah","Glotan","Arachne","Horla"],["Casiah","Mouchette","Horla","Clementine"],["Casiah","Pontos","Corpo","Celeste"]],
   "Clementine": {

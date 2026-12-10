@@ -100,7 +100,7 @@
   function buildRecommendationPairEvidence(){
     const pairs=new Map(),partners=new Map(),lineups=[],seen=new Set();
     Object.entries(teamRecommendations).forEach(([lead,recommendation])=>{
-      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),...(Array.isArray(recommendation?.recommendations)?[['General',recommendation.recommendations]]:[]),['Compatibilidad',recommendation?.compatibilityTeams||[]],...Object.entries(recommendation?.compatibilityRoles||{}).map(([role,teams])=>['Compatibilidad '+role,teams]),...(Array.isArray(recommendation?.exalt12Teams)?[['Compatibilidad E+12',recommendation.exalt12Teams]]:[])];
+      const roleGroups=Array.isArray(recommendation)?[['General',recommendation]]:[...Object.entries(recommendation?.roles||{}),...(Array.isArray(recommendation?.recommendations)?[['General',recommendation.recommendations]]:[]),...(Array.isArray(recommendation?.aequorTeams)?[['Compatibilidad Aequor',recommendation.aequorTeams]]:[]),['Compatibilidad',recommendation?.compatibilityTeams||[]],...Object.entries(recommendation?.compatibilityRoles||{}).map(([role,teams])=>['Compatibilidad '+role,teams]),...(Array.isArray(recommendation?.exalt12Teams)?[['Compatibilidad E+12',recommendation.exalt12Teams]]:[])];
       roleGroups.forEach(([role,teams])=>teams.forEach(team=>{
         if(!Array.isArray(team))return;
         const members=[...new Set(team.map(findTeamMember).filter(Boolean).map(member=>member.file))];if(members.length<2)return;
@@ -167,7 +167,7 @@
     const grid=document.createElement('div');grid.className='team-explorer-grid';teams.forEach((entry,index)=>{
       const names=entry.members.map(file=>itemOf('characters',file)?.name||file),card=document.createElement('article');card.className='recommended-team team-explorer-team';card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Aplicar formación '+(index+1)+': '+names.join(', ')+(entry.exalt?' · E+12 para los cuatro personajes':''));card.title='Haz clic para aplicar esta formación';
       const activate=()=>applyRecommendedTeam(names,{exalt:entry.exalt||undefined});card.addEventListener('click',activate);card.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();activate()});
-      card.append(text('h3','Formación '+(index+1)));
+      card.append(text('h3','Formación '+(index+1)));if(entry.references.some(ref=>ref.role==='Compatibilidad Aequor'))card.append(text('span','Aequor','team-explorer-realm team-explorer-realm-aequor'));
       if(entry.exalt)card.append(text('span','Requiere E+12 en los cuatro personajes','team-explorer-required'));
       const sources=document.createElement('div');sources.className='team-explorer-sources';entry.references.forEach(ref=>{const label=ref.role.startsWith('Compatibilidad')?ref.role+' · '+ref.source:'Para '+ref.source+(ref.role==='General'?'':' · '+ref.role);sources.append(text('span',label,'team-explorer-source'))});card.append(sources);
       if(currentCount)card.append(text('p','Coincide con '+entry.overlap+' de '+currentCount+' personajes de tu equipo.','team-explorer-overlap'));
