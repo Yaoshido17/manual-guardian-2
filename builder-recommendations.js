@@ -1196,5 +1196,19 @@ const BUILDER_RECOMMENDATIONS = {
       "Icon_Trinket_019-BGxhYQ_E.webp",
       "Icon_Trinket_016-gWxVZkt3.webp"
     ]
+  },
+  "tulu-godking-l8eJ1G3B.webp": {
+    "wheels": [
+      "Weapon_Full_O01EX-DrAtWlAD.webp",
+      "Weapon_Full_O01-0n2L139e.webp",
+      "Weapon_Full_C02-DdfAt6Cr.webp",
+      "Weapon_Full_C02EX-CnB6axfJ.webp",
+      "Weapon_Full_ZL06-PTa4wZch.webp",
+      "Weapon_Full_SR38-DrSmc8uA.webp"
+    ],
+    "covenants": [
+      "Icon_Trinket_002-ClYlpeRt.webp",
+      "Icon_Trinket_027-BUkMCw9T.webp"
+    ]
   }
 };
