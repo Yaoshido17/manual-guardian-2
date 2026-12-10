@@ -761,11 +761,65 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
     ]
   },
   "Arachne": [["Arachne","Pollux","Castor","Aigis"],["Arachne","Mouchette","Horla","Glotan"],["Arachne","Aurita","Gtulu","Tulu"]],
-  "Erica": [["Erica","Castor","Jenki","Arachne"],["Erica","Horla","Alva","Arachne"],["Erica","Vivian","Daff","Horla"]],
+  "Erica": {
+    recommendations: [["Erica","Castor","Jenki","Arachne"],["Erica","Horla","Alva","Arachne"],["Erica","Vivian","Daff","Horla"]],
+    compatibilityTeams: [
+      ["Erica","Castor","Jenkin","Arachne"],
+      ["Erica","Castor","Pollux","Arachne"],
+      ["Erica","Horla","Alva","Arachne"],
+      ["Erica","Castor","Aigis","Pollux"],
+      ["Erica","Vivian","Daffodil","Horla"],
+      ["Erica","Vivian","Daffodil","Arachne"],
+      ["Erica","Vivian","Lotan: Cetarchon","Ryker"],
+      ["Erica","Corposant","Pontos","Casiah"]
+    ]
+  },
   "Castor": [["Castor","Pollux","Horla","Clemen"],["Castor","Jenkin","Horla","Vivian"],["Castor","Corpo","Tulu","Arachne"]],
-  "Pollux": [["Pollux","Saya","Aigis","Castor"],["Pollux","Castor","Arachne","Vivian"],["Pollux","Castor","Thais","Horla"]],
-  "Daffodil": [["Daffodil","Horla","Arachne","Vivian"],["Daffodil","Ramona","Castor","Hameln"],["Daffodil","Xu","Castor","Arachne"]],
-  "Tinct": [["Tinct","Hameln","Castor","Daff"],["Tinct","Doresain","Pickman","Thais"],["Tinct","Vivian","Glotan","Ryker"]],
+  "Pollux": {
+    recommendations: [["Pollux","Saya","Aigis","Castor"],["Pollux","Castor","Arachne","Vivian"],["Pollux","Castor","Thais","Horla"]],
+    compatibilityTeams: [
+      ["Pollux","Arachne","Horla","Castor"],
+      ["Castor","Pollux","Clementine","Horla"],
+      ["Castor","Pollux","Thais","Aigis"],
+      ["Castor","Pollux","Thais","Pickman"],
+      ["Castor","Pollux","Saya","Aigis"],
+      ["Castor","Pollux","Arachne","Aigis"],
+      ["Castor","Pollux","Hameln","Vivian"],
+      ["Castor","Pollux","Ryker","Vivian"],
+      ["Castor","Pollux","Arachne","Vivian"],
+      ["Castor","Pollux","Pontos","Horla"]
+    ]
+  },
+  "Daffodil": {
+    recommendations: [["Daffodil","Horla","Arachne","Vivian"],["Daffodil","Ramona","Castor","Hameln"],["Daffodil","Xu","Castor","Arachne"]],
+    compatibilityTeams: [
+      ["Daffodil","Clementine","Arachne","Castor"],
+      ["Daffodil","Hameln","Castor","Clementine"],
+      ["Daffodil","Pickman","Thais","Faint"],
+      ["Daffodil","Caraboo","Thais","Xu"],
+      ["Daffodil","Arachne","Clementine","Xu"],
+      ["Daffodil","Doll: Inferno","Arachne","Clementine"],
+      ["Daffodil","Vivian","Ryker","Arachne"],
+      ["Daffodil","Vivian","Horla","Arachne"],
+      ["Daffodil","Vivian","Hameln","Castor"],
+      ["Daffodil","Pontos","Clementine","Castor"]
+    ]
+  },
+  "Tinct": {
+    recommendations: [["Tinct","Hameln","Castor","Daff"],["Tinct","Doresain","Pickman","Thais"],["Tinct","Vivian","Glotan","Ryker"]],
+    compatibilityTeams: [
+      ["Tinct","Kathigu-Ra","Horla","Ryker"],
+      ["Tinct","Lotan: Cetarchon","Vivian","Ryker"],
+      ["Tinct","Hameln","Daffodil","Castor"],
+      ["Tinct","Doresain","Pickman","Thais"],
+      ["Tinct","Corposant","Pontos","Celeste"],
+      ["Tinct","Vivian","Castor","Pollux"],
+      ["Tinct","Aurita","Clementine","Murphy"],
+      ["Tinct","Hameln","Vivian","Ogier: Oathbound"],
+      ["Tinct","Hameln","Daffodil","Ogier: Oathbound"],
+      ["Tinct","Hameln","Liz","Arachne"]
+    ]
+  },
   "Winkle": [["Winkle","Erica","Castor","Pollux"],["Winkle","Jenki","Horla","Castor"],["Winkle","Thais","Doresain","Thais"]],
   "Jenkin": {
     roles: {
