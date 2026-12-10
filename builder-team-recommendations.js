@@ -905,7 +905,7 @@ const BUILDER_TEAM_RECOMMENDATIONS = {
         ["Clemen","Doresain","Pickman","Thais"],
         ["Clemen","Tawil","Arachne","Horla"]
       ],
-      "DPS": [["Clementine","Arachne","Saya","Helot"]]
+      "DPS": [["Clementine","Arachne","Saya","Horla"]]
     }
   },
   "Liz": {
