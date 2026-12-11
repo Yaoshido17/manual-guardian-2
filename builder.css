@@ -255,6 +255,10 @@
 .covenant-info-header h2{margin:4px 0 0;font:400 28px var(--serif);color:var(--ink)}
 .covenant-info-header button{width:36px;height:36px;padding:0;font-size:23px;line-height:1}
 .covenant-info-content{display:grid;gap:10px;padding-top:14px}
+.builder-info-dialog--wheel .covenant-info-header{padding-bottom:0;border-bottom:0}
+.builder-info-dialog--wheel .covenant-info-content{padding-top:8px}
+.builder-wheel-stat-line{display:flex;align-items:center;gap:8px;margin:0;padding:0 0 4px;color:#c4d5e2;font-size:14px;font-weight:650;line-height:1.4}
+.builder-wheel-stat-line .stat-symbol{width:20px;height:20px;flex:0 0 20px;object-fit:contain;filter:drop-shadow(0 0 3px #d8b75b33)}
 .covenant-info-section{padding:12px 14px;border:1px solid #354b3e;border-radius:5px;background:linear-gradient(135deg,rgba(34,51,41,.75),rgba(16,24,20,.9))}
 .covenant-info-section h3{margin:0 0 6px;color:#d7c897;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .covenant-info-section p,.covenant-info-unavailable{margin:0;color:#d1dbd0;font-size:14px;line-height:1.55}
