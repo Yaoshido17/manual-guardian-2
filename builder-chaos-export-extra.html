@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141717"><title>Constructor de equipos · Manual del Guardián II</title><link rel="icon" type="image/svg+xml" href="assets/guardian-emblem.svg"><link rel="stylesheet" href="styles.css?v=20261210-tarjetas-normales-v2"><link rel="stylesheet" href="builder.css?v=20261211-27"></head>
+<body><div id="chaos-export-results"></div><script>window.MANUAL_CHAOS_EXPORTS=[[
+  {
+    "entry": 36,
+    "title": "24",
+    "source": "image850.webp",
+    "wheels": [
+      "Devoración aberrante",
+      "Bestia celestial"
+    ],
+    "pact": "Tributo de abril",
+    "guideTitle": "24",
+    "characterFile": "mason-B493CKVE.webp",
+    "wheelFiles": [
+      "Weapon_Full_C06-8CplzON-.webp",
+      "Weapon_Full_C04-uxErV0FM.webp"
+    ],
+    "pactFile": "Icon_Trinket_016-gWxVZkt3.webp",
+    "output": "assets/chaos-builder/24-3.png",
+    "serial": 3
+  },
+  {
+    "entry": 43,
+    "title": "Lotan",
+    "source": "image1068.webp",
+    "wheels": [
+      "Bestia celestial",
+      "Espada del titán"
+    ],
+    "pact": "Pulso carmesí",
+    "guideTitle": "Lotan",
+    "characterFile": "lotan-C_rxLFZu.webp",
+    "wheelFiles": [
+      "Weapon_Full_C04-uxErV0FM.webp",
+      "Weapon_Full_O06-B7cu8cD6.webp"
+    ],
+    "pactFile": "Icon_Trinket_005-Clzn2zUb.webp",
+    "output": "assets/chaos-builder/lotan-3.png",
+    "serial": 3
+  }
+]];</script>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/guardian-emblem.svg" alt=""><span>Manual del Guardián <small>ARCHIVO · II</small></span></a><nav class="navigation" aria-label="Principal"><a href="index.html">Inicio</a><a href="index.html#biblioteca">Biblioteca</a><a href="builder.html" aria-current="page">Constructor</a></nav><span class="top-tag">NUEVA ERA</span></div></header>
+<main class="wrap category-page builder-page">
+  <a class="back-link" href="index.html#biblioteca">‹ Volver a categorías</a>
+  <header class="category-hero" data-mark="◇"><div class="kicker">Taller del Guardián</div><h1>Constructor de equipos</h1><p>Planifica tus despertadores, ruedas, pactos y poses.</p></header>
+  <div class="builder-toolbar"><div id="teams" class="builder-teams" role="group" aria-label="Equipos"></div><div class="builder-actions"><label class="builder-motion-toggle" title="Desactívalo para reducir el uso de recursos"><input id="idle-motion-toggle" type="checkbox" aria-label="Animar los idles"><span>Animar idles</span></label><button type="button" class="filter" id="import-build" title="Carga una imagen exportada o un archivo JSON anterior">Importar imagen</button><button type="button" class="filter" id="export-build" title="Descarga una imagen del equipo con los datos para poder importarlo después">Exportar imagen</button><button type="button" class="filter" id="reset-build">Reiniciar equipo</button><input id="import-file" type="file" accept="image/png,.png,application/json,.json" hidden></div></div>
+  <p class="builder-reload-note"><span aria-hidden="true">ⓘ</span> Si notas que la página va un poco lenta, recárgala.</p>
+  <div class="builder-layout">
+    <section class="builder-workspace" aria-label="Equipo activo">
+      <div class="builder-team-heading"><div><div class="kicker">Formación activa</div><div class="builder-team-title-row"><input id="team-name" aria-label="Nombre del equipo" maxlength="45" value="Equipo 1"><img id="team-realm-icon" class="builder-team-realm-icon" alt="" hidden></div></div><button id="delete-team" type="button" class="filter">Eliminar equipo</button></div>
+      <div class="builder-posse" id="posse-target" role="group" aria-label="Poses del equipo"></div>
+      <div id="slots" class="builder-slots"></div>
+      <section id="team-compatibility" class="team-compatibility" aria-live="polite" hidden></section>
+      <section id="team-recommendations" class="builder-team-recommendations" aria-live="polite" hidden></section>
+      <section id="team-explorer" class="team-explorer" aria-labelledby="team-explorer-title">
+        <div class="kicker">Formaciones del manual</div>
+        <h2 id="team-explorer-title" class="team-explorer-title">Explorar equipos por personaje</h2>
+        <p class="team-explorer-intro">Busca un personaje para ver todos los equipos registrados que lo incluyen, tanto recomendados como de compatibilidad.</p>
+        <label class="team-explorer-search">⌕ <input id="team-explorer-search" type="search" placeholder="Escribe un personaje" aria-label="Buscar equipos por personaje" autocomplete="off"></label>
+        <div id="team-explorer-results" class="team-explorer-results" aria-live="polite"><p class="team-explorer-empty">Escribe un personaje para empezar.</p></div>
+      </section>
+      <div class="builder-storage"><span>Guardado automático en este navegador</span><span id="build-status" role="status" aria-live="polite"></span></div>
+    </section>
+  </div>
+  <dialog id="catalog-dialog" class="builder-dialog" aria-labelledby="catalog-title">
+    <aside class="builder-catalog" aria-label="Selector de elementos">
+      <div class="builder-catalog-header">
+        <div class="builder-catalog-header-top"><div><div class="kicker">Selecciona un elemento</div><h2 id="catalog-title">Despertadores</h2></div><button id="close-catalog" type="button" class="filter" aria-label="Cerrar selector">×</button></div>
+        <div id="catalog-tabs" class="builder-tabs" role="group" aria-label="Tipo de recurso"></div><p id="catalog-recommendation-note" class="builder-recommendation-note" hidden></p><p id="catalog-realm-rule" class="builder-realm-rule">El equipo admite hasta 2 reinos distintos.</p><p id="catalog-message" class="builder-dialog-status" role="status" aria-live="polite"></p><label class="builder-search">⌕ <input id="catalog-search" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo"></label><div id="catalog-filters" class="builder-filters"></div><div id="catalog-count" class="builder-a11y-only" aria-live="polite"></div><p id="catalog-keyboard-help" class="builder-a11y-only">Usa las flechas del teclado para recorrer el catálogo y Enter para elegir.</p>
+      </div>
+      <div id="catalog-items" class="builder-items"></div>
+    </aside>
+  </dialog>
+  <dialog id="covenant-info-dialog" class="builder-dialog builder-info-dialog" aria-labelledby="covenant-info-title" aria-describedby="covenant-info-content">
+    <section class="covenant-info-card">
+      <header class="covenant-info-header"><div><div id="covenant-info-kicker" class="kicker">Información del pacto</div><h2 id="covenant-info-title"></h2></div><button id="close-covenant-info" type="button" class="filter" aria-label="Cerrar información">×</button></header>
+      <div id="covenant-info-content" class="covenant-info-content"></div>
+    </section>
+  </dialog>
+</main>
+<footer class="footer"><div class="wrap"><div><strong>Manual del Guardián II</strong><br>Por y para la comunidad de Morimens.</div><div>Constructor de equipos</div></div></footer>
+<script src="builder-data.js?v=20261208-3" defer></script><script src="builder-idles.js?v=20261207-4" defer></script><script src="builder-recommendations.js?v=20261210-2" defer></script><script src="builder-team-recommendations.js?v=20261210-1" defer></script><script src="builder-covenant-info.js?v=20261210-1" defer></script><script src="builder-wheel-info.js?v=20261211-4" defer></script><script src="builder-posse-info.js?v=20261209-1" defer></script><script src="assets/stat-symbols.js?v=20261211-1" defer></script><script src="tmp-chaos-builder-extra.js" defer></script>
+</body></html>
+
+\n
+
+
+
