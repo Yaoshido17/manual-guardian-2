@@ -290,6 +290,16 @@
 .builder-filters .filter.active[data-pose-filter="caro"]{background:#ea6a72;border-color:#ea6a72;color:#111714}
 .builder-filters .filter[data-pose-filter="ultra"]{border-color:rgba(196,150,239,.58);color:#c496ef}
 .builder-filters .filter.active[data-pose-filter="ultra"]{background:#c496ef;border-color:#c496ef;color:#111714}
+.builder-filter-subgroup{display:flex;align-items:center;flex-wrap:wrap;gap:7px;flex:1 0 100%;margin-top:3px;padding-top:9px;border-top:1px solid #35473c}
+.builder-filter-heading{margin-right:2px;color:#aebcac;font-size:11px;font-weight:700}
+.builder-filters .filter[data-wheel-realm="aequor"]{border-color:rgba(104,180,236,.58);color:#68b4ec}
+.builder-filters .filter.active[data-wheel-realm="aequor"]{background:#68b4ec;border-color:#68b4ec;color:#111714}
+.builder-filters .filter[data-wheel-realm="chaos"]{border-color:rgba(230,200,83,.58);color:#e6c853}
+.builder-filters .filter.active[data-wheel-realm="chaos"]{background:#e6c853;border-color:#e6c853;color:#111714}
+.builder-filters .filter[data-wheel-realm="caro"]{border-color:rgba(234,106,114,.58);color:#ea6a72}
+.builder-filters .filter.active[data-wheel-realm="caro"]{background:#ea6a72;border-color:#ea6a72;color:#111714}
+.builder-filters .filter[data-wheel-realm="ultra"]{border-color:rgba(196,150,239,.58);color:#c496ef}
+.builder-filters .filter.active[data-wheel-realm="ultra"]{background:#c496ef;border-color:#c496ef;color:#111714}
 /* Da espacio a los nombres de poses en las tarjetas del selector. */
 .builder-items[data-kind="posses"]{--catalog-label-height:68px}
 .builder-items[data-kind="posses"] .builder-item-name{-webkit-line-clamp:4}

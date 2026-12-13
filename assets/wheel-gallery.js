@@ -45,9 +45,12 @@
     if (!root || root.dataset.galleryReady === "true" || root.dataset.galleryLoading === "true") return;
     root.dataset.galleryLoading = "true";
     try {
-      const response = await fetch(dataUrl);
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const data = await response.json();
+      let data = window.manualWheelData;
+      if (!data?.wheels?.length) {
+        const response = await fetch(dataUrl);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        data = await response.json();
+      }
       const wheels = data.wheels || [];
       root.innerHTML = '<p class="wheel-gallery__intro">Consulta las 153 ruedas de la galería del Manual del Guardián I. Filtra por reino, atributo o rareza y abre una rueda para ver su atributo principal y su información.</p>' +
         '<div class="wheel-gallery__realms" role="group" aria-label="Filtrar ruedas por reino" data-wheel-realms></div>' +
