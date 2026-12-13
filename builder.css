@@ -310,6 +310,7 @@
 
 /* Pose cuadrada y mosaico vivo de los cuatro personajes del equipo. */
 .builder-posse{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:stretch;gap:12px;padding:10px}
+.builder-posse.roster-hidden{grid-template-columns:132px}
 .team-pose-card{position:relative;display:grid;grid-template-rows:auto auto;align-content:start;gap:5px;min-width:0}
 .team-pose-heading{color:#aebcac;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .builder-posse .posse-select{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;min-height:0;padding:0;overflow:hidden;border:1px solid #53675a;border-radius:5px;background:linear-gradient(145deg,#1c2a21,#101713);text-align:center}
@@ -323,6 +324,7 @@
 .team-build-member-empty{display:grid;place-items:stretch;border-style:dashed}
 .team-build-preview .recommended-team-missing{display:grid;place-items:center;aspect-ratio:1;color:#93a195;font-size:10px;white-space:normal}
 .team-roster-preview{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:7px;min-width:0;max-height:190px;overflow-y:auto;padding-right:3px;scrollbar-color:#577362 #19211c}
+.team-roster-preview[hidden]{display:none}
 .team-roster-row{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;min-width:0;padding:5px;border:1px solid #35493e;border-radius:3px;background:#101814;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
 .team-roster-row:hover,.team-roster-row:focus-visible{border-color:#a9c5b4;background:#1c2a22;outline:none}
 .team-roster-row.active{border-color:#95bdaa;background:#203229;box-shadow:inset 3px 0 #71bba1}
@@ -331,7 +333,7 @@
 .team-roster-member{display:grid;place-items:center;aspect-ratio:1/1;min-width:0;overflow:hidden;border:1px solid #3b5146;border-radius:3px;background:#0e1713;color:#7f9c8b}
 .team-roster-member img{display:block;width:100%;height:100%;object-fit:cover}
 .team-roster-empty{font:14px var(--serif);opacity:.7}
-@media(max-width:620px){.builder-posse{grid-template-columns:minmax(0,1fr);gap:9px;padding:7px}.team-pose-card{width:78px}.team-pose-heading{font-size:8px;letter-spacing:.04em}.team-pose-clear{top:19px;right:2px;left:auto;transform:none;width:19px;height:19px;font-size:14px}.team-build-preview{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.team-build-preview .recommended-team-member span{padding:3px 1px;font-size:8px}.team-build-preview .recommended-team-missing{font-size:8px}}
+@media(max-width:620px){.builder-posse{grid-template-columns:minmax(0,1fr);gap:9px;padding:7px}.builder-posse.roster-hidden{grid-template-columns:78px}.team-pose-card{width:78px}.team-pose-heading{font-size:8px;letter-spacing:.04em}.team-pose-clear{top:19px;right:2px;left:auto;transform:none;width:19px;height:19px;font-size:14px}.team-build-preview{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.team-build-preview .recommended-team-member span{padding:3px 1px;font-size:8px}.team-build-preview .recommended-team-missing{font-size:8px}}
 @media(max-width:620px){.team-roster-preview{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}.team-roster-row{gap:5px;padding:5px}}
 @media(max-width:420px){.team-roster-preview{grid-template-columns:1fr}}
 
