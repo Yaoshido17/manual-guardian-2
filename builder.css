@@ -300,6 +300,8 @@
 .builder-filters .filter.active[data-wheel-realm="caro"]{background:#ea6a72;border-color:#ea6a72;color:#111714}
 .builder-filters .filter[data-wheel-realm="ultra"]{border-color:rgba(196,150,239,.58);color:#c496ef}
 .builder-filters .filter.active[data-wheel-realm="ultra"]{background:#c496ef;border-color:#c496ef;color:#111714}
+.builder-filters .filter[data-wheel-realm="neutral"]{border-color:rgba(185,201,192,.58);color:#b9c9c0}
+.builder-filters .filter.active[data-wheel-realm="neutral"]{background:#b9c9c0;border-color:#b9c9c0;color:#111714}
 /* Da espacio a los nombres de poses en las tarjetas del selector. */
 .builder-items[data-kind="posses"]{--catalog-label-height:68px}
 .builder-items[data-kind="posses"] .builder-item-name{-webkit-line-clamp:4}
