@@ -217,7 +217,7 @@
 .builder-recommendation-note[hidden]{display:none}
 .builder-catalog-row .builder-item{position:relative}
 .builder-catalog-row .builder-item.is-recommended{border-color:#c7b174;box-shadow:inset 0 0 0 1px rgba(199,177,116,.2)}
-.builder-recommendation-crown{position:absolute;z-index:2;top:-3px;left:0;width:29px;height:29px;background:url("assets/builder/corona-recomendacion.png") center/contain no-repeat;transform:rotate(-24deg);filter:brightness(0) drop-shadow(0 0 1px rgba(218,208,174,.8)) drop-shadow(0 2px 3px rgba(0,0,0,.95));pointer-events:none}
+.builder-recommendation-crown{position:absolute;z-index:2;top:-3px;left:0;width:29px;height:29px;background:url("assets/builder/corona-recomendacion.png") center/contain no-repeat;transform:rotate(-24deg);filter:brightness(0) saturate(100%) invert(79%) sepia(37%) saturate(1103%) hue-rotate(91deg) brightness(94%) contrast(92%) drop-shadow(0 0 2px rgba(96,216,143,.8));pointer-events:none}
 @media(max-width:510px){.builder-recommendation-note{font-size:10px}.builder-recommendation-crown{top:-3px;left:0;width:25px;height:25px}}
 
 /* El marco del personaje refleja su reino. */
