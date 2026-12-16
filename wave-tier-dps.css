@@ -23,3 +23,11 @@
 .wave-dps-row[data-tier=SS] h3{color:#fff}.wave-dps-row[data-tier=F]{--rank:#c9c9c9}
 
 .wave-tier-launchers{display:flex;justify-content:space-between;align-items:stretch;gap:14px}.wave-tier-launchers .wave-dps-launcher{flex:0 1 330px;min-width:0}.wave-tier-launchers .wave-dps-open{height:100%;width:100%}@media(max-width:560px){.wave-tier-launchers{flex-direction:column;gap:0}.wave-tier-launchers .wave-dps-launcher{flex:auto}}
+
+/* Colores de las tarjetas de clasificación */
+.wave-dps-open#open-wave-dps{background:linear-gradient(135deg,#edf5e9,#c6dfce);border-color:#a3c7af;color:#20392b}
+.wave-dps-open#open-wave-dps small,.wave-dps-open#open-wave-dps .kicker{color:#375a43}
+.wave-dps-open#open-wave-dps:hover,.wave-dps-open#open-wave-dps:focus-visible{border-color:#729e80}
+.wave-dps-open#open-wave-locura{background:linear-gradient(135deg,#f4e1df,#dcb7b5);border-color:#c69896;color:#482a2c}
+.wave-dps-open#open-wave-locura small,.wave-dps-open#open-wave-locura .kicker{color:#684043}
+.wave-dps-open#open-wave-locura:hover,.wave-dps-open#open-wave-locura:focus-visible{border-color:#ae7778}
