@@ -950,7 +950,14 @@ const BUILDER_RECOMMENDATIONS = {
       "Weapon_Full_SR08-et8hSlc6.webp",
       "Weapon_Full_SR02-BXz71n4I.webp"
     ],
-    "covenants": []
+    "covenants": [
+      "Icon_Trinket_015-B84kRISm.webp",
+      "Icon_Trinket_001-BjjSGaDF.webp",
+      "Icon_Trinket_008-G4lYhJ2b.webp",
+      "Icon_Trinket_002-ClYlpeRt.webp",
+      "Icon_Trinket_009-BQW6zyvN.webp",
+      "Icon_Trinket_006-CZg4chT7.webp"
+    ]
   },
   "winkle-CeCQ_nNd.webp": {
     "wheels": [
