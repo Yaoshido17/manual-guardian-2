@@ -929,7 +929,27 @@ const BUILDER_RECOMMENDATIONS = {
     ]
   },
   "tinct-2Q1Fw-B6.webp": {
-    "wheels": [],
+    "wheels": [
+      "Weapon_Full_C02EX-CnB6axfJ.webp",
+      "Weapon_Full_ZL08-Dd08vS1o.webp",
+      "Weapon_Full_C10-CwpUqdp3.webp",
+      "Weapon_Full_JP12-Cchzo9Oq.webp",
+      "Weapon_Full_C02-DdfAt6Cr.webp",
+      "Weapon_Full_C05-D1QnaRhj.webp",
+      "Weapon_Full_O03-CK_bMZe-.webp",
+      "Weapon_Full_ZL03-CMFYlgqv.webp",
+      "Weapon_Full_ZL04-C0ZdksjW.webp",
+      "Weapon_Full_O10-CO6ruhtw.webp",
+      "Weapon_Full_O02-D5hUeQDa.webp",
+      "Weapon_Full_D06-DC5K6nD3.webp",
+      "Weapon_Full_B01-Cgb8ckwM.webp",
+      "Weapon_Full_D12-Cn66Tn_V.webp",
+      "Weapon_Full_D13-BQnZabXR.webp",
+      "Weapon_Full_SR14-BBtwhBJT.webp",
+      "Weapon_Full_SR42-DQt4BUFN.webp",
+      "Weapon_Full_SR08-et8hSlc6.webp",
+      "Weapon_Full_SR02-BXz71n4I.webp"
+    ],
     "covenants": []
   },
   "winkle-CeCQ_nNd.webp": {
