@@ -21,3 +21,5 @@
 @media(max-width:540px){.wave-dps-dialog{padding:10px}.wave-dps-row{grid-template-columns:40px minmax(0,1fr)}.wave-dps-row h3{font-size:17px}.wave-dps-units{gap:5px;padding:5px}.wave-dps-units figure{width:72px}}
 
 .wave-dps-row[data-tier=SS] h3{color:#fff}.wave-dps-row[data-tier=F]{--rank:#c9c9c9}
+
+.wave-tier-launchers{display:flex;justify-content:space-between;align-items:stretch;gap:14px}.wave-tier-launchers .wave-dps-launcher{flex:0 1 330px;min-width:0}.wave-tier-launchers .wave-dps-open{height:100%;width:100%}@media(max-width:560px){.wave-tier-launchers{flex-direction:column;gap:0}.wave-tier-launchers .wave-dps-launcher{flex:auto}}
