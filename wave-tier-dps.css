@@ -1,0 +1,23 @@
+.wave-dps-launcher{margin:12px 0 20px}
+.wave-dps-open{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(100%,330px);padding:14px 17px;text-align:left;color:#e9e9df;border:1px solid #455d53;border-radius:10px;background:linear-gradient(135deg,#21342d,#131c18);cursor:pointer}
+.wave-dps-open:hover,.wave-dps-open:focus-visible{border-color:#8bcbb0}
+.wave-dps-open span:first-child{display:grid;gap:3px}
+.wave-dps-open strong,.wave-dps-dialog h2{font-family:var(--serif,Georgia,serif);font-weight:500}
+.wave-dps-open strong{font-size:21px}.wave-dps-open small{color:#b1c2b7}
+.wave-dps-dialog{width:min(1050px,calc(100% - 24px));max-height:90vh;padding:18px;color:#e7eee7;background:#131c18;border:1px solid #51675b;border-radius:14px;overflow:auto}
+.wave-dps-dialog::backdrop{background:rgba(0,0,0,.72)}
+.wave-dps-dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.wave-dps-dialog h2{margin:0;font-size:28px}
+.wave-dps-dialog-head button{width:36px;height:36px;border:1px solid #51675b;border-radius:50%;background:#203029;color:#fff;font-size:23px;cursor:pointer}
+.wave-dps-content{display:grid;gap:6px}
+.wave-dps-row{display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #35483e;border-radius:7px;overflow:hidden;--rank:#aab9ad}
+.wave-dps-row[data-tier="SS"]{--rank:#171717}.wave-dps-row[data-tier="S"]{--rank:#ec7272}.wave-dps-row[data-tier="A"]{--rank:#f1a35c}.wave-dps-row[data-tier="B"]{--rank:#edc456}.wave-dps-row[data-tier="C"]{--rank:#e4d77b}.wave-dps-row[data-tier="D"]{--rank:#acd391}.wave-dps-row[data-tier="E"]{--rank:#8dbfdb}
+.wave-dps-row h3{display:grid;place-items:center;margin:0;background:var(--rank);color:#17201a;font-size:23px}
+.wave-dps-units{display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px;padding:8px}
+.wave-dps-units figure{width:94px;margin:0;overflow:hidden;border:1px solid #45594e;border-radius:5px;background:#1c2922}
+.wave-dps-units img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.wave-dps-units figcaption{padding:4px 2px;text-align:center;font-size:10px;line-height:1.25}
+.wave-dps-units p{margin:10px;color:#a9b8ae;font-size:12px}
+@media(max-width:540px){.wave-dps-dialog{padding:10px}.wave-dps-row{grid-template-columns:40px minmax(0,1fr)}.wave-dps-row h3{font-size:17px}.wave-dps-units{gap:5px;padding:5px}.wave-dps-units figure{width:72px}}
+
+.wave-dps-row[data-tier=SS] h3{color:#fff}.wave-dps-row[data-tier=F]{--rank:#c9c9c9}
