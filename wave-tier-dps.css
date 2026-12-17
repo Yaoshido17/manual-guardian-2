@@ -56,3 +56,8 @@
 .wave-tier-launchers .wave-support-launcher:has(#open-wave-soportes-locura){grid-column:2;grid-row:2}
 .wave-tier-launchers .wave-support-launcher:has(#open-wave-tanques){grid-column:1;grid-row:3}
 @media(max-width:560px){.wave-tier-launchers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wave-tier-launchers .wave-dps-open{padding:10px;gap:4px}.wave-tier-launchers .wave-dps-open strong{font-size:17px}.wave-tier-launchers .wave-dps-open small{font-size:11px}}
+
+.wave-tier-launchers .wave-support-launcher:has(#open-wave-tanques-locura){grid-column:2;grid-row:3}
+.wave-dps-open#open-wave-tanques-locura{background:linear-gradient(135deg,#f1dfd5,#dbb4a0);border-color:#c79680;color:#503329}
+.wave-dps-open#open-wave-tanques-locura small,.wave-dps-open#open-wave-tanques-locura .kicker{color:#704a3c}
+.wave-dps-open#open-wave-tanques-locura:hover,.wave-dps-open#open-wave-tanques-locura:focus-visible{border-color:#ae775e}
