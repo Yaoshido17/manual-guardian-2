@@ -40,3 +40,7 @@
 .wave-dps-open#open-wave-soportes-locura{background:linear-gradient(135deg,#eee0ec,#d2b4d4);border-color:#b997bf;color:#462d49}
 .wave-dps-open#open-wave-soportes-locura small,.wave-dps-open#open-wave-soportes-locura .kicker{color:#624367}
 .wave-dps-open#open-wave-soportes-locura:hover,.wave-dps-open#open-wave-soportes-locura:focus-visible{border-color:#9d70a6}
+
+.wave-dps-open#open-wave-tanques{background:linear-gradient(135deg,#f2e9d6,#dbc89d);border-color:#bda976;color:#473a24}
+.wave-dps-open#open-wave-tanques small,.wave-dps-open#open-wave-tanques .kicker{color:#62502e}
+.wave-dps-open#open-wave-tanques:hover,.wave-dps-open#open-wave-tanques:focus-visible{border-color:#9d8148}
