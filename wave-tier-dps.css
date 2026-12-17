@@ -44,3 +44,15 @@
 .wave-dps-open#open-wave-tanques{background:linear-gradient(135deg,#f2e9d6,#dbc89d);border-color:#bda976;color:#473a24}
 .wave-dps-open#open-wave-tanques small,.wave-dps-open#open-wave-tanques .kicker{color:#62502e}
 .wave-dps-open#open-wave-tanques:hover,.wave-dps-open#open-wave-tanques:focus-visible{border-color:#9d8148}
+
+.wave-tier-launchers{display:grid;grid-template-columns:repeat(2,minmax(0,330px));justify-content:space-between;align-items:stretch;gap:12px 20px;margin:12px 0 20px}
+.wave-tier-launchers .wave-dps-launcher,.wave-tier-launchers .wave-support-launcher{margin:0;min-width:0}
+.wave-tier-launchers .wave-dps-open{width:100%;height:100%}
+.wave-tier-launchers #open-wave-dps{grid-column:1;grid-row:1}
+.wave-tier-launchers #open-wave-locura{grid-column:2;grid-row:1}
+.wave-tier-launchers .wave-dps-launcher:has(#open-wave-dps){grid-column:1;grid-row:1}
+.wave-tier-launchers .wave-dps-launcher:has(#open-wave-locura){grid-column:2;grid-row:1}
+.wave-tier-launchers .wave-support-launcher:has(#open-wave-soportes){grid-column:1;grid-row:2}
+.wave-tier-launchers .wave-support-launcher:has(#open-wave-soportes-locura){grid-column:2;grid-row:2}
+.wave-tier-launchers .wave-support-launcher:has(#open-wave-tanques){grid-column:1;grid-row:3}
+@media(max-width:560px){.wave-tier-launchers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wave-tier-launchers .wave-dps-open{padding:10px;gap:4px}.wave-tier-launchers .wave-dps-open strong{font-size:17px}.wave-tier-launchers .wave-dps-open small{font-size:11px}}
