@@ -36,3 +36,7 @@
 .wave-dps-open#open-wave-soportes{background:linear-gradient(135deg,#e2edf5,#b7cfe3);border-color:#91b5cf;color:#233b4d}
 .wave-dps-open#open-wave-soportes small,.wave-dps-open#open-wave-soportes .kicker{color:#35556c}
 .wave-dps-open#open-wave-soportes:hover,.wave-dps-open#open-wave-soportes:focus-visible{border-color:#6797b8}
+
+.wave-dps-open#open-wave-soportes-locura{background:linear-gradient(135deg,#eee0ec,#d2b4d4);border-color:#b997bf;color:#462d49}
+.wave-dps-open#open-wave-soportes-locura small,.wave-dps-open#open-wave-soportes-locura .kicker{color:#624367}
+.wave-dps-open#open-wave-soportes-locura:hover,.wave-dps-open#open-wave-soportes-locura:focus-visible{border-color:#9d70a6}
