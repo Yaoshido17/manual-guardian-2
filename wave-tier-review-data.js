@@ -397,7 +397,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Lotan: Cetarchon",
-    "image": "assets/olas/dps/s-2.webp",
+    "image": "assets/olas/lotan-cetarchon-review.png",
     "normal": {
       "tier": "S",
       "description": "Causa mucho daño en general. Requiere personajes que le faciliten el escalado de Poder, como Vivian, Ryker y Hameln, y esperar el momento adecuado para eliminar a los enemigos con facilidad. También puede jugarse como DPS de Golpes junto a Helot."
