@@ -484,7 +484,7 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/salvador-review.png",
     "normal": {
       "tier": "Sin clasificar",
-      "description": ""
+      "description": "Referencia de Locura: Es un hipercarry de nicho que busca abusar al máximo del horno para causar enormes cantidades de daño. Obligatoriamente debe utilizar a Thais y personajes que proporcionen curación y Corrosión al equipo, como Saya o Vivian. Además, depende de sus reliquias y del uso activo de su OE para incrementar permanentemente sus propias mejoras durante el combate. Solo destaca en oleadas de menor dificultad."
     },
     "locura": {
       "tier": "E",
