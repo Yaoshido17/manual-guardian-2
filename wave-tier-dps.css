@@ -63,3 +63,6 @@
 .wave-dps-open#open-wave-tanques-locura:hover,.wave-dps-open#open-wave-tanques-locura:focus-visible{border-color:#ae775e}
 
 .wave-tier-launchers .wave-support-launcher:has(#open-wave-soportes-locura){grid-column:2;grid-row:2}
+
+.wave-launcher-group{display:grid;gap:8px}
+.wave-launcher-grade{margin:0;color:#d8e6d9;font-size:16px}
