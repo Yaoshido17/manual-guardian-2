@@ -4,20 +4,30 @@
   if(!root||typeof WAVE_REVIEW_UNITS==='undefined')return;
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const grades=['SSS','SS','S','A','B','C','D','E','F'];
-  let mode='normal',filter='all';
-  const tabs=el('div','wave-review-tabs'),title=el('h2','wave-review-difficulty'),nav=el('nav','wave-tier-nav'),results=el('div','wave-review-results');
+  let mode='normal',role='dps',filter='all';
+  const tabs=el('div','wave-review-tabs'),roles=el('div','wave-review-tabs'),title=el('h2','wave-review-difficulty'),nav=el('nav','wave-tier-nav'),results=el('div','wave-review-results');
+  tabs.setAttribute('aria-label','Dificultad');roles.setAttribute('aria-label','Rol');
   nav.setAttribute('aria-label','Filtrar personajes por tier');
-  const buttons={};
+  const modeButtons={},roleButtons={};
   for(const [key,label] of [['normal','Normal'],['locura','Locura']]){
-    const b=el('button','',label);b.type='button';buttons[key]=b;
+    const b=el('button','',label);b.type='button';modeButtons[key]=b;
     b.addEventListener('click',()=>{mode=key;filter='all';render();});tabs.append(b);
   }
-  root.append(tabs,title,nav,results);
+  for(const [key,label] of [['dps','DPS'],['soportes','Soportes']]){
+    const b=el('button','',label);b.type='button';roleButtons[key]=b;
+    b.addEventListener('click',()=>{role=key;filter='all';render();});roles.append(b);
+  }
+  root.append(tabs,roles,title,nav,results);
   function render(){
-    const tiers=mode==='normal'?(typeof WAVE_DPS_TIERS!=='undefined'?WAVE_DPS_TIERS:[]):(typeof WAVE_LOCURA_TIERS!=='undefined'?WAVE_LOCURA_TIERS:[]);
+    const lists={
+      normal:{dps:typeof WAVE_DPS_TIERS!=='undefined'?WAVE_DPS_TIERS:[],soportes:typeof WAVE_SOPORTES_TIERS!=='undefined'?WAVE_SOPORTES_TIERS:[]},
+      locura:{dps:typeof WAVE_LOCURA_TIERS!=='undefined'?WAVE_LOCURA_TIERS:[],soportes:typeof WAVE_SOPORTES_LOCURA_TIERS!=='undefined'?WAVE_SOPORTES_LOCURA_TIERS:[]}
+    };
+    const tiers=lists[mode][role];
     const groups=grades.map(tier=>({tier,units:tiers.filter(g=>g.tier===tier).flatMap(g=>g.units)})).filter(g=>g.units.length);
     title.textContent=mode==='normal'?'Dificultad normal':'Locura';
-    for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(mode===k));
+    for(const [k,b] of Object.entries(modeButtons))b.setAttribute('aria-pressed',String(mode===k));
+    for(const [k,b] of Object.entries(roleButtons))b.setAttribute('aria-pressed',String(role===k));
     nav.replaceChildren();results.replaceChildren();
     const total=groups.reduce((n,g)=>n+g.units.length,0);
     for(const [tier,count] of [['all',total],...groups.map(g=>[g.tier,g.units.length])]){
