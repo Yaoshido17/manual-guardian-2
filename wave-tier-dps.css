@@ -66,3 +66,5 @@
 
 .wave-launcher-group{display:grid;gap:8px}
 .wave-launcher-grade{margin:0;color:#d8e6d9;font-size:16px}
+
+.wave-dps-dialog-head button{display:inline-grid;place-items:center;box-sizing:border-box;padding:0;line-height:1;font-family:Arial,sans-serif;flex:none}
