@@ -217,7 +217,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Ramona",
-    "image": "assets/olas/image312.webp",
+    "image": "assets/olas/ramona-review.png",
     "normal": {
       "tier": "B",
       "description": "Da una gran generación de llave de plata."
