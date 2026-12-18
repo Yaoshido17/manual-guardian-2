@@ -385,10 +385,10 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Ogier: Oathbound",
-    "image": "assets/olas/dps/ss-6.webp",
+    "image": "assets/olas/ogier-oathbound-review.png",
     "normal": {
       "tier": "SS",
-      "description": ""
+      "description": "Referencia de Locura: Es el único personaje capaz de eliminar de un solo golpe cualquier enemigo de oleadas, debido a sus multiplicadores de daño absurdos y a su propia Corrosión. Requiere a Arachne y, para escalados más lentos, a Leigh, Vivian y Thais."
     },
     "locura": {
       "tier": "A",
