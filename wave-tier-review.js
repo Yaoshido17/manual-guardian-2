@@ -27,7 +27,7 @@
     tabs.append(b);
   }
   function render() {
-    difficultyTitle.textContent = mode==='normal' ? 'Dificultad normal' : 'Dificultad Locura';
+    difficultyTitle.textContent = mode==='normal' ? 'Dificultad normal' : 'Locura';
     for (const [key,b] of Object.entries(buttons)) b.setAttribute('aria-pressed',String(mode===key));
     const groups = grades.map(tier=>({tier,units:WAVE_REVIEW_UNITS.filter(u=>u[mode].tier===tier)})).filter(g=>g.units.length);
     if (filter !== 'all' && !groups.some(g=>g.tier===filter)) filter='all';
@@ -45,11 +45,6 @@
       if (filter!=='all' && filter!==tier) continue;
       const section=el('section','wave-tier-rank wave-review-rank');
       section.dataset.grade=tier;
-      const head=el('header','wave-tier-heading');
-      head.append(el('span','wave-tier-grade',tier==='Sin clasificar'?'—':tier));
-      const title=el('div');
-      title.append(el('h3','',tier==='Sin clasificar'?tier:'Tier '+tier),el('p','',mode==='normal'?'Dificultad normal':'Dificultad Locura'));
-      head.append(title,el('span','wave-tier-count',units.length+' personajes'));
       const grid=el('div','wave-tier-grid');
       for (const u of units) {
         const card=el('article','wave-unit-card');
@@ -64,10 +59,8 @@
         body.append(el('p','',u[mode].description||'Sin descripción disponible para esta dificultad.'));
         card.append(img,body);grid.append(card);
       }
-      if (mode==='normal') {
-        section.classList.add('wave-review-ungrouped');
-        section.append(grid);
-      } else { section.append(head,grid); }
+      section.classList.add('wave-review-ungrouped');
+      section.append(grid);
       results.append(section);
     }
   }
