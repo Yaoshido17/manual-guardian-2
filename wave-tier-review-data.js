@@ -409,7 +409,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Tulu",
-    "image": "assets/olas/dps/s-4.webp",
+    "image": "assets/olas/tulu-review.png",
     "normal": {
       "tier": "S",
       "description": "Excelente soporte para los lemurianos. Aplica Vulnerabilidad al daño de Tentáculos a los enemigos para facilitar su eliminación mediante los Tentáculos y duplicar el daño de estos. SS-Locura: Es el DPS principal del equipo prémium de lemurianos contra las oleadas. Gracias a su OE y a su carta de coste 4, puede eliminar las oleadas con mucha facilidad, permitiendo que Tulu: Soberano acumule sus marcas con seguridad y se mantenga un daño constante hasta llegar al jefe."
