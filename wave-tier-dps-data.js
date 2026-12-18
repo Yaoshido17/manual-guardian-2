@@ -8,7 +8,7 @@ const WAVE_DPS_TIERS = [
       },
       {
         "name": "Tulu: Theophany",
-        "image": "assets/olas/dps/ss-2.webp"
+        "image": "assets/olas/tulu-theophany.png"
       },
       {
         "name": "Vórtice",
@@ -45,7 +45,7 @@ const WAVE_DPS_TIERS = [
       },
       {
         "name": "Tulu: Godking",
-        "image": "assets/olas/dps/s-3.webp"
+        "image": "assets/olas/tulu-godking.png"
       },
       {
         "name": "Tulu",

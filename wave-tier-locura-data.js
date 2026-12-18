@@ -33,7 +33,7 @@ const WAVE_LOCURA_TIERS = [
       },
       {
         "name": "Tulu: Theophany",
-        "image": "assets/olas/dps-locura/s-2.png"
+        "image": "assets/olas/tulu-theophany.png"
       },
       {
         "name": "Murphy: Fauxborn",
@@ -45,7 +45,7 @@ const WAVE_LOCURA_TIERS = [
       },
       {
         "name": "Tulu: Godking",
-        "image": "assets/olas/dps-locura/s-5.png"
+        "image": "assets/olas/tulu-godking.png"
       }
     ]
   },

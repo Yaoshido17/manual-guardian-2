@@ -1,0 +1,14 @@
+#wave-tier-review,.wave-review-results{display:grid;gap:16px}
+.wave-review-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.wave-review-tabs button{border:1px solid #465a50;border-radius:8px;background:#18221d;color:#dce8df;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.wave-review-tabs button[aria-pressed="true"]{background:#c4d3b8;color:#142019;border-color:#c4d3b8}
+.wave-review-tabs button:focus-visible,.wave-tier-nav button:focus-visible{outline:2px solid #8ce4d0;outline-offset:3px}
+.wave-review-rank[data-grade="SSS"]{--tier-color:#ed82e9}
+.wave-review-rank[data-grade="SS"]{--tier-color:#f1949a}
+.wave-review-rank[data-grade="S"]{--tier-color:#ee8b83}
+.wave-review-rank[data-grade="A"]{--tier-color:#e7b576}
+.wave-review-rank[data-grade="B"]{--tier-color:#eed47a}
+.wave-review-rank[data-grade="C"]{--tier-color:#c9d46f}
+.wave-review-rank[data-grade="D"]{--tier-color:#8cce98}
+.wave-review-rank[data-grade="E"]{--tier-color:#85b8db}
+.wave-review-rank[data-grade="F"],.wave-review-rank[data-grade="Sin clasificar"]{--tier-color:#aeb9b1}
