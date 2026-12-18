@@ -181,7 +181,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Lily",
-    "image": "assets/olas/image309.webp",
+    "image": "assets/olas/lily-review.png",
     "normal": {
       "tier": "B",
       "description": "Proporciona un gran escudo y curación."
