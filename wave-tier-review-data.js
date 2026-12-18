@@ -445,7 +445,7 @@ const WAVE_REVIEW_UNITS = [
     },
     "locura": {
       "tier": "S",
-      "description": "",
+      "description": "Excelente soporte para los lemurianos. Aplica Vulnerabilidad al daño de Tentáculos a los enemigos para facilitar su eliminación mediante los Tentáculos y duplicar el daño de estos. SS-Locura: Es el DPS principal del equipo prémium de lemurianos contra las oleadas. Gracias a su OE y a su carta de coste 4, puede eliminar las oleadas con mucha facilidad, permitiendo que Tulu: Soberano acumule sus marcas con seguridad y se mantenga un daño constante hasta llegar al jefe.",
       "waveRange": "SS–Locura"
     }
   },
@@ -468,7 +468,7 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/jenkin-review.png",
     "normal": {
       "tier": "B",
-      "description": ""
+      "description": "Referencia de Locura: Necesita a Arachne para que su daño destaque gracias a los aumentos que esta le proporciona y pueda alcanzar todo su potencial de daño mediante sus propias mejoras críticas. Fuera de esto, puede destacar mucho gracias a todas las bonificaciones que se proporciona a sí misma. Sin embargo, en oleadas de mayor dificultad dependerá de los aumentos que Arachne pueda proporcionarle mediante sus persecuciones y de que los enemigos no tengan Contraataque o cegar."
     },
     "locura": {
       "tier": "B",
@@ -498,8 +498,8 @@ const WAVE_REVIEW_UNITS = [
       "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "Sin clasificar",
-      "description": "",
+      "tier": "B",
+      "description": "Puede causar daño en oleadas con múltiples enemigos que le permitan escalar o directamente en aquellas que contengan reliquias Aequor. Sin embargo, su rendimiento decae mucho cuando los enemigos empiezan a tener una salud superior a la de ese escalado. Si estos enemigos tienen daño constante o formas de limitar el uso de habilidades definitivas y cartas de mejora, su rendimiento se reduce todavía más. En oleadas de mayor dificultad, su uso como dps es nulo. Si consigue superar alguna oleada en Locura, siempre será con un rendimiento bajo, dependiendo de enemigos con poca salud.",
       "waveRange": "Locura"
     }
   },
@@ -521,12 +521,288 @@ const WAVE_REVIEW_UNITS = [
     "name": "Salvador",
     "image": "assets/olas/salvador-review.png",
     "normal": {
-      "tier": "Sin clasificar",
+      "tier": "B",
       "description": "Referencia de Locura: Es un hipercarry de nicho que busca abusar al máximo del horno para causar enormes cantidades de daño. Obligatoriamente debe utilizar a Thais y personajes que proporcionen curación y Corrosión al equipo, como Saya o Vivian. Además, depende de sus reliquias y del uso activo de su OE para incrementar permanentemente sus propias mejoras durante el combate. Solo destaca en oleadas de menor dificultad."
     },
     "locura": {
       "tier": "E",
       "description": "Es un hipercarry de nicho que busca abusar al máximo del horno para causar enormes cantidades de daño. Obligatoriamente debe utilizar a Thais y personajes que proporcionen curación y Corrosión al equipo, como Saya o Vivian. Además, depende de sus reliquias y del uso activo de su OE para incrementar permanentemente sus propias mejoras durante el combate. Solo destaca en oleadas de menor dificultad."
+    }
+  },
+  {
+    "name": "Liz",
+    "image": "assets/olas/dps/f-1.webp",
+    "normal": {
+      "tier": "F",
+      "description": "Se dedica a crear cartas de daño especiales que evolucionan con los turnos, aumentando su daño y número de hits. Causa daño bajo que aplica la mitad de su multiplicador final como veneno al enemigo . Además, descarta sus cartas y puede generar indefinidamente su carta especial."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Se dedica a crear cartas de daño especiales que evolucionan con los turnos, aumentando su daño y número de hits. Causa daño bajo que aplica la mitad de su multiplicador final como veneno al enemigo . Además, descarta sus cartas y puede generar indefinidamente su carta especial."
+    }
+  },
+  {
+    "name": "Pandia",
+    "image": "assets/olas/dps/f-2.webp",
+    "normal": {
+      "tier": "F",
+      "description": "Permite generar counter temporal de manera constante y remover el counter que tenga el enemigo. Su habilidad definitiva aprovecha estas mecánicas al ejecutar un golpe de gran daño que escala directamente según las cargas acumuladas."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Permite generar counter temporal de manera constante y remover el counter que tenga el enemigo. Su habilidad definitiva aprovecha estas mecánicas al ejecutar un golpe de gran daño que escala directamente según las cargas acumuladas."
+    }
+  },
+  {
+    "name": "Alva",
+    "image": "assets/olas/dps/f-3.webp",
+    "normal": {
+      "tier": "F",
+      "description": "Enfocada en transformar escudos en daño directo, aportando utilidad al eliminar el estado de sellado. Su asegura un beneficio fijo de Alerta, mientras que la habilidad definitiva potencia sus estadísticas individuales, limpia los síntomas de la mano y aplica vulnerabilidad al enemigo."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Enfocada en transformar escudos en daño directo, aportando utilidad al eliminar el estado de sellado. Su asegura un beneficio fijo de Alerta, mientras que la habilidad definitiva potencia sus estadísticas individuales, limpia los síntomas de la mano y aplica vulnerabilidad al enemigo."
+    }
+  },
+  {
+    "name": "Vivian",
+    "image": "assets/olas/soportes-locura/ss-3.png",
+    "normal": {
+      "tier": "SS",
+      "description": "Su principal función es ofrecer curación media y alta, aumento de Poder, probabilidad crítica, creación de mejoras especiales, aumento del daño final y activo, aplicación media y alta de Corrosión, generación de Aliemus, recarga automática de energía, descarte de sus propias cartas, generación pasiva y activa de Poder, robo de cartas y generación de Arithmetica y Aliemus especiales. Además, se queda dormida, también aplica caos primordial(divino) al estar en el equipo."
+    },
+    "locura": {
+      "tier": "SS",
+      "description": "Su principal función es ofrecer curación media y alta, aumento de Poder, probabilidad crítica, creación de mejoras especiales, aumento del daño final y activo, aplicación media y alta de Corrosión, generación de Aliemus, recarga automática de energía, descarte de sus propias cartas, generación pasiva y activa de Poder, robo de cartas y generación de Arithmetica y Aliemus especiales. Además, se queda dormida, también aplica caos primordial(divino) al estar en el equipo."
+    }
+  },
+  {
+    "name": "Caraboo",
+    "image": "assets/olas/soportes-locura/ss-4.png",
+    "normal": {
+      "tier": "SS",
+      "description": "Soporte de daño alto, especializada en la creación de cartas especiales y en proporcionar buffs enormes al equipo o debuffs igual de enormes . Brinda Llave de Plata, amplificación de daño, Aliemus, Aritmética, reducción de daño, aumento de poder y robo de cartas. También cuenta con una aplicación de Corrosión alta y media, además de crear escudos medios con sus cartas y tener un escudo grande en su Ultimate. Aumenta la Salud Máxima del equipo y su propio daño de Ultimate, además de contar con una carta capaz de infligir una gran cantidad de daño fijo. Al tener a Caraboo en el equipo, activa el Reino de Propagación Caro."
+    },
+    "locura": {
+      "tier": "SS",
+      "description": "Soporte de daño alto, especializada en la creación de cartas especiales y en proporcionar buffs enormes al equipo o debuffs igual de enormes . Brinda Llave de Plata, amplificación de daño, Aliemus, Aritmética, reducción de daño, aumento de poder y robo de cartas. También cuenta con una aplicación de Corrosión alta y media, además de crear escudos medios con sus cartas y tener un escudo grande en su Ultimate. Aumenta la Salud Máxima del equipo y su propio daño de Ultimate, además de contar con una carta capaz de infligir una gran cantidad de daño fijo. Al tener a Caraboo en el equipo, activa el Reino de Propagación Caro."
+    }
+  },
+  {
+    "name": "Doll: Inferno",
+    "image": "assets/olas/soportes-locura/s-4.png",
+    "normal": {
+      "tier": "S",
+      "description": "Aporta valor al equipo mediante la amplificación de daño a los aliados, curaciones estables y recarga de energía tanto propia como global. Lo más relevante de su kit está en su forma final: inflige daño porcentual basado en la vida del enemigo, aplica y detona veneno, además de generar aritmética y robar cartas."
+    },
+    "locura": {
+      "tier": "S",
+      "description": "Aporta valor al equipo mediante la amplificación de daño a los aliados, curaciones estables y recarga de energía tanto propia como global. Lo más relevante de su kit está en su forma final: inflige daño porcentual basado en la vida del enemigo, aplica y detona veneno, además de generar aritmética y robar cartas."
+    }
+  },
+  {
+    "name": "Helot",
+    "image": "assets/olas/soportes-locura/a-2.png",
+    "normal": {
+      "tier": "A",
+      "description": "Se dedica a aumentar en gran medida el daño de strikes generales. Posee una capacidad de daño media a una unidad, elimina la debilidad y aplica sangrado, además de causar daño en área bajo y crea nuevos strikes temporales."
+    },
+    "locura": {
+      "tier": "B",
+      "description": "Se dedica a aumentar en gran medida el daño de strikes generales. Posee una capacidad de daño media a una unidad, elimina la debilidad y aplica sangrado, además de causar daño en área bajo y crea nuevos strikes temporales."
+    }
+  },
+  {
+    "name": "Ogier",
+    "image": "assets/olas/soportes-locura/b-6.png",
+    "normal": {
+      "tier": "B",
+      "description": "Su rol principal combina la generación de escudo y poder con la capacidad de aplicar vulnerabilidad al enemigo y eliminar el estado frágil de los aliados. Su punto más destacado es que puede duplicar el valor tanto de los escudos como del poder que otorga, asegurando una gran ventaja ofensiva y una resistencia media en combate."
+    },
+    "locura": {
+      "tier": "B",
+      "description": "Su rol principal combina la generación de escudo y poder con la capacidad de aplicar vulnerabilidad al enemigo y eliminar el estado frágil de los aliados. Su punto más destacado es que puede duplicar el valor tanto de los escudos como del poder que otorga, asegurando una gran ventaja ofensiva y una resistencia media en combate."
+    }
+  },
+  {
+    "name": "Doll",
+    "image": "assets/olas/soportes-locura/b-7.png",
+    "normal": {
+      "tier": "B",
+      "description": "Aporta un soporte constante mediante curaciones bajas, recarga de energía para el equipo y la eliminación de la vulnerabilidad en los aliados. En el apartado de control, es capaz de aplicar debilidad a los enemigos y cuenta con la mecánica de descartar cartas de la mano."
+    },
+    "locura": {
+      "tier": "B",
+      "description": "Aporta un soporte constante mediante curaciones bajas, recarga de energía para el equipo y la eliminación de la vulnerabilidad en los aliados. En el apartado de control, es capaz de aplicar debilidad a los enemigos y cuenta con la mecánica de descartar cartas de la mano."
+    }
+  },
+  {
+    "name": "Caecus",
+    "image": "assets/olas/soportes-locura/c-1.png",
+    "normal": {
+      "tier": "C",
+      "description": "Su fuerte es generar counter y curaciones medianas, además de aumentar el daño de los tentáculos. Sus counters permiten que los tentáculos ataquen y amplifican la cantidad de veces que el enemigo los recibe. También puede generar escudos medianos."
+    },
+    "locura": {
+      "tier": "C",
+      "description": "Su fuerte es generar counter y curaciones medianas, además de aumentar el daño de los tentáculos. Sus counters permiten que los tentáculos ataquen y amplifican la cantidad de veces que el enemigo los recibe. También puede generar escudos medianos."
+    }
+  },
+  {
+    "name": "Ramona: Timeworn",
+    "image": "assets/olas/soportes-locura/c-2.png",
+    "normal": {
+      "tier": "C",
+      "description": "Provee una alta generación de Llaves de Plata combinada con robo de cartas y mecánicas de cambio de poses. Su valor principal radica en la capacidad de recuperar cartas jugadas en turnos anteriores y generar mucha llave para spamear poses , permitiendo escalar su daño de forma regular a lo largo del combate."
+    },
+    "locura": {
+      "tier": "C",
+      "description": "Provee una alta generación de Llaves de Plata combinada con robo de cartas y mecánicas de cambio de poses. Su valor principal radica en la capacidad de recuperar cartas jugadas en turnos anteriores y generar mucha llave para spamear poses , permitiendo escalar su daño de forma regular a lo largo del combate."
+    }
+  },
+  {
+    "name": "Winkle",
+    "image": "assets/olas/soportes-locura/c-3.png",
+    "normal": {
+      "tier": "C",
+      "description": "Aporta como principal ventaja una elevada generación de energía para el equipo. Posee escudos medios, descarta cartas aliadas, genera counters bajos y una baja cantidad de llave de plata. Además, aplica debilitar, elimina la barrera enemiga y remueve el estado frágil."
+    },
+    "locura": {
+      "tier": "C",
+      "description": "Aporta como principal ventaja una elevada generación de energía para el equipo. Posee escudos medios, descarta cartas aliadas, genera counters bajos y una baja cantidad de llave de plata. Además, aplica debilitar, elimina la barrera enemiga y remueve el estado frágil."
+    }
+  },
+  {
+    "name": "Celeste",
+    "image": "assets/olas/soportes-locura/c-4.png",
+    "normal": {
+      "tier": "C",
+      "description": "Su función consiste en generar poca aritmética y curaciones bajas, además de aumentar el daño de los tentáculos, y aplica debilidad al enemigo. Puede revivir al equipo cada 6 turnos si mueren y eliminar las heridas graves que sufra el equipo."
+    },
+    "locura": {
+      "tier": "C",
+      "description": "Su función consiste en generar poca aritmética y curaciones bajas, además de aumentar el daño de los tentáculos, y aplica debilidad al enemigo. Puede revivir al equipo cada 6 turnos si mueren y eliminar las heridas graves que sufra el equipo."
+    }
+  },
+  {
+    "name": "Goliath",
+    "image": "assets/olas/soportes-locura/c-5.png",
+    "normal": {
+      "tier": "C",
+      "description": "Consigue una gran cantidad de poder mediante el daño actual de los tentáculos, roba temporalmente el poder del enemigo y puede causar daño bajo en área que puede aumentar indefinidamente."
+    },
+    "locura": {
+      "tier": "C",
+      "description": "Consigue una gran cantidad de poder mediante el daño actual de los tentáculos, roba temporalmente el poder del enemigo y puede causar daño bajo en área que puede aumentar indefinidamente."
+    }
+  },
+  {
+    "name": "Karen",
+    "image": "assets/olas/soportes-locura/d-1.png",
+    "normal": {
+      "tier": "D",
+      "description": "La gestión es clave en su kit, enfocándose en generar una gran cantidad de aritmética mediante su Ultimate, mientras aporta curaciones bajas al equipo y aplica debilidad al enemigo. Su versatilidad se completa con la capacidad de generar veneno y activar efectos positivos aliados o negativos rivales de forma aleatoria al usar sus cartas especiales."
+    },
+    "locura": {
+      "tier": "D",
+      "description": "La gestión es clave en su kit, enfocándose en generar una gran cantidad de aritmética mediante su Ultimate, mientras aporta curaciones bajas al equipo y aplica debilidad al enemigo. Su versatilidad se completa con la capacidad de generar veneno y activar efectos positivos aliados o negativos rivales de forma aleatoria al usar sus cartas especiales."
+    }
+  },
+  {
+    "name": "Nautila",
+    "image": "assets/olas/soportes-locura/d-2.png",
+    "normal": {
+      "tier": "D",
+      "description": "Se centra en la generación de escudos medianos, con la capacidad de duplicar la protección del equipo y aumentar el límite máximo de escudo que pueden obtener. Además, aporta counter temporal , causa un daño fijo elevado y aplica inmunidad a estados negativos."
+    },
+    "locura": {
+      "tier": "E",
+      "description": "Se centra en la generación de escudos medianos, con la capacidad de duplicar la protección del equipo y aumentar el límite máximo de escudo que pueden obtener. Además, aporta counter temporal , causa un daño fijo elevado y aplica inmunidad a estados negativos."
+    }
+  },
+  {
+    "name": "Leigh",
+    "image": "assets/olas/soportes-locura/e-1.png",
+    "normal": {
+      "tier": "E",
+      "description": "Tiene como objetivo una gran generación de embriones y medidas defensivas medias basadas en la pérdida de vida. Posee una curación porcentual muy elevada según la salud faltante al devorar, además de una generación de poder extremadamente alta."
+    },
+    "locura": {
+      "tier": "A",
+      "description": "Tiene como objetivo una gran generación de embriones y medidas defensivas medias basadas en la pérdida de vida. Posee una curación porcentual muy elevada según la salud faltante al devorar, además de una generación de poder extremadamente alta."
+    }
+  },
+  {
+    "name": "Agrippa",
+    "image": "assets/olas/soportes-locura/f-1.png",
+    "normal": {
+      "tier": "F",
+      "description": "Consigue una generación de alerta constante, la aplicación y detonación de veneno. Disminuye el costo de la carta más alta en tu mazo, duplica el porcentaje de la barra de embrión y avanza la barra de embrión fácilmente, y escala sus escudos de bajos a grandes gracias a la alerta."
+    },
+    "locura": {
+      "tier": "E",
+      "description": "Consigue una generación de alerta constante, la aplicación y detonación de veneno. Disminuye el costo de la carta más alta en tu mazo, duplica el porcentaje de la barra de embrión y avanza la barra de embrión fácilmente, y escala sus escudos de bajos a grandes gracias a la alerta."
+    }
+  },
+  {
+    "name": "Sanga",
+    "image": "assets/olas/soportes-locura/f-2.png",
+    "normal": {
+      "tier": "F",
+      "description": "Tiene como objetivo causar una cantidad media de daño en área mediante su ulti basado en los escudos. Además, aplica escudos grandes al equipo, previene el frágil, aumenta los tentáculos permanentes y potencia el daño de los tentáculos."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Tiene como objetivo causar una cantidad media de daño en área mediante su ulti basado en los escudos. Además, aplica escudos grandes al equipo, previene el frágil, aumenta los tentáculos permanentes y potencia el daño de los tentáculos."
+    }
+  },
+  {
+    "name": "Tinct",
+    "image": "assets/olas/soportes-locura/f-3.png",
+    "normal": {
+      "tier": "F",
+      "description": "Su valor clave es potenciar temporalmente la probabilidad y el daño crítico del equipo. Aumenta en el daño personal de sus strikes, genera escudos bajos, reduce el coste de cartas en la mano, activa el leap aliado de una carta y puede eliminar fácilmente debilidad, vulnerabilidad y frágil del equipo."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Su valor clave es potenciar temporalmente la probabilidad y el daño crítico del equipo. Aumenta en el daño personal de sus strikes, genera escudos bajos, reduce el coste de cartas en la mano, activa el leap aliado de una carta y puede eliminar fácilmente debilidad, vulnerabilidad y frágil del equipo."
+    }
+  },
+  {
+    "name": "Casiah",
+    "image": "assets/olas/soportes-locura/f-4.png",
+    "normal": {
+      "tier": "F",
+      "description": "Domina el robo y revólver de cartas del mazo, el descarte de síntomas y la activación de Aftershock. Puede sacar cartas del espacio ultra a bajo coste y generar poder, además de recargar su energía de manera elevada."
+    },
+    "locura": {
+      "tier": "E",
+      "description": "Domina el robo y revólver de cartas del mazo, el descarte de síntomas y la activación de Aftershock. Puede sacar cartas del espacio ultra a bajo coste y generar poder, además de recargar su energía de manera elevada."
+    }
+  },
+  {
+    "name": "Erica",
+    "image": "assets/olas/soportes-locura/f-5.png",
+    "normal": {
+      "tier": "F",
+      "description": "Tiene la capacidad de potenciar el poder y valor de los escudos mediante sus buffos personales y produce escudos medios. Aplica vulnerabilidad y debilidad al enemigo, elimina los estados de debilidad y frágil del equipo, tiene una generación media de llave de plata."
+    },
+    "locura": {
+      "tier": "F",
+      "description": "Tiene la capacidad de potenciar el poder y valor de los escudos mediante sus buffos personales y produce escudos medios. Aplica vulnerabilidad y debilidad al enemigo, elimina los estados de debilidad y frágil del equipo, tiene una generación media de llave de plata."
+    }
+  },
+  {
+    "name": "Faros",
+    "image": "assets/olas/soportes-locura/f-6.png",
+    "normal": {
+      "tier": "F",
+      "description": "A través de sus cartas, aplica y detona veneno de forma constante, utilizándose también para activar sus tentáculos múltiples veces. Permite auto recargar energía, generar escudos bajos, robar cartas, aumentar el límite de la mano y eliminar la vulnerabilidad."
+    },
+    "locura": {
+      "tier": "D",
+      "description": "A través de sus cartas, aplica y detona veneno de forma constante, utilizándose también para activar sus tentáculos múltiples veces. Permite auto recargar energía, generar escudos bajos, robar cartas, aumentar el límite de la mano y eliminar la vulnerabilidad."
     }
   }
 ];

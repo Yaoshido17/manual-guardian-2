@@ -39,7 +39,7 @@
       if(filter!=='all'&&filter!==g.tier)continue;
       const grid=el('div','wave-tier-grid');
       for(const unit of g.units){
-        const u=WAVE_REVIEW_UNITS.find(x=>x.name===unit.name);
+        const u=WAVE_REVIEW_UNITS.find(x=>x.name===(unit.name==='GMurphy'?'Murphy: Fauxborn':unit.name));
         const card=el('article','wave-unit-card'),img=el('img','wave-unit-portrait'),body=el('div');
         img.src=u?.image||unit.image;img.alt='';img.loading='lazy';img.decoding='async';
         body.append(el('h4','',unit.name));
