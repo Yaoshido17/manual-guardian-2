@@ -12,3 +12,6 @@
 .wave-review-rank[data-grade="D"]{--tier-color:#8cce98}
 .wave-review-rank[data-grade="E"]{--tier-color:#85b8db}
 .wave-review-rank[data-grade="F"],.wave-review-rank[data-grade="Sin clasificar"]{--tier-color:#aeb9b1}
+
+.wave-review-note{margin:0;color:#c7d6cb;font-size:13px;line-height:1.5}
+.wave-review-range{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #52655a;border-radius:5px;color:#b7dfcd;font-size:11px;font-weight:700}

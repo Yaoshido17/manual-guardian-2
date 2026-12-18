@@ -16,7 +16,8 @@
   const nav = el('nav','wave-tier-nav');
   nav.setAttribute('aria-label','Filtrar por rango');
   const results = el('div','wave-review-results');
-  root.append(tabs,nav,results);
+  const note = el('p','wave-review-note','La Tier indica la calificación del personaje. Las etiquetas de Olas indican la dificultad evaluada. Los textos son las justificaciones.');
+  root.append(note,tabs,nav,results);
   for (const [key,label] of [['normal','Normal'],['locura','Locura']]) {
     const b = el('button','',label);
     b.type = 'button';
@@ -53,7 +54,12 @@
         const img=el('img','wave-unit-portrait');
         img.src=u.image;img.alt='';img.loading='lazy';img.decoding='async';
         const body=el('div');
-        body.append(el('h4','',u.name),el('p','',u[mode].description||'Sin descripción disponible para esta dificultad.'));
+        body.append(el('h4','',u.name));
+        if (u[mode].waveRange) {
+          const range = u[mode].waveRange.replace('–Locura',' · Locura');
+          body.append(el('span','wave-review-range','Olas '+range));
+        }
+        body.append(el('p','',u[mode].description||'Sin descripción disponible para esta dificultad.'));
         card.append(img,body);grid.append(card);
       }
       section.append(head,grid);results.append(section);

@@ -64,11 +64,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image299.webp",
     "normal": {
       "tier": "SS",
-      "description": "Necesita a Castor. Tiene una capacidad de burst muy alta, además de aplicar daño prolongado mediante su Sangrado, capaz de eliminar a un jefe de múltiples fases sin problemas."
+      "description": "Necesita a Castor. Tiene una capacidad de burst muy alta, además de aplicar daño prolongado mediante su Sangrado, capaz de eliminar a un jefe de múltiples fases sin problemas.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Necesita a Arachne, Castor y Aigis o Vivian para causar un daño considerable. Debido al enorme daño que causan los enemigos y a las grandes barras de salud que poseen, su escalado es muy malo y no puede afrontar oleadas difíciles. Además, su capacidad para eliminar oleadas es muy mediocre si Vivian y su Corrosión no forman parte del equipo."
+      "tier": "F",
+      "description": "Necesita a Arachne, Castor y Aigis o Vivian para causar un daño considerable. Debido al enorme daño que causan los enemigos y a las grandes barras de salud que poseen, su escalado es muy malo y no puede afrontar oleadas difíciles. Además, su capacidad para eliminar oleadas es muy mediocre si Vivian y su Corrosión no forman parte del equipo.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -76,11 +78,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image300.webp",
     "normal": {
       "tier": "SS",
-      "description": "Posee un daño muy elevado y una limpieza de oleadas muy sencilla. Es capaz de eliminar fases de los jefes con facilidad."
+      "description": "Posee un daño muy elevado y una limpieza de oleadas muy sencilla. Es capaz de eliminar fases de los jefes con facilidad.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Decae mucho si no tiene a Lotan: Cetarchon o Arachne en su equipo para ayudarla a limpiar oleadas y causar un daño elevado a los enemigos."
+      "tier": "A",
+      "description": "Decae mucho si no tiene a Lotan: Cetarchon o Arachne en su equipo para ayudarla a limpiar oleadas y causar un daño elevado a los enemigos.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -88,11 +92,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image301.webp",
     "normal": {
       "tier": "S",
-      "description": "Elimina con mucha facilidad a cualquier jefe y oleada gracias a su sacrificio y a los lemurianos estándar del banner permanente."
+      "description": "Elimina con mucha facilidad a cualquier jefe y oleada gracias a su sacrificio y a los lemurianos estándar del banner permanente.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Es la principal generadora de Llave de plata y Tentáculos, además de ser la tercera DPS del equipo de lemurianos de Tulu: Soberano. Ya no ejerce su rol como DPS principal, sino como sub-DPS dentro de su equipo prémium."
+      "tier": "S",
+      "description": "Es la principal generadora de Llave de plata y Tentáculos, además de ser la tercera DPS del equipo de lemurianos de Tulu: Soberano. Ya no ejerce su rol como DPS principal, sino como sub-DPS dentro de su equipo prémium.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -103,8 +109,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Dispone de aequor divino, daño constante y burst overexalt, un carry autosuficiente en aliemus, probabilidad crítica y daño crítico. Necesita su posse constantemente. Puede funcionar en cualquier reino con variedad de personajes, siendo los mejores compañeros Saya, Castor y Gdoll."
     },
     "locura": {
-      "tier": "A",
-      "description": "Causa daño según la salud máxima del enemigo mediante sus persecuciones o, a +12, también con su exaltación. En conjunto con Saya, que aplica Corrosión en función de la salud máxima del enemigo, ambas causan los millones de daño para matar a los enemigos con facilidad."
+      "tier": "SS",
+      "description": "Causa daño según la salud máxima del enemigo mediante sus persecuciones o, a +12, también con su exaltación. En conjunto con Saya, que aplica Corrosión en función de la salud máxima del enemigo, ambas causan los millones de daño para matar a los enemigos con facilidad.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -136,11 +143,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image305.webp",
     "normal": {
       "tier": "B",
-      "description": "Necesita tiempo para escalar su daño y un equipo que le ayude a obtener más bonificaciones. Tiene muchas dificultades contra oleadas agresivas que pueden causar mucho daño en un solo turno. Para alcanzar un daño elevado, necesita acumular constantemente cargas de Combustión y explotarlas."
+      "description": "Necesita tiempo para escalar su daño y un equipo que le ayude a obtener más bonificaciones. Tiene muchas dificultades contra oleadas agresivas que pueden causar mucho daño en un solo turno. Para alcanzar un daño elevado, necesita acumular constantemente cargas de Combustión y explotarlas.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Necesita a Vivian, Clementine y Horla para alcanzar un daño suficiente y poder eliminar a los jefes de forma consistente. Además, requiere tiempo para que el equipo escale su Poder y Kathi acumule suficientes cargas de Combustión para eliminar al enemigo. Su limpieza de oleadas y jefes de élite es relativamente más sencilla gracias a sus soportes, además de que puede mantenerse con vida gracias a los escudos y a Vivian con su curación ."
+      "tier": "A",
+      "description": "Necesita a Vivian, Clementine y Horla para alcanzar un daño suficiente y poder eliminar a los jefes de forma consistente. Además, requiere tiempo para que el equipo escale su Poder y Kathi acumule suficientes cargas de Combustión para eliminar al enemigo. Su limpieza de oleadas y jefes de élite es relativamente más sencilla gracias a sus soportes, además de que puede mantenerse con vida gracias a los escudos y a Vivian con su curación .",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -151,8 +160,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Gran daño con curación porcentual. Necesita la capacidad de prolongación de aliados o supports de daño para un mejor gameplay."
     },
     "locura": {
-      "tier": "A",
-      "description": "Se especializa en acumular cartas para realizar un daño de ráfaga enorme. Al mismo tiempo, posee un daño absurdo gracias a su Sangrado, que puede eliminar múltiples fases del enemigo sin problemas. Requiere a Arachne, Helot y Thais, además de la Posse de Thais para acelerar el proceso de acumulación."
+      "tier": "SS",
+      "description": "Se especializa en acumular cartas para realizar un daño de ráfaga enorme. Al mismo tiempo, posee un daño absurdo gracias a su Sangrado, que puede eliminar múltiples fases del enemigo sin problemas. Requiere a Arachne, Helot y Thais, además de la Posse de Thais para acelerar el proceso de acumulación.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -163,8 +173,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "En monochaos posee gran escalado de daño con posse. Su equipo necesita la capacidad de spammear posses, por ende llave de plata y habilidades defensivas para sobrevivir lo suficiente para que ella pueda hacer daño."
     },
     "locura": {
-      "tier": "A",
-      "description": "Gracias a que su escalado solo depende de cuántas Posses poseas y de su propio reino, puede alcanzar millones de daño sin necesidad de equipos prémium, anteponiéndose a los cambios contantes y futuros de los metas ."
+      "tier": "SS",
+      "description": "Gracias a que su escalado solo depende de cuántas Posses poseas y de su propio reino, puede alcanzar millones de daño sin necesidad de equipos prémium, anteponiéndose a los cambios contantes y futuros de los metas .",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -175,8 +186,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Tiene facilidad para robar cartas. Sus reliquias ofrecen probabilidad y daño crítico, junto con debuffs constantes y llave de plata."
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Es capaz de causar mucho daño y tiene un escalado constante gracias a su habilidad definitiva. El hiperescalado de su habilidad definitiva se juega en conjunto con Saya y su Posse, debido a la Corrosión, Caro: Propagación y los aumentos de golpes permanentes que proporciona su Posse. Es muy bueno; sin embargo, contra enemigos con mitigaciones porcentuales de daño, mucha salud o que posean Contraataque, su rendimiento decae considerablemente."
+      "tier": "A",
+      "description": "Es capaz de causar mucho daño y tiene un escalado constante gracias a su habilidad definitiva. El hiperescalado de su habilidad definitiva se juega en conjunto con Saya y su Posse, debido a la Corrosión, Caro: Propagación y los aumentos de golpes permanentes que proporciona su Posse. Es muy bueno; sin embargo, contra enemigos con mitigaciones porcentuales de daño, mucha salud o que posean Contraataque, su rendimiento decae considerablemente.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -199,8 +211,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Su función principal es petrificar y aumentar un 25% el daño final de los aliados."
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Obligatoriamente debe llevar a Saya, Thais y Doll: Infierno en el equipo, sobre todo una Doll: Infierno a +12. Es una de las pocas unidades que alcanza un hiperescalado rápido gracias a la mejora +12 de Doll: Infierno y a las múltiples bonificaciones de Saya y Caro: Propagación. Es como una versión más exigente de 24 Caos, orientada a ballenas menos efectiva, pero con mucho daño."
+      "tier": "C",
+      "description": "Obligatoriamente debe llevar a Saya, Thais y Doll: Infierno en el equipo, sobre todo una Doll: Infierno a +12. Es una de las pocas unidades que alcanza un hiperescalado rápido gracias a la mejora +12 de Doll: Infierno y a las múltiples bonificaciones de Saya y Caro: Propagación. Es como una versión más exigente de 24 Caos, orientada a ballenas menos efectiva, pero con mucho daño.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -268,11 +281,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image316.webp",
     "normal": {
       "tier": "A",
-      "description": "Su daño es medio debido a la baja aplicación general de Veneno de nuestros equipos, pero puede causar mucho daño con facilidad mediante reliquias de Veneno."
+      "description": "Su daño es medio debido a la baja aplicación general de Veneno de nuestros equipos, pero puede causar mucho daño con facilidad mediante reliquias de Veneno.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Gracias a su daño basado en la salud máxima del enemigo y al Veneno aplicado por nuestro equipo, puede superar las oleadas con relativa facilidad hasta llegar al jefe. Requiere tanques que permitan mantener vivo al equipo mientras ella acumula sus marcas, como Lily y Caraboo."
+      "tier": "SS",
+      "description": "Gracias a su daño basado en la salud máxima del enemigo y al Veneno aplicado por nuestro equipo, puede superar las oleadas con relativa facilidad hasta llegar al jefe. Requiere tanques que permitan mantener vivo al equipo mientras ella acumula sus marcas, como Lily y Caraboo.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -280,11 +295,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image317.webp",
     "normal": {
       "tier": "A",
-      "description": "Su escalado es moderado si se encuentra por debajo de E2 o E3. Si consigues asegurar muchas decapitaciones durante el combate, al llegar al jefe o subjefe podrás eliminarlos en pocos turnos con su Posse y sus cartas de coste 3."
+      "description": "Su escalado es moderado si se encuentra por debajo de E2 o E3. Si consigues asegurar muchas decapitaciones durante el combate, al llegar al jefe o subjefe podrás eliminarlos en pocos turnos con su Posse y sus cartas de coste 3.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Alcanza un escalado rápido gracias a su Posse y OE, con una limpieza de oleadas muy elevada gracias a la Corrosión de Vivian o las marcas de Clementine y al aumento de daño que Arachne proporciona a sus cartas. Puede eliminar enemigos con facilidad y causar millones de daño, pero todo depende de la cantidad de enemigos que haya en las oleadas: cuantos más enemigos haya, mayor será el daño de su decapitación."
+      "tier": "S",
+      "description": "Alcanza un escalado rápido gracias a su Posse y OE, con una limpieza de oleadas muy elevada gracias a la Corrosión de Vivian o las marcas de Clementine y al aumento de daño que Arachne proporciona a sus cartas. Puede eliminar enemigos con facilidad y causar millones de daño, pero todo depende de la cantidad de enemigos que haya en las oleadas: cuantos más enemigos haya, mayor será el daño de su decapitación.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -295,7 +312,7 @@ const WAVE_REVIEW_UNITS = [
       "description": "Su Exaltación y Rouse solo benefician a personajes específicos, que son precisamente para quienes está diseñado dentro del equipo. Además, no tiene una forma real de generar Aliemus, lo que obliga a llevar una batería o jugar Monocaos con Maestría de Reino."
     },
     "locura": {
-      "tier": "C",
+      "tier": "E",
       "description": "Es un hipercarry de escalado. Debes aprovechar al máximo sus pasivas de escalado y llevar obligatoriamente a Horla y Arachne en el equipo para proporcionarle el elevado daño que necesita. Además, debes preparar todo el mazo mediante sus habilidades definitivas para que sus cartas de daño de coste 3 hagan todo el trabajo por él."
     }
   },
@@ -316,11 +333,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image320.webp",
     "normal": {
       "tier": "B",
-      "description": "Puede causar mucho daño con facilidad gracias a sus aliados. Sin embargo, necesita que estos mismos le proporcionen bonificaciones constantes de Poder y aumentos de daño para evitar que su escalado se estanque."
+      "description": "Puede causar mucho daño con facilidad gracias a sus aliados. Sin embargo, necesita que estos mismos le proporcionen bonificaciones constantes de Poder y aumentos de daño para evitar que su escalado se estanque.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Su daño decae mucho. Su mayor utilidad será el daño basado en la salud máxima que causa a los enemigos y casi nunca se utilizará como DPS principal, sino como complemento de otros equipos. Si se juega como DPS, necesita sí o sí a Pickman y Saya o Vivian para recibir un gran impulso de daño mediante la Corrosión o el caro: propagación. De lo contrario, su rendimiento será mediocre y solo destacará por el daño porcentual que causa."
+      "tier": "C",
+      "description": "Su daño decae mucho. Su mayor utilidad será el daño basado en la salud máxima que causa a los enemigos y casi nunca se utilizará como DPS principal, sino como complemento de otros equipos. Si se juega como DPS, necesita sí o sí a Pickman y Saya o Vivian para recibir un gran impulso de daño mediante la Corrosión o el caro: propagación. De lo contrario, su rendimiento será mediocre y solo destacará por el daño porcentual que causa.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -331,8 +350,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Necesita una gran cantidad de Embriones y la presencia de Pickman; de lo contrario, su rendimiento de daño será mediocre."
     },
     "locura": {
-      "tier": "A",
-      "description": "Necesita a Thais, Pickman y Arachne o Pontos para alcanzar un daño destacable, además de su Posse para asegurar un daño elevado mediante el uso de su exaltación y realizar ráfagas con sus cartas de coste 2. Su desempeño real queda completamente ligado a sus soportes y a las funciones específicas que estos aportan, como la generación acelerada de Embriones, el daño de cartas, el daño general o el daño de Tentáculos."
+      "tier": "B",
+      "description": "Necesita a Thais, Pickman y Arachne o Pontos para alcanzar un daño destacable, además de su Posse para asegurar un daño elevado mediante el uso de su exaltación y realizar ráfagas con sus cartas de coste 2. Su desempeño real queda completamente ligado a sus soportes y a las funciones específicas que estos aportan, como la generación acelerada de Embriones, el daño de cartas, el daño general o el daño de Tentáculos.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -343,8 +363,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Tiene un daño mediocre que requiere preparación para escalar . Además, llena el mazo con cartas inútiles de ataque y necesita tanto Posse como aliados con mecánicas de descarte para funcionar, aun así manteniendo un rendimiento óptimo relativamente bajo."
     },
     "locura": {
-      "tier": "A",
-      "description": "Esta será el reemplazo momentáneo de Gmurphy en equipos básicos de lemurianos o la sub-DPS del equipo de descarte junto a Corpo. Su potencial de daño depende principalmente de cuánto se hayan mejorado los Tentáculos y de si cumples los requisitos que exige su refuerzo del alma para multiplicar cada vez más sus instancias de daño. No es recomendable fuera de estas composiciones."
+      "tier": "E",
+      "description": "Esta será el reemplazo momentáneo de Gmurphy en equipos básicos de lemurianos o la sub-DPS del equipo de descarte junto a Corpo. Su potencial de daño depende principalmente de cuánto se hayan mejorado los Tentáculos y de si cumples los requisitos que exige su refuerzo del alma para multiplicar cada vez más sus instancias de daño. No es recomendable fuera de estas composiciones.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -352,7 +373,8 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image323.webp",
     "normal": {
       "tier": "C",
-      "description": "Puede llegar a causar mucho daño a enemigos y jefes Aequor. Si no es así, su daño es nulo y dependerá de alcanzar un hiperescalado para compensar la falta de las bonificaciones que obtiene contra los Aequor. Además, tiene una protección mediocre que solo se compensa con sus múltiples mejoras ligadas al descarte o con aliados como saya o Murphy."
+      "description": "Puede llegar a causar mucho daño a enemigos y jefes Aequor. Si no es así, su daño es nulo y dependerá de alcanzar un hiperescalado para compensar la falta de las bonificaciones que obtiene contra los Aequor. Además, tiene una protección mediocre que solo se compensa con sus múltiples mejoras ligadas al descarte o con aliados como saya o Murphy.",
+      "waveRange": "A–SS"
     },
     "locura": {
       "tier": "D",
@@ -364,7 +386,8 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/image324.webp",
     "normal": {
       "tier": "D",
-      "description": "solo funciona gracias a su exaltación y su OE. En oleadas de baja dificultad que tengan reliquias de Contraataque, puede llegar a destacar precisamente por esta exaltación. Sin embargo, su uso es prácticamente inexistente , por lo mal ejecutado que esta su kit."
+      "description": "solo funciona gracias a su exaltación y su OE. En oleadas de baja dificultad que tengan reliquias de Contraataque, puede llegar a destacar precisamente por esta exaltación. Sin embargo, su uso es prácticamente inexistente , por lo mal ejecutado que esta su kit.",
+      "waveRange": "A–SS"
     },
     "locura": {
       "tier": "D",
@@ -376,11 +399,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/tulu-theophany.png",
     "normal": {
       "tier": "SS",
-      "description": "Tiene un daño muy elevado y puede afrontar todo el contenido sin preocuparse demasiado por sus marcas."
+      "description": "Tiene un daño muy elevado y puede afrontar todo el contenido sin preocuparse demasiado por sus marcas.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Tiene muchas complicaciones. A pesar de causar un gran daño, necesita tener sus marcas en 40 o 50; de lo contrario, su daño contra los jefes será mediocre. Además, tiene muchas dificultades contra jefes que invocan enemigos."
+      "tier": "S",
+      "description": "Tiene muchas complicaciones. A pesar de causar un gran daño, necesita tener sus marcas en 40 o 50; de lo contrario, su daño contra los jefes será mediocre. Además, tiene muchas dificultades contra jefes que invocan enemigos.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -391,8 +416,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Referencia de Locura: Es el único personaje capaz de eliminar de un solo golpe cualquier enemigo de oleadas, debido a sus multiplicadores de daño absurdos y a su propia Corrosión. Requiere a Arachne y, para escalados más lentos, a Leigh, Vivian y Thais."
     },
     "locura": {
-      "tier": "A",
-      "description": "Es el único personaje capaz de eliminar de un solo golpe cualquier enemigo de oleadas, debido a sus multiplicadores de daño absurdos y a su propia Corrosión. Requiere a Arachne y, para escalados más lentos, a Leigh, Vivian y Thais."
+      "tier": "SS",
+      "description": "Es el único personaje capaz de eliminar de un solo golpe cualquier enemigo de oleadas, debido a sus multiplicadores de daño absurdos y a su propia Corrosión. Requiere a Arachne y, para escalados más lentos, a Leigh, Vivian y Thais.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -400,11 +426,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/lotan-cetarchon-review.png",
     "normal": {
       "tier": "S",
-      "description": "Causa mucho daño en general. Requiere personajes que le faciliten el escalado de Poder, como Vivian, Ryker y Hameln, y esperar el momento adecuado para eliminar a los enemigos con facilidad. También puede jugarse como DPS de Golpes junto a Helot."
+      "description": "Causa mucho daño en general. Requiere personajes que le faciliten el escalado de Poder, como Vivian, Ryker y Hameln, y esperar el momento adecuado para eliminar a los enemigos con facilidad. También puede jugarse como DPS de Golpes junto a Helot.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Es el soporte de daño de Mouchette, ya que ambas pueden causar una gran cantidad de daño con los Golpes, compensando sus carencias de limpieza rápida y daño masivo contra oleadas con múltiples enemigos y vida relativamente baja. Por otro lado, si se juega como DPS principal, debe ir con Caro: Propagación casi siempre con caraboo y con soportes como Leigh y Vivian, que le permitan alcanzar un escalado de Poder muy elevado con facilidad además de mantenerla viva."
+      "tier": "A",
+      "description": "Es el soporte de daño de Mouchette, ya que ambas pueden causar una gran cantidad de daño con los Golpes, compensando sus carencias de limpieza rápida y daño masivo contra oleadas con múltiples enemigos y vida relativamente baja. Por otro lado, si se juega como DPS principal, debe ir con Caro: Propagación casi siempre con caraboo y con soportes como Leigh y Vivian, que le permitan alcanzar un escalado de Poder muy elevado con facilidad además de mantenerla viva.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -412,11 +440,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/tulu-review.png",
     "normal": {
       "tier": "S",
-      "description": "Excelente soporte para los lemurianos. Aplica Vulnerabilidad al daño de Tentáculos a los enemigos para facilitar su eliminación mediante los Tentáculos y duplicar el daño de estos. SS-Locura: Es el DPS principal del equipo prémium de lemurianos contra las oleadas. Gracias a su OE y a su carta de coste 4, puede eliminar las oleadas con mucha facilidad, permitiendo que Tulu: Soberano acumule sus marcas con seguridad y se mantenga un daño constante hasta llegar al jefe."
+      "description": "Excelente soporte para los lemurianos. Aplica Vulnerabilidad al daño de Tentáculos a los enemigos para facilitar su eliminación mediante los Tentáculos y duplicar el daño de estos. SS-Locura: Es el DPS principal del equipo prémium de lemurianos contra las oleadas. Gracias a su OE y a su carta de coste 4, puede eliminar las oleadas con mucha facilidad, permitiendo que Tulu: Soberano acumule sus marcas con seguridad y se mantenga un daño constante hasta llegar al jefe.",
+      "waveRange": "A–SS"
     },
     "locura": {
       "tier": "S",
-      "description": ""
+      "description": "",
+      "waveRange": "SS–Locura"
     }
   },
   {
@@ -424,11 +454,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/tulu-godking.png",
     "normal": {
       "tier": "S",
-      "description": "Puede causar mucho daño mediante sus Tentáculos y su habilidad definitiva a oleadas y jefes elite, además de potenciar su propio daño y acumular marcas con relativa facilidad."
+      "description": "Puede causar mucho daño mediante sus Tentáculos y su habilidad definitiva a oleadas y jefes elite, además de potenciar su propio daño y acumular marcas con relativa facilidad.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Su daño decae mucho y pasa a desempeñar un rol secundario. Su papel principal será potenciar las estadísticas críticas del equipo y los tentáculos, y activar sus resonancias para llegar al jefe final con al menos 40 cargas, permitiendo que Tulu: Teofanía tenga un daño aceptable. Requiere sí o sí su equipo prémium con Tulu y Gmurphy, ya que su daño será muy reducido sin la ayuda de ambos. Sin ellos, será muy complicado eliminar enemigos con mucha salud antes de llegar al jefe final. Se puede decir que también necesita su reliquia para que su aporte sea más significativo y no se quede corto si no logra las suficientes cargas."
+      "tier": "S",
+      "description": "Su daño decae mucho y pasa a desempeñar un rol secundario. Su papel principal será potenciar las estadísticas críticas del equipo y los tentáculos, y activar sus resonancias para llegar al jefe final con al menos 40 cargas, permitiendo que Tulu: Teofanía tenga un daño aceptable. Requiere sí o sí su equipo prémium con Tulu y Gmurphy, ya que su daño será muy reducido sin la ayuda de ambos. Sin ellos, será muy complicado eliminar enemigos con mucha salud antes de llegar al jefe final. Se puede decir que también necesita su reliquia para que su aporte sea más significativo y no se quede corto si no logra las suficientes cargas.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
@@ -439,8 +471,9 @@ const WAVE_REVIEW_UNITS = [
       "description": ""
     },
     "locura": {
-      "tier": "A",
-      "description": "Necesita a Arachne para que su daño destaque gracias a los aumentos que esta le proporciona y pueda alcanzar todo su potencial de daño mediante sus propias mejoras críticas. Fuera de esto, puede destacar mucho gracias a todas las bonificaciones que se proporciona a sí misma. Sin embargo, en oleadas de mayor dificultad dependerá de los aumentos que Arachne pueda proporcionarle mediante sus persecuciones y de que los enemigos no tengan Contraataque o cegar."
+      "tier": "B",
+      "description": "Necesita a Arachne para que su daño destaque gracias a los aumentos que esta le proporciona y pueda alcanzar todo su potencial de daño mediante sus propias mejoras críticas. Fuera de esto, puede destacar mucho gracias a todas las bonificaciones que se proporciona a sí misma. Sin embargo, en oleadas de mayor dificultad dependerá de los aumentos que Arachne pueda proporcionarle mediante sus persecuciones y de que los enemigos no tengan Contraataque o cegar.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -451,8 +484,9 @@ const WAVE_REVIEW_UNITS = [
       "description": "Referencia de Locura: Su función principal es eliminar enemigos solitarios con una barra de vida enorme mediante su OE, gracias al daño basado en la salud máxima. Si el enemigo tiene más de una barra de vida, su rendimiento decae considerablemente. Suele acompañarse de compañeros con mucha Resistencia a la muerte para activar su OE varias veces."
     },
     "locura": {
-      "tier": "A",
-      "description": "Su función principal es eliminar enemigos solitarios con una barra de vida enorme mediante su OE, gracias al daño basado en la salud máxima. Si el enemigo tiene más de una barra de vida, su rendimiento decae considerablemente. Suele acompañarse de compañeros con mucha Resistencia a la muerte para activar su OE varias veces."
+      "tier": "C",
+      "description": "Su función principal es eliminar enemigos solitarios con una barra de vida enorme mediante su OE, gracias al daño basado en la salud máxima. Si el enemigo tiene más de una barra de vida, su rendimiento decae considerablemente. Suele acompañarse de compañeros con mucha Resistencia a la muerte para activar su OE varias veces.",
+      "waveRange": "A–Locura"
     }
   },
   {
@@ -460,11 +494,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/dps/d-2.webp",
     "normal": {
       "tier": "D",
-      "description": "Puede causar daño en oleadas con múltiples enemigos que le permitan escalar o directamente en aquellas que contengan reliquias Aequor. Sin embargo, su rendimiento decae mucho cuando los enemigos empiezan a tener una salud superior a la de ese escalado. Si estos enemigos tienen daño constante o formas de limitar el uso de habilidades definitivas y cartas de mejora, su rendimiento se reduce todavía más. En oleadas de mayor dificultad, su uso como dps es nulo. Si consigue superar alguna oleada en Locura, siempre será con un rendimiento bajo, dependiendo de enemigos con poca salud."
+      "description": "Puede causar daño en oleadas con múltiples enemigos que le permitan escalar o directamente en aquellas que contengan reliquias Aequor. Sin embargo, su rendimiento decae mucho cuando los enemigos empiezan a tener una salud superior a la de ese escalado. Si estos enemigos tienen daño constante o formas de limitar el uso de habilidades definitivas y cartas de mejora, su rendimiento se reduce todavía más. En oleadas de mayor dificultad, su uso como dps es nulo. Si consigue superar alguna oleada en Locura, siempre será con un rendimiento bajo, dependiendo de enemigos con poca salud.",
+      "waveRange": "A–SS"
     },
     "locura": {
       "tier": "Sin clasificar",
-      "description": ""
+      "description": "",
+      "waveRange": "Locura"
     }
   },
   {
@@ -472,11 +508,13 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/uvhash-review.png",
     "normal": {
       "tier": "F",
-      "description": "No logra destacar en absoluto debido a sus problemas de escalado y a la falta de inversión necesaria."
+      "description": "No logra destacar en absoluto debido a sus problemas de escalado y a la falta de inversión necesaria.",
+      "waveRange": "A–SS"
     },
     "locura": {
-      "tier": "SSS",
-      "description": "Es uno de los mejores DPS de escalado, principalmente gracias a los escalados que proporciona la reliquia de temporada de Caro y, adicionalmente, a su Posse y toda la inversión que requiere. Sin embargo, todavía necesitas controlar su jugabilidad y sus mejoras mediante la barra de salud."
+      "tier": "D",
+      "description": "Es uno de los mejores DPS de escalado, principalmente gracias a los escalados que proporciona la reliquia de temporada de Caro y, adicionalmente, a su Posse y toda la inversión que requiere. Sin embargo, todavía necesitas controlar su jugabilidad y sus mejoras mediante la barra de salud.",
+      "waveRange": "SSS–Locura"
     }
   },
   {
