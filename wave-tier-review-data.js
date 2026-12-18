@@ -469,7 +469,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Uvhash",
-    "image": "assets/olas/dps/f-4.webp",
+    "image": "assets/olas/uvhash-review.png",
     "normal": {
       "tier": "F",
       "description": "No logra destacar en absoluto debido a sus problemas de escalado y a la falta de inversión necesaria."
