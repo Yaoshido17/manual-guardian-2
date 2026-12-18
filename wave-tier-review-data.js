@@ -169,7 +169,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Ryker",
-    "image": "assets/olas/image308.webp",
+    "image": "assets/olas/ryker-review.png",
     "normal": {
       "tier": "B",
       "description": "Tiene facilidad para robar cartas. Sus reliquias ofrecen probabilidad y daño crítico, junto con debuffs constantes y llave de plata."
