@@ -17,7 +17,8 @@
   nav.setAttribute('aria-label','Filtrar por rango');
   const results = el('div','wave-review-results');
   const note = el('p','wave-review-note','La Tier indica la calificación del personaje. Las etiquetas de Olas indican la dificultad evaluada. Los textos son las justificaciones.');
-  root.append(note,tabs,nav,results);
+  const difficultyTitle = el('h2','wave-review-difficulty');
+  root.append(note,tabs,difficultyTitle,nav,results);
   for (const [key,label] of [['normal','Normal'],['locura','Locura']]) {
     const b = el('button','',label);
     b.type = 'button';
@@ -26,6 +27,7 @@
     tabs.append(b);
   }
   function render() {
+    difficultyTitle.textContent = mode==='normal' ? 'Dificultad normal' : 'Dificultad Locura';
     for (const [key,b] of Object.entries(buttons)) b.setAttribute('aria-pressed',String(mode===key));
     const groups = grades.map(tier=>({tier,units:WAVE_REVIEW_UNITS.filter(u=>u[mode].tier===tier)})).filter(g=>g.units.length);
     if (filter !== 'all' && !groups.some(g=>g.tier===filter)) filter='all';
@@ -62,7 +64,11 @@
         body.append(el('p','',u[mode].description||'Sin descripción disponible para esta dificultad.'));
         card.append(img,body);grid.append(card);
       }
-      section.append(head,grid);results.append(section);
+      if (mode==='normal') {
+        section.classList.add('wave-review-ungrouped');
+        section.append(grid);
+      } else { section.append(head,grid); }
+      results.append(section);
     }
   }
   render();

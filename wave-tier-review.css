@@ -15,3 +15,6 @@
 
 .wave-review-note{margin:0;color:#c7d6cb;font-size:13px;line-height:1.5}
 .wave-review-range{display:inline-block;margin-top:5px;padding:3px 7px;border:1px solid #52655a;border-radius:5px;color:#b7dfcd;font-size:11px;font-weight:700}
+
+.wave-review-difficulty{margin:0;color:#f2e8d0;font:500 25px/1.2 var(--serif,Georgia,serif)}
+.wave-review-ungrouped{border:0;background:none;padding:0}
