@@ -433,7 +433,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Jenkin",
-    "image": "assets/olas/dps/b-2.webp",
+    "image": "assets/olas/jenkin-review.png",
     "normal": {
       "tier": "B",
       "description": ""
