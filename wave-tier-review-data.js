@@ -445,7 +445,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Lotan",
-    "image": "assets/olas/dps/c-3.webp",
+    "image": "assets/olas/lotan-review.png",
     "normal": {
       "tier": "C",
       "description": ""
