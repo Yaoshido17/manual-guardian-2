@@ -193,7 +193,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Aigis",
-    "image": "assets/olas/image310.webp",
+    "image": "assets/olas/aigis-review.png",
     "normal": {
       "tier": "B",
       "description": "Su función principal es petrificar y aumentar un 25% el daño final de los aliados."
