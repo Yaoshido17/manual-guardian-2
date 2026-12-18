@@ -448,11 +448,11 @@ const WAVE_REVIEW_UNITS = [
     "image": "assets/olas/lotan-review.png",
     "normal": {
       "tier": "C",
-      "description": ""
+      "description": "Referencia de Locura: Su función principal es eliminar enemigos solitarios con una barra de vida enorme mediante su OE, gracias al daño basado en la salud máxima. Si el enemigo tiene más de una barra de vida, su rendimiento decae considerablemente. Suele acompañarse de compañeros con mucha Resistencia a la muerte para activar su OE varias veces."
     },
     "locura": {
       "tier": "A",
-      "description": "Su función principal será únicamente eliminar enemigos solitarios que tenga una barra de vida enorme de manera fácil. mediante su OE gracias al daño de salud máxima.Si el enemigo solitario tiene más de una barra de vida, su rendimiento decae considerablemente. Por lo general, siempre estará acompañada de compañeros de equipo con mucha Resistencia a la muerte para activar múltiples veces el oe."
+      "description": "Su función principal es eliminar enemigos solitarios con una barra de vida enorme mediante su OE, gracias al daño basado en la salud máxima. Si el enemigo tiene más de una barra de vida, su rendimiento decae considerablemente. Suele acompañarse de compañeros con mucha Resistencia a la muerte para activar su OE varias veces."
     }
   },
   {
