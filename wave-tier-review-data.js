@@ -145,7 +145,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Helot: Catena",
-    "image": "assets/olas/image306.webp",
+    "image": "assets/olas/helot-catena-review.png",
     "normal": {
       "tier": "SS",
       "description": "Gran daño con curación porcentual. Necesita la capacidad de prolongación de aliados o supports de daño para un mejor gameplay."
