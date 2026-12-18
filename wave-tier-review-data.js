@@ -229,7 +229,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Murphy",
-    "image": "assets/olas/image313.webp",
+    "image": "assets/olas/murphy-review.png",
     "normal": {
       "tier": "B",
       "description": "Un poderoso exalt que retrasa el daño recibido, aplicadora de debilidad y vulnerabilidad, y brinda aritmética."
