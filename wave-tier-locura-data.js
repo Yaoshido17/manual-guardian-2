@@ -4,7 +4,7 @@ const WAVE_LOCURA_TIERS = [
     "units": [
       {
         "name": "24",
-        "image": "assets/olas/dps-locura/ss-1.png"
+        "image": "assets/olas/24-review.png"
       },
       {
         "name": "Ogier: Oathbound",

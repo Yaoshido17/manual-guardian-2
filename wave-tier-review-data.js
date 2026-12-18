@@ -157,7 +157,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "24",
-    "image": "assets/olas/image307.webp",
+    "image": "assets/olas/24-review.png",
     "normal": {
       "tier": "SS",
       "description": "En monochaos posee gran escalado de daño con posse. Su equipo necesita la capacidad de spammear posses, por ende llave de plata y habilidades defensivas para sobrevivir lo suficiente para que ella pueda hacer daño."

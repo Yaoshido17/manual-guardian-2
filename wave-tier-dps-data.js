@@ -4,7 +4,7 @@ const WAVE_DPS_TIERS = [
     "units": [
       {
         "name": "24",
-        "image": "assets/olas/dps/ss-1.webp"
+        "image": "assets/olas/24-review.png"
       },
       {
         "name": "Tulu: Theophany",
