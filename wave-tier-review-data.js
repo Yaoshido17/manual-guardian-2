@@ -481,7 +481,7 @@ const WAVE_REVIEW_UNITS = [
   },
   {
     "name": "Salvador",
-    "image": "assets/olas/dps-locura/e-2.png",
+    "image": "assets/olas/salvador-review.png",
     "normal": {
       "tier": "Sin clasificar",
       "description": ""
