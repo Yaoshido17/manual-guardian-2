@@ -48,6 +48,11 @@
         card.append(img,body);grid.append(card);
       }
       results.append(grid);
+      if(g.tier==='F'){
+        const notice=el('aside','wave-tier-f-notice');
+        notice.append(el('strong','','Aviso · Tier F'),el('p','','Todos los personajes de Tier F necesitan una inversión excesiva para funcionar. En Locura, cualquier personaje de Tier F, con suficiente inversión y acaparando los soportes meta, puede superar el contenido. Sin embargo, su rendimiento no se compara con el de los personajes situados en tiers superiores.'));
+        results.append(notice);
+      }
     }
   }
   render();
