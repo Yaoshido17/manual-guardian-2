@@ -43,14 +43,18 @@
         const card=el('article','wave-unit-card'),img=el('img','wave-unit-portrait'),body=el('div');
         img.src=u?.image||unit.image;img.alt='';img.loading='lazy';img.decoding='async';
         body.append(el('h4','',unit.name));
-        if(u?.[mode]?.waveRange)body.append(el('span','wave-review-range','Olas '+u[mode].waveRange.replace('–Locura',' · Locura')));
-        body.append(el('p','',u?.[mode]?.description||'Sin descripción disponible para esta dificultad.'));
+        const details=u?.roleDescriptions?.[role]?.[mode]||u?.[mode];
+        if(details?.waveRange)body.append(el('span','wave-review-range','Olas '+details.waveRange.replace('–Locura',' · Locura')));
+        body.append(el('p','',details?.description||'Sin descripción disponible para esta dificultad.'));
         card.append(img,body);grid.append(card);
       }
       results.append(grid);
       if(g.tier==='F'){
         const notice=el('aside','wave-tier-f-notice');
-        notice.append(el('strong','','Aviso · Tier F'),el('p','','Todos los personajes de Tier F necesitan una inversión excesiva para funcionar. En Locura, cualquier personaje de Tier F, con suficiente inversión y acaparando los soportes meta, puede superar el contenido. Sin embargo, su rendimiento no se compara con el de los personajes situados en tiers superiores.'));
+        const message=role==='soportes'
+          ?'Los soportes de Tier F no destacan por encima de los demás. Únicamente ofrecen alguna utilidad mediante su definitiva o alguna carta específica y, muchas veces, estorban mucho más de lo que aportan al equipo.'
+          :'Todos los personajes de Tier F necesitan una inversión excesiva para funcionar. En Locura, cualquier personaje de Tier F, con suficiente inversión y acaparando los soportes meta, puede superar el contenido. Sin embargo, su rendimiento no se compara con el de los personajes situados en tiers superiores.';
+        notice.append(el('strong','','Aviso · Tier F'),el('p','',message));
         results.append(notice);
       }
     }
