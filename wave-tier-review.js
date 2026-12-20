@@ -43,8 +43,10 @@
         const card=el('article','wave-unit-card'),img=el('img','wave-unit-portrait'),body=el('div');
         img.src=u?.image||unit.image;img.alt='';img.loading='lazy';img.decoding='async';
         body.append(el('h4','',unit.name));
-        const details=u?.roleDescriptions?.[role]?.[mode]||u?.[mode];
-        if(details?.waveRange)body.append(el('span','wave-review-range','Olas '+details.waveRange.replace('–Locura',' · Locura')));
+        const roleDetails=u?.roleDescriptions?.[role];
+        const details=roleDetails?.[mode]||roleDetails?.[mode==='normal'?'locura':'normal']||u?.[mode];
+        if(details?.waveRange&&!(mode==='normal'&&details.waveRange==='A–Locura'&&!roleDetails?.normal?.waveRange))
+          body.append(el('span','wave-review-range','Olas '+details.waveRange.replace('–Locura',' · Locura')));
         body.append(el('p','',details?.description||'Sin descripción disponible para esta dificultad.'));
         card.append(img,body);grid.append(card);
       }
