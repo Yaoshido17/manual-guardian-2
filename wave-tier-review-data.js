@@ -15,11 +15,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la soporte más versátil en cuanto a utilidad. Tiene múltiples funciones dentro del equipo la más importante es ser la mejor generadora de embrión del juego , además de ofrecer uno de los mejores Reinos Divinos y potenciarlo mediante sus propias mecánicas."
+        },
+        "normal": {
+          "description": "Es la soporte más versátil en cuanto a utilidad. Tiene múltiples funciones dentro del equipo la más importante es ser la mejor generadora de embrión del juego , además de ofrecer uno de los mejores Reinos Divinos y potenciarlo mediante sus propias mecánicas."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la soporte más versátil en cuanto a utilidad. Tiene múltiples funciones dentro del equipo la más importante es ser la mejor generadora de embrión del juego , además de ofrecer uno de los mejores Reinos Divinos y potenciarlo mediante sus propias mecánicas."
+        },
+        "normal": {
           "description": "Es la soporte más versátil en cuanto a utilidad. Tiene múltiples funciones dentro del equipo la más importante es ser la mejor generadora de embrión del juego , además de ofrecer uno de los mejores Reinos Divinos y potenciarlo mediante sus propias mecánicas."
         }
       }
@@ -41,11 +47,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la única soporte capaz de aumentar enormente el daño de cualquier personaje mediante sus habilidades además de tener un buen daño personal contra oleadas, además de poseer uno de los mejores Reinos Divinos."
+        },
+        "normal": {
+          "description": "Es la única soporte capaz de aumentar enormente el daño de cualquier personaje mediante sus habilidades además de tener un buen daño personal contra oleadas, además de poseer uno de los mejores Reinos Divinos."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la única soporte capaz de aumentar enormente el daño de cualquier personaje mediante sus habilidades además de tener un buen daño personal contra oleadas, además de poseer uno de los mejores Reinos Divinos."
+        },
+        "normal": {
           "description": "Es la única soporte capaz de aumentar enormente el daño de cualquier personaje mediante sus habilidades además de tener un buen daño personal contra oleadas, además de poseer uno de los mejores Reinos Divinos."
         }
       }
@@ -101,11 +113,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el mejor soporte de arquetipos del juego. Puede potenciar absolutamente todos los aspectos del equipo mediante sus emociones, lo que le permite encajar perfectamente en composiciones de Poder, daño de cartas o cualquier otro arquetipo que aparezca en el futuro. El simple hecho de que una de sus emociones potencie enormemente el daño final es suficiente para situarla por encima de muchos otros soportes."
+        },
+        "normal": {
+          "description": "Es el mejor soporte de arquetipos del juego. Puede potenciar absolutamente todos los aspectos del equipo mediante sus emociones, lo que le permite encajar perfectamente en composiciones de Poder, daño de cartas o cualquier otro arquetipo que aparezca en el futuro. El simple hecho de que una de sus emociones potencie enormemente el daño final es suficiente para situarla por encima de muchos otros soportes."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el mejor soporte de arquetipos del juego. Puede potenciar absolutamente todos los aspectos del equipo mediante sus emociones, lo que le permite encajar perfectamente en composiciones de Poder, daño de cartas o cualquier otro arquetipo que aparezca en el futuro. El simple hecho de que una de sus emociones potencie enormemente el daño final es suficiente para situarla por encima de muchos otros soportes."
+        },
+        "normal": {
           "description": "Es el mejor soporte de arquetipos del juego. Puede potenciar absolutamente todos los aspectos del equipo mediante sus emociones, lo que le permite encajar perfectamente en composiciones de Poder, daño de cartas o cualquier otro arquetipo que aparezca en el futuro. El simple hecho de que una de sus emociones potencie enormemente el daño final es suficiente para situarla por encima de muchos otros soportes."
         }
       }
@@ -127,11 +145,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "es la unica aplicadora de Corrosión basada en la salud máxima de los enemigos del juego. El simple hecho de que su Corrosión escale según la salud máxima del enemigo es más que suficiente para situarla por encima de otros soportes. Además, aumenta considerablemente el daño de las habilidades definitivas y proporciona el Reino de Caro: Propagación."
+        },
+        "normal": {
+          "description": "es la unica aplicadora de Corrosión basada en la salud máxima de los enemigos del juego. El simple hecho de que su Corrosión escale según la salud máxima del enemigo es más que suficiente para situarla por encima de otros soportes. Además, aumenta considerablemente el daño de las habilidades definitivas y proporciona el Reino de Caro: Propagación."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "es la unica aplicadora de Corrosión basada en la salud máxima de los enemigos del juego. El simple hecho de que su Corrosión escale según la salud máxima del enemigo es más que suficiente para situarla por encima de otros soportes. Además, aumenta considerablemente el daño de las habilidades definitivas y proporciona el Reino de Caro: Propagación."
+        },
+        "normal": {
           "description": "es la unica aplicadora de Corrosión basada en la salud máxima de los enemigos del juego. El simple hecho de que su Corrosión escale según la salud máxima del enemigo es más que suficiente para situarla por encima de otros soportes. Además, aumenta considerablemente el daño de las habilidades definitivas y proporciona el Reino de Caro: Propagación."
         }
       }
@@ -183,11 +207,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
+        },
+        "normal": {
+          "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
+        },
+        "normal": {
           "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
         }
       }
@@ -234,11 +264,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el principal soporte de Poder Temporal, aumento de beneficios de Exaltación y generación de embriones de Caro. Es obligatorio para los personajes que dependen del daño de sus Exaltaciones y de los embriones."
+        },
+        "normal": {
+          "description": "Es el principal soporte de Poder Temporal, aumento de beneficios de Exaltación y generación de embriones de Caro. Es obligatorio para los personajes que dependen del daño de sus Exaltaciones y de los embriones."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el principal soporte de Poder Temporal, aumento de beneficios de Exaltación y generación de embriones de Caro. Es obligatorio para los personajes que dependen del daño de sus Exaltaciones y de los embriones."
+        },
+        "normal": {
           "description": "Es el principal soporte de Poder Temporal, aumento de beneficios de Exaltación y generación de embriones de Caro. Es obligatorio para los personajes que dependen del daño de sus Exaltaciones y de los embriones."
         }
       }
@@ -301,11 +337,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es un excelente potenciador de Poder Temporal y mejoras críticas. Además, ofrece múltiples utilidades al equipo mediante sus reliquias y destaca por su excelente capacidad para robar cartas. Estará principalmente en equipos de GOgier, Lotan:Cetarchon y otros hipercarries."
+        },
+        "normal": {
+          "description": "Es un excelente potenciador de Poder Temporal y mejoras críticas. Además, ofrece múltiples utilidades al equipo mediante sus reliquias y destaca por su excelente capacidad para robar cartas. Estará principalmente en equipos de GOgier, Lotan:Cetarchon y otros hipercarries."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es un excelente potenciador de Poder Temporal y mejoras críticas. Además, ofrece múltiples utilidades al equipo mediante sus reliquias y destaca por su excelente capacidad para robar cartas. Estará principalmente en equipos de GOgier, Lotan:Cetarchon y otros hipercarries."
+        },
+        "normal": {
           "description": "Es un excelente potenciador de Poder Temporal y mejoras críticas. Además, ofrece múltiples utilidades al equipo mediante sus reliquias y destaca por su excelente capacidad para robar cartas. Estará principalmente en equipos de GOgier, Lotan:Cetarchon y otros hipercarries."
         }
       }
@@ -327,11 +369,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Su función principal es actuar como tanque en los equipos de Veneno, aportando una gran cantidad de Resistencia a la muerte y un buen sustain al equipo. Además, puede causar una buena cantidad de daño mediante sus detonaciones."
+        },
+        "normal": {
+          "description": "Su función principal es actuar como tanque en los equipos de Veneno, aportando una gran cantidad de Resistencia a la muerte y un buen sustain al equipo. Además, puede causar una buena cantidad de daño mediante sus detonaciones."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Su función principal es actuar como tanque en los equipos de Veneno, aportando una gran cantidad de Resistencia a la muerte y un buen sustain al equipo. Además, puede causar una buena cantidad de daño mediante sus detonaciones."
+        },
+        "normal": {
           "description": "Su función principal es actuar como tanque en los equipos de Veneno, aportando una gran cantidad de Resistencia a la muerte y un buen sustain al equipo. Además, puede causar una buena cantidad de daño mediante sus detonaciones."
         }
       }
@@ -354,11 +402,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es una buena aplicadora de Vulnerable en área. Además, puede brindar turnos libres a su equipo mediante su petrificación y aumentar enormemente el daño final del equipo temporalmente."
+        },
+        "normal": {
+          "description": "Es una buena aplicadora de Vulnerable en área. Además, puede brindar turnos libres a su equipo mediante su petrificación y aumentar enormemente el daño final del equipo temporalmente."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es una buena aplicadora de Vulnerable en área. Además, puede brindar turnos libres a su equipo mediante su petrificación y aumentar enormemente el daño final del equipo temporalmente."
+        },
+        "normal": {
           "description": "Es una buena aplicadora de Vulnerable en área. Además, puede brindar turnos libres a su equipo mediante su petrificación y aumentar enormemente el daño final del equipo temporalmente."
         }
       }
@@ -380,11 +434,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la mejor unidad única centrada en la Resistencia a la muerte. Destaca especialmente contra jefes de alto daño y en equipos que requieren mantenerse con poca vida o necesitan poco sustain para funcionar."
+        },
+        "normal": {
+          "description": "Es la mejor unidad única centrada en la Resistencia a la muerte. Destaca especialmente contra jefes de alto daño y en equipos que requieren mantenerse con poca vida o necesitan poco sustain para funcionar."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la mejor unidad única centrada en la Resistencia a la muerte. Destaca especialmente contra jefes de alto daño y en equipos que requieren mantenerse con poca vida o necesitan poco sustain para funcionar."
+        },
+        "normal": {
           "description": "Es la mejor unidad única centrada en la Resistencia a la muerte. Destaca especialmente contra jefes de alto daño y en equipos que requieren mantenerse con poca vida o necesitan poco sustain para funcionar."
         }
       }
@@ -406,11 +466,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la mejor generadora de Llave de plata gratuita, accesible para cualquier equipo o composición. Su función principal es generar Llave de plata y robar cartas en coste 0, además de ser parte de la composición base de 24."
+        },
+        "normal": {
+          "description": "Es la mejor generadora de Llave de plata gratuita, accesible para cualquier equipo o composición. Su función principal es generar Llave de plata y robar cartas en coste 0, además de ser parte de la composición base de 24."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la mejor generadora de Llave de plata gratuita, accesible para cualquier equipo o composición. Su función principal es generar Llave de plata y robar cartas en coste 0, además de ser parte de la composición base de 24."
+        },
+        "normal": {
           "description": "Es la mejor generadora de Llave de plata gratuita, accesible para cualquier equipo o composición. Su función principal es generar Llave de plata y robar cartas en coste 0, además de ser parte de la composición base de 24."
         }
       }
@@ -432,11 +498,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
+        },
+        "normal": {
+          "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
+        },
+        "normal": {
           "description": "Es el único soporte capaz de reducir enormemente el daño de las oleadas con gran daño. Además, actúa como tanque y es la principal generadora de Llave de plata para los equipos de Vórtice y Saya."
         }
       }
@@ -458,11 +530,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Tawil es la mejor generadora de Llave de plata del juego, además de ser un soporte muy versátil gracias a sus múltiples utilidades. Su papel principal es ser la generadora de Llave de plata del equipo de 24 y ofrecer mecánicas especiales en otras composiciones."
+        },
+        "normal": {
+          "description": "Tawil es la mejor generadora de Llave de plata del juego, además de ser un soporte muy versátil gracias a sus múltiples utilidades. Su papel principal es ser la generadora de Llave de plata del equipo de 24 y ofrecer mecánicas especiales en otras composiciones."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Tawil es la mejor generadora de Llave de plata del juego, además de ser un soporte muy versátil gracias a sus múltiples utilidades. Su papel principal es ser la generadora de Llave de plata del equipo de 24 y ofrecer mecánicas especiales en otras composiciones."
+        },
+        "normal": {
           "description": "Tawil es la mejor generadora de Llave de plata del juego, además de ser un soporte muy versátil gracias a sus múltiples utilidades. Su papel principal es ser la generadora de Llave de plata del equipo de 24 y ofrecer mecánicas especiales en otras composiciones."
         }
       }
@@ -546,11 +624,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es un soporte de nicho centrado en las acciones dobles. Destaca especialmente en distintas variantes de los equipos de Lotan: Cetarchon, Ogier, Helo: Catena y Daffodil. Además, es una generadora decente de Aritmética y Poder Temporal."
+        },
+        "normal": {
+          "description": "Es un soporte de nicho centrado en las acciones dobles. Destaca especialmente en distintas variantes de los equipos de Lotan: Cetarchon, Ogier, Helo: Catena y Daffodil. Además, es una generadora decente de Aritmética y Poder Temporal."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es un soporte de nicho centrado en las acciones dobles. Destaca especialmente en distintas variantes de los equipos de Lotan: Cetarchon, Ogier, Helo: Catena y Daffodil. Además, es una generadora decente de Aritmética y Poder Temporal."
+        },
+        "normal": {
           "description": "Es un soporte de nicho centrado en las acciones dobles. Destaca especialmente en distintas variantes de los equipos de Lotan: Cetarchon, Ogier, Helo: Catena y Daffodil. Además, es una generadora decente de Aritmética y Poder Temporal."
         }
       }
@@ -572,11 +656,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la principal potenciadora del daño de los tentáculos del equipo, además de ser la batería de Poder de los equipos lemurianos."
+        },
+        "normal": {
+          "description": "Es la principal potenciadora del daño de los tentáculos del equipo, además de ser la batería de Poder de los equipos lemurianos."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la principal potenciadora del daño de los tentáculos del equipo, además de ser la batería de Poder de los equipos lemurianos."
+        },
+        "normal": {
           "description": "Es la principal potenciadora del daño de los tentáculos del equipo, además de ser la batería de Poder de los equipos lemurianos."
         }
       }
@@ -707,11 +797,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Ofrece múltiples utilidades mediante sus Resonancias, además de potenciar las estadísticas críticas de los aliados y los tentáculos en los equipos lemurianos y aumentar el daño que estos infligen."
+        },
+        "normal": {
+          "description": "Ofrece múltiples utilidades mediante sus Resonancias, además de potenciar las estadísticas críticas de los aliados y los tentáculos en los equipos lemurianos y aumentar el daño que estos infligen."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Ofrece múltiples utilidades mediante sus Resonancias, además de potenciar las estadísticas críticas de los aliados y los tentáculos en los equipos lemurianos y aumentar el daño que estos infligen."
+        },
+        "normal": {
           "description": "Ofrece múltiples utilidades mediante sus Resonancias, además de potenciar las estadísticas críticas de los aliados y los tentáculos en los equipos lemurianos y aumentar el daño que estos infligen."
         }
       }
@@ -735,11 +831,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Aumenta el daño que reciben los enemigos de los tentáculos y es la principal potenciadora de Poder y daño de estos dentro de los equipos lemurianos."
+        },
+        "normal": {
+          "description": "Aumenta el daño que reciben los enemigos de los tentáculos y es la principal potenciadora de Poder y daño de estos dentro de los equipos lemurianos."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Aumenta el daño que reciben los enemigos de los tentáculos y es la principal potenciadora de Poder y daño de estos dentro de los equipos lemurianos."
+        },
+        "normal": {
           "description": "Aumenta el daño que reciben los enemigos de los tentáculos y es la principal potenciadora de Poder y daño de estos dentro de los equipos lemurianos."
         }
       }
@@ -789,11 +891,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Excelente potenciadora de Daño crítico Temporal y reducción de Poder. Cuando equipa la reliquia Aequor, su rendimiento mejora enormemente, ya que deja de estar obligada a matar enemigos para proporcionar todas sus mejoras fácilmente. Además, es uno de los principales pilares de los equipos de descarte con Corpro o Aurita."
+        },
+        "normal": {
+          "description": "Excelente potenciadora de Daño crítico Temporal y reducción de Poder. Cuando equipa la reliquia Aequor, su rendimiento mejora enormemente, ya que deja de estar obligada a matar enemigos para proporcionar todas sus mejoras fácilmente. Además, es uno de los principales pilares de los equipos de descarte con Corpro o Aurita."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Excelente potenciadora de Daño crítico Temporal y reducción de Poder. Cuando equipa la reliquia Aequor, su rendimiento mejora enormemente, ya que deja de estar obligada a matar enemigos para proporcionar todas sus mejoras fácilmente. Además, es uno de los principales pilares de los equipos de descarte con Corpro o Aurita."
+        },
+        "normal": {
           "description": "Excelente potenciadora de Daño crítico Temporal y reducción de Poder. Cuando equipa la reliquia Aequor, su rendimiento mejora enormemente, ya que deja de estar obligada a matar enemigos para proporcionar todas sus mejoras fácilmente. Además, es uno de los principales pilares de los equipos de descarte con Corpro o Aurita."
         }
       }
@@ -899,11 +1007,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la mejor sanadora del juego, además de ser la mejor aplicadora de Corrosión, dependiendo de sus Caldero. Se especializa en turnos de burst y aumentos elevados de Poder, además de ofrecer múltiples utilidades que resultan beneficiosas para cualquier equipo."
+        },
+        "normal": {
+          "description": "Es la mejor sanadora del juego, además de ser la mejor aplicadora de Corrosión, dependiendo de sus Caldero. Se especializa en turnos de burst y aumentos elevados de Poder, además de ofrecer múltiples utilidades que resultan beneficiosas para cualquier equipo."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la mejor sanadora del juego, además de ser la mejor aplicadora de Corrosión, dependiendo de sus Caldero. Se especializa en turnos de burst y aumentos elevados de Poder, además de ofrecer múltiples utilidades que resultan beneficiosas para cualquier equipo."
+        },
+        "normal": {
           "description": "Es la mejor sanadora del juego, además de ser la mejor aplicadora de Corrosión, dependiendo de sus Caldero. Se especializa en turnos de burst y aumentos elevados de Poder, además de ofrecer múltiples utilidades que resultan beneficiosas para cualquier equipo."
         }
       }
@@ -925,11 +1039,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el mejor tanque de escudos de exaltación del juego, además de ser el único soporte capaz de aumentar permanentemente la salud del equipo. También proporciona numerosos beneficios, aunque estos están ligados a debuff. Esto resulta irrelevante en comparación con todo lo que aporta, además de brindar Caro: Propagación al equipo."
+        },
+        "normal": {
+          "description": "Es el mejor tanque de escudos de exaltación del juego, además de ser el único soporte capaz de aumentar permanentemente la salud del equipo. También proporciona numerosos beneficios, aunque estos están ligados a debuff. Esto resulta irrelevante en comparación con todo lo que aporta, además de brindar Caro: Propagación al equipo."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el mejor tanque de escudos de exaltación del juego, además de ser el único soporte capaz de aumentar permanentemente la salud del equipo. También proporciona numerosos beneficios, aunque estos están ligados a debuff. Esto resulta irrelevante en comparación con todo lo que aporta, además de brindar Caro: Propagación al equipo."
+        },
+        "normal": {
           "description": "Es el mejor tanque de escudos de exaltación del juego, además de ser el único soporte capaz de aumentar permanentemente la salud del equipo. También proporciona numerosos beneficios, aunque estos están ligados a debuff. Esto resulta irrelevante en comparación con todo lo que aporta, además de brindar Caro: Propagación al equipo."
         }
       }
@@ -951,11 +1071,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la mejor amplificadora de Veneno y de Amplificación de daño del juego, además de ser la principal aplicadora de Veneno en los equipos centrados en este efecto contra el jefe final. También es la principal batería de aliemus y amplificadora de daño base de algunos equipos."
+        },
+        "normal": {
+          "description": "Es la mejor amplificadora de Veneno y de Amplificación de daño del juego, además de ser la principal aplicadora de Veneno en los equipos centrados en este efecto contra el jefe final. También es la principal batería de aliemus y amplificadora de daño base de algunos equipos."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la mejor amplificadora de Veneno y de Amplificación de daño del juego, además de ser la principal aplicadora de Veneno en los equipos centrados en este efecto contra el jefe final. También es la principal batería de aliemus y amplificadora de daño base de algunos equipos."
+        },
+        "normal": {
           "description": "Es la mejor amplificadora de Veneno y de Amplificación de daño del juego, además de ser la principal aplicadora de Veneno en los equipos centrados en este efecto contra el jefe final. También es la principal batería de aliemus y amplificadora de daño base de algunos equipos."
         }
       }
@@ -1011,11 +1137,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
+        },
+        "normal": {
+          "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
+        },
+        "normal": {
           "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
         }
       }
@@ -1037,11 +1169,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
+        },
+        "normal": {
+          "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
+        },
+        "normal": {
           "description": "son los principales soportes de sustain del equipo de 24, además de actuar como tanque y batería de Poder para su equipo básico. Juntos o por separado, siempre acompañarán a 24, ya que es su mejor equipo y el único en el que destacan con facilidad."
         }
       }
@@ -1063,11 +1201,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la principal generadora de Contraataques de Aequor y posiblemente la mejor unidad del juego cuando se trata de generar Contraataque permanente. A pesar de contar con excelentes habilidades y capacidad de Sustain, esta vez deja de lado esa función y queda relegada a ser un personaje de nicho, útil en determinadas oleadas diseñadas para equipos de Contraataque, donde los enemigos golpean muchas veces en conjunto con Wanda. Sin embargo, al tratarse de un arquetipo mediocre, no consigue destacar más allá de estas situaciones."
+        },
+        "normal": {
+          "description": "Es la principal generadora de Contraataques de Aequor y posiblemente la mejor unidad del juego cuando se trata de generar Contraataque permanente. A pesar de contar con excelentes habilidades y capacidad de Sustain, esta vez deja de lado esa función y queda relegada a ser un personaje de nicho, útil en determinadas oleadas diseñadas para equipos de Contraataque, donde los enemigos golpean muchas veces en conjunto con Wanda. Sin embargo, al tratarse de un arquetipo mediocre, no consigue destacar más allá de estas situaciones."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la principal generadora de Contraataques de Aequor y posiblemente la mejor unidad del juego cuando se trata de generar Contraataque permanente. A pesar de contar con excelentes habilidades y capacidad de Sustain, esta vez deja de lado esa función y queda relegada a ser un personaje de nicho, útil en determinadas oleadas diseñadas para equipos de Contraataque, donde los enemigos golpean muchas veces en conjunto con Wanda. Sin embargo, al tratarse de un arquetipo mediocre, no consigue destacar más allá de estas situaciones."
+        },
+        "normal": {
           "description": "Es la principal generadora de Contraataques de Aequor y posiblemente la mejor unidad del juego cuando se trata de generar Contraataque permanente. A pesar de contar con excelentes habilidades y capacidad de Sustain, esta vez deja de lado esa función y queda relegada a ser un personaje de nicho, útil en determinadas oleadas diseñadas para equipos de Contraataque, donde los enemigos golpean muchas veces en conjunto con Wanda. Sin embargo, al tratarse de un arquetipo mediocre, no consigue destacar más allá de estas situaciones."
         }
       }
@@ -1089,11 +1233,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es la misma variante que Ramona normal. La diferencia es que este personaje tiene la complejidad de ser un personaje de combo, cuyo uso debes planificar específicamente en equipos que aprovechen su definitiva y sus cartas. Fuera de esto, también es una buena variante para el equipo de 24."
+        },
+        "normal": {
+          "description": "Es la misma variante que Ramona normal. La diferencia es que este personaje tiene la complejidad de ser un personaje de combo, cuyo uso debes planificar específicamente en equipos que aprovechen su definitiva y sus cartas. Fuera de esto, también es una buena variante para el equipo de 24."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es la misma variante que Ramona normal. La diferencia es que este personaje tiene la complejidad de ser un personaje de combo, cuyo uso debes planificar específicamente en equipos que aprovechen su definitiva y sus cartas. Fuera de esto, también es una buena variante para el equipo de 24."
+        },
+        "normal": {
           "description": "Es la misma variante que Ramona normal. La diferencia es que este personaje tiene la complejidad de ser un personaje de combo, cuyo uso debes planificar específicamente en equipos que aprovechen su definitiva y sus cartas. Fuera de esto, también es una buena variante para el equipo de 24."
         }
       }
@@ -1115,11 +1265,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es un soporte de nicho para equipos que realizan una doble Exaltación por turno o un reemplazo en equipos de descarte. Funciona especialmente en equipos de Uvhash, Pontos y variantes de Kathi Ultra."
+        },
+        "normal": {
+          "description": "Es un soporte de nicho para equipos que realizan una doble Exaltación por turno o un reemplazo en equipos de descarte. Funciona especialmente en equipos de Uvhash, Pontos y variantes de Kathi Ultra."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es un soporte de nicho para equipos que realizan una doble Exaltación por turno o un reemplazo en equipos de descarte. Funciona especialmente en equipos de Uvhash, Pontos y variantes de Kathi Ultra."
+        },
+        "normal": {
           "description": "Es un soporte de nicho para equipos que realizan una doble Exaltación por turno o un reemplazo en equipos de descarte. Funciona especialmente en equipos de Uvhash, Pontos y variantes de Kathi Ultra."
         }
       }
@@ -1141,11 +1297,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es una sustain secundaria en equipos de descarte, Aequor y variantes de equipos de Helot Catena y vórtice. Su función es revivir al equipo y ganar tiempo."
+        },
+        "normal": {
+          "description": "Es una sustain secundaria en equipos de descarte, Aequor y variantes de equipos de Helot Catena y vórtice. Su función es revivir al equipo y ganar tiempo."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es una sustain secundaria en equipos de descarte, Aequor y variantes de equipos de Helot Catena y vórtice. Su función es revivir al equipo y ganar tiempo."
+        },
+        "normal": {
           "description": "Es una sustain secundaria en equipos de descarte, Aequor y variantes de equipos de Helot Catena y vórtice. Su función es revivir al equipo y ganar tiempo."
         }
       }
@@ -1167,11 +1329,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es el principal generador de Poder del equipo básico de los lemurianos, en el que Gmurphy cumple el papel de DPS. Fuera de esto, su función se limita a robar Poder."
+        },
+        "normal": {
+          "description": "Es el principal generador de Poder del equipo básico de los lemurianos, en el que Gmurphy cumple el papel de DPS. Fuera de esto, su función se limita a robar Poder."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es el principal generador de Poder del equipo básico de los lemurianos, en el que Gmurphy cumple el papel de DPS. Fuera de esto, su función se limita a robar Poder."
+        },
+        "normal": {
           "description": "Es el principal generador de Poder del equipo básico de los lemurianos, en el que Gmurphy cumple el papel de DPS. Fuera de esto, su función se limita a robar Poder."
         }
       }
@@ -1193,11 +1361,17 @@ const WAVE_REVIEW_UNITS = [
         "locura": {
           "waveRange": "A–Locura",
           "description": "Es una buena generadora de Aritmética, además de ser una buena aplicadora de Veneno cuando el equipo le permite potenciarlo mediante mejoras que aumentan el daño del propio Veneno fijo que genera."
+        },
+        "normal": {
+          "description": "Es una buena generadora de Aritmética, además de ser una buena aplicadora de Veneno cuando el equipo le permite potenciarlo mediante mejoras que aumentan el daño del propio Veneno fijo que genera."
         }
       },
       "tanques": {
         "locura": {
           "waveRange": "A–Locura",
+          "description": "Es una buena generadora de Aritmética, además de ser una buena aplicadora de Veneno cuando el equipo le permite potenciarlo mediante mejoras que aumentan el daño del propio Veneno fijo que genera."
+        },
+        "normal": {
           "description": "Es una buena generadora de Aritmética, además de ser una buena aplicadora de Veneno cuando el equipo le permite potenciarlo mediante mejoras que aumentan el daño del propio Veneno fijo que genera."
         }
       }
