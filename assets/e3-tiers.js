@@ -1,19 +1,25 @@
 (() => {
   const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;};
-  function mount(root,tiers,level){
-  if(!root||!tiers)return;
-  const tabs=el('div','e3-tabs'),nav=el('nav','e3-nav'),results=el('div','e3-results');
-  tabs.setAttribute('aria-label','Rol '+level);nav.setAttribute('aria-label','Filtrar por tier');
-  let role='soportes',filter='all';
+  function mount(root,levels){
+  if(!root||Object.values(levels).some(value=>!value))return;
+  const levelTabs=el('div','e3-tabs'),tabs=el('div','e3-tabs'),nav=el('nav','e3-nav'),results=el('div','e3-results');
+  levelTabs.setAttribute('aria-label','Nivel de inversión');tabs.setAttribute('aria-label','Rol');nav.setAttribute('aria-label','Filtrar por tier');
+  let level='E3',role='soportes',filter='all';
+  const levelButtons={};
+  for(const key of Object.keys(levels)){
+    const b=el('button','',key);b.type='button';levelButtons[key]=b;
+    b.onclick=()=>{level=key;filter='all';render();};levelTabs.append(b);
+  }
   const buttons={};
   for(const [key,label] of [['soportes','Soportes'],['tanques','Tanques']]){
     const b=el('button','',label);b.type='button';buttons[key]=b;
     b.onclick=()=>{role=key;filter='all';render();};tabs.append(b);
   }
-  root.append(tabs,nav,results);
+  root.append(levelTabs,tabs,nav,results);
   function render(){
+    for(const [key,b] of Object.entries(levelButtons))b.setAttribute('aria-pressed',String(key===level));
     for(const [key,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(key===role));
-    const groups=tiers[role],total=groups.reduce((n,g)=>n+g.units.length,0);
+    const groups=levels[level][role],total=groups.reduce((n,g)=>n+g.units.length,0);
     nav.replaceChildren();results.replaceChildren();
     for(const [tier,count] of [['all',total],...groups.map(g=>[g.tier,g.units.length])]){
       const b=el('button','', (tier==='all'?'Todos':'Tier '+tier)+' · '+count);
@@ -34,6 +40,5 @@
   }
   render();
   }
-  mount(document.querySelector('[data-e3-tiers]'),window.E3CharacterTiers,'E3');
-  mount(document.querySelector('[data-e4-tiers]'),window.E4CharacterTiers,'E4+');
+  mount(document.querySelector('[data-e-level-tiers]'),{E3:window.E3CharacterTiers,'E4+':window.E4CharacterTiers});
 })();
