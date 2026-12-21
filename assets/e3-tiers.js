@@ -40,5 +40,5 @@
   }
   render();
   }
-  mount(document.querySelector('[data-e-level-tiers]'),{E3:window.E3CharacterTiers,'E4+':window.E4CharacterTiers});
+  mount(document.querySelector('[data-e-level-tiers]'),{E3:window.E3CharacterTiers,'E4+':window.E4CharacterTiers,'E12+':window.E12CharacterTiers});
 })();
